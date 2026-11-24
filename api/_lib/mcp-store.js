@@ -16,6 +16,7 @@ import { predictRaces, DEFAULT_WINDOW_MONTHS } from '../../src/lib/racePredictio
 import { computeSplitDecoupling } from '../../src/lib/decoupling.js';
 import { gapFactor } from '../../src/lib/gap.js';
 import { hasStreamGap } from '../../src/lib/streamGap.js';
+import { FLAT_EFFORTS_VERSION } from '../../src/lib/flatEfforts.js';
 import {
   HR_SOURCES, parseHrSourcePolicy, resolveHrSource, resolveActivityHrSource, matchGarminByStart,
 } from '../../src/lib/hrSource.js';
@@ -1165,12 +1166,20 @@ function pbFlatFromSplits(a, range) {
   return best;
 }
 
+// flat_efforts de la versión actual manda, también cuando NO trae tramo: caer
+// entonces a los parciales (que solo miran el desnivel NETO por km) volvía a
+// colar como "llano" un km de +20/−20 m que el cálculo bruto ya había descartado.
+// Sin calcular o de una versión anterior: respaldo, con `source` que lo dice.
 function pbFlatCandidate(a, range) {
-  const eff = a.flat_efforts?.[range.effortKey];
+  const fe = a.flat_efforts;
+  const current = fe?._v === FLAT_EFFORTS_VERSION;
+  const eff = fe?.[range.effortKey];
   const usedEff = !!(eff && eff.time > 0);
+  if (current && !usedEff) return null;
   const best = usedEff ? eff : pbFlatFromSplits(a, range);
   if (!best) return null;
-  return { id: a.id, name: a.name, start_date: a.start_date, time: best.time, distance: best.distance, isEffort: true, isFlat: true, source: usedEff ? 'flat_effort' : 'splits_window' };
+  const source = usedEff ? (current ? 'flat_effort' : 'flat_effort_stale') : 'splits_window';
+  return { id: a.id, name: a.name, start_date: a.start_date, time: best.time, distance: best.distance, isEffort: true, isFlat: true, source };
 }
 
 /**
@@ -1182,7 +1191,7 @@ function pbFlatCandidate(a, range) {
  * Orden por tiempo real: para esfuerzos sobre-distancia, ese tiempo es una cota
  * superior honesta del tiempo a la distancia estándar (nunca inventa uno más rápido).
  */
-function computePersonalBests(activities) {
+export function computePersonalBests(activities) {
   const build = (ranges, candFn) => ranges.map((range) => {
     const top = activities
       .map((a) => candFn(a, range))
@@ -1196,7 +1205,7 @@ function computePersonalBests(activities) {
         distance_m: Math.round(c.distance),
         distance_delta_m: Math.round(c.distance - range.std), // 0 = distancia exacta; >0 = sobre-distancia (tiempo es cota superior)
         exact: Math.abs(c.distance - range.std) <= 15,         // best_effort/parcial a la distancia justa
-        source: c.source,                                      // best_effort | total_distance | flat_effort | splits_window
+        source: c.source,                                      // best_effort | total_distance | flat_effort | flat_effort_stale | splits_window
         is_effort: !!c.isEffort, is_flat: !!c.isFlat,
       }));
     // PR = el tiempo real más rápido (top[0]). Un tiempo sobre-distancia es una COTA

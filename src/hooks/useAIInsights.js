@@ -6,6 +6,8 @@ import {
 } from '../services/ai';
 import useAIModel from './useAIModel';
 import { buildPrompt } from '../lib/athleteContext';
+import { getTrainingPlans } from '../lib/trainingPlans';
+import { toISODate } from '../lib/planSchedule';
 import { getPrimaryTargetRace, DISTANCES, TARGET_RACES_EVENT } from '../lib/targetRaces';
 import { paceStr, coachObjectToBlocks, coachCoherenceWarnings, fillSessionHr } from '../lib/aiInsights';
 
@@ -94,7 +96,14 @@ export default function useAIInsights(activities) {
   const run = useCallback(async (force = false) => {
     if (!activities?.length || activities.length < 3) return;
     const { selectedModel: model, weeklyTarget: weekly, goal: raceGoal } = settingsRef.current;
-    const built = buildPrompt(activities, garmin, sleep, weekly, raceGoal);
+    // Sesiones del plan para hoy y los 2 días siguientes: el coach las respeta.
+    const from = toISODate(new Date());
+    const until = toISODate(new Date(Date.now() + 2 * 86400000));
+    const planSessions = getTrainingPlans()
+      .flatMap((p) => (Array.isArray(p?.workouts) ? p.workouts : []))
+      .filter((w) => w?.date && w.date >= from && w.date <= until)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const built = buildPrompt(activities, garmin, sleep, weekly, raceGoal, planSessions);
     if (!built) return;
     const { prompt, sci: builtSci } = built;
     setSci(builtSci);

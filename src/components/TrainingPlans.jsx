@@ -925,7 +925,7 @@ const ADHERENCE_DOT = {
 const TrainingPlans = ({ activities = [], onOpenActivity }) => {
     const { t } = useTranslation();
     const [plans, setPlans] = useState(getTrainingPlans);
-    const [selectedPlanId, setSelectedPlanId] = useState(() => getTrainingPlans()[0]?.id || null);
+    const [selectedPlanId, setSelectedPlanId] = useState(() => immediatePlanId(getTrainingPlans()));
     const [showPast, setShowPast] = useState(false);
     const [editingWorkout, setEditingWorkout] = useState(null); // 'new' | workout | null
     const [newPlanName, setNewPlanName] = useState('');
@@ -949,7 +949,7 @@ const TrainingPlans = ({ activities = [], onOpenActivity }) => {
         const reload = () => {
             const list = getTrainingPlans();
             setPlans(list);
-            setSelectedPlanId((prev) => (list.some((p) => p.id === prev) ? prev : (list[0]?.id || null)));
+            setSelectedPlanId((prev) => (list.some((p) => p.id === prev) ? prev : immediatePlanId(list)));
         };
         window.addEventListener(TRAINING_PLANS_EVENT, reload);
         return () => window.removeEventListener(TRAINING_PLANS_EVENT, reload);
@@ -1534,5 +1534,20 @@ const TrainingPlans = ({ activities = [], onOpenActivity }) => {
         </div>
     );
 };
+
+// Plan más inmediato: el que cubre hoy; si no, el próximo en empezar; si no,
+// el último que terminó.
+function immediatePlanId(list) {
+    const today = new Date().toISOString().slice(0, 10);
+    const spans = (list || []).map((p) => {
+        const d = (p.workouts || []).map((w) => w?.date).filter(Boolean).sort();
+        return { id: p.id, start: d[0], end: d[d.length - 1] };
+    });
+    const dated = spans.filter((s) => s.start);
+    const current = dated.filter((s) => s.start <= today && today <= s.end).sort((a, b) => a.end.localeCompare(b.end))[0];
+    const next = dated.filter((s) => s.start > today).sort((a, b) => a.start.localeCompare(b.start))[0];
+    const past = dated.filter((s) => s.end < today).sort((a, b) => b.end.localeCompare(a.end))[0];
+    return (current || next || past || spans[0])?.id || null;
+}
 
 export default TrainingPlans;

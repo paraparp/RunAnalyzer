@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { TrophyIcon as TrophyIconSolid } from '@heroicons/react/24/solid';
 import { formatDuration, formatPaceFromSpeed } from '../lib/timeFormat';
+import { FLAT_EFFORTS_VERSION } from '../lib/flatEfforts';
 
 // `std` = distancia estándar; `max` = tope de sobre-distancia aceptada al caer al
 // fallback por distancia total. Nunca se acepta una actividad MÁS CORTA que `std`:
@@ -95,11 +96,20 @@ const getFlatFromSplits = (activity, range) => {
   return best;
 };
 
-// Candidato a PB llano: preferimos el cálculo exacto por streams (flat_efforts);
-// si aún no está enriquecido, caemos a la aproximación por parciales.
+// Candidato a PB llano.
+//  - flat_efforts de la versión ACTUAL: es la respuesta, también cuando NO trae
+//    tramo. Antes, "sin tramo" caía al respaldo por parciales, que solo mira el
+//    desnivel NETO de cada km: un km de +20/−20 m (neto 0) volvía a entrar como
+//    "llano" justo después de que el cálculo bruto lo hubiera descartado.
+//  - sin calcular o de una versión anterior: respaldo (el valor viejo o los
+//    parciales), marcado `approx` porque no garantiza que el tramo sea llano por dentro.
 const getFlatCandidate = (activity, range) => {
-  const eff = activity.flat_efforts?.[range.effortKey];
-  const best = (eff && eff.time > 0) ? eff : getFlatFromSplits(activity, range);
+  const fe = activity.flat_efforts;
+  const current = fe?._v === FLAT_EFFORTS_VERSION;
+  const eff = fe?.[range.effortKey];
+  const best = current
+    ? (eff && eff.time > 0 ? eff : null)
+    : (eff && eff.time > 0 ? eff : getFlatFromSplits(activity, range));
   if (!best) return null;
 
   return {
@@ -115,6 +125,7 @@ const getFlatCandidate = (activity, range) => {
     exact: Math.abs(best.distance - range.std) <= EXACT_TOL_M,
     isEffort: true,
     isFlat: true,
+    approx: !current,
   };
 };
 
@@ -179,7 +190,15 @@ function DistanceRecord({ record, t }) {
             >
               {t('dashboard.records.flat_badge', 'llano')}
             </span>
-          ) : pr.isEffort && (
+          ) : null}
+          {pr.isFlat ? (pr.approx && (
+            <span
+              className="text-label font-bold uppercase text-amber-700 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300 rounded px-1.5 py-0.5"
+              title={t('dashboard.records.flat_approx_detail', 'Aún sin calcular con el perfil completo: solo se ha comprobado el desnivel neto por km, así que puede tener cuestas dentro. Se corrige solo al sincronizar.')}
+            >
+              {t('dashboard.records.flat_approx', 'aprox.')}
+            </span>
+          )) : pr.isEffort && (
             <span className="text-label font-bold uppercase text-violet-600 bg-violet-50 dark:bg-violet-950/60 dark:text-violet-300 rounded px-1.5 py-0.5">
               {t('dashboard.records.effort_badge', 'parcial')}
             </span>

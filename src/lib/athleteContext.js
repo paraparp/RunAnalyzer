@@ -254,8 +254,20 @@ export const buildPlainActivityLog = (activities) => {
 };
 
 // ── Prompt builder ───────────────────────────────────────────────────────────
-export const buildPrompt = (activities, garminData, sleepData, weeklyTarget, goal) => {
+export const buildPrompt = (activities, garminData, sleepData, weeklyTarget, goal, planSessions = []) => {
   const now = new Date();
+  // Sesiones del plan de entrenamiento (de la carrera objetivo) para hoy y los
+  // próximos días: mandan sobre lo que el coach diseñaría por su cuenta.
+  const planLines = (Array.isArray(planSessions) ? planSessions : []).map((w) => {
+    const bits = [w.date, w.type || 'sesión'];
+    if (Number.isFinite(w.distance_km)) bits.push(`${w.distance_km} km`);
+    if (Number.isFinite(w.duration_min)) bits.push(`${w.duration_min} min`);
+    if (w.status && w.status !== 'planned') bits.push(`[${w.status}]`);
+    return `- ${bits.join(' · ')}${w.summary ? ` — ${w.summary}` : ''}`;
+  });
+  const planSection = planLines.length
+    ? `PLAN DE ENTRENAMIENTO VIGENTE (prioridad sobre tu criterio; hoy y próximos días):\n${planLines.join('\n')}`
+    : '';
   const yearAgo = new Date(now); yearAgo.setFullYear(yearAgo.getFullYear() - 1);
   const twoMonthsAgo = new Date(now); twoMonthsAgo.setMonth(now.getMonth() - 2);
   const week4 = new Date(now); week4.setDate(now.getDate() - 28);
@@ -800,6 +812,7 @@ export const buildPrompt = (activities, garminData, sleepData, weeklyTarget, goa
 ${contextoTemporal}
 ${dispoLine}
 ${goalLine}
+${planSection}
 ${dataGaps}
 ${readinessLine}
 
@@ -834,7 +847,7 @@ Sintetiza el READINESS SCORE, la VFC vs tu baseline personal, la forma (TSB), el
 Cruza el historial mensual con la evolución de CTL/forma para detectar progresión, estancamiento, pico-caída o lesión encubierta. Señala el mejor y peor período y si la rampa de carga es segura. Fija una recomendación de objetivo 4-6 semanas REALISTA según tus MARCAS PERSONALES (tope) y la DISPONIBILIDAD semanal.
 
 "sesion" — PRÓXIMO ENTRENAMIENTO RECOMENDADO:
-Diseña la sesión de running más adecuada para los próximos 1-2 días, COHERENTE con el READINESS SCORE y la forma actual. Los campos numéricos (zona, fcMin, fcMax) y el ritmo salen EXCLUSIVAMENTE de "ZONAS DE FC CALCULADAS" y "RITMOS DE REFERENCIA"; PROHIBIDO inventar cifras fuera de esos anclajes. En "instrucciones":
+Si hay "PLAN DE ENTRENAMIENTO VIGENTE", la sesión ES la del plan para hoy (o la próxima del plan si hoy es descanso): NO diseñes otra distinta. Tu papel es secundario: concrétala con los anclajes de ritmo/FC y, solo si el READINESS SCORE o la forma lo exigen claramente, propón una adaptación mínima (bajar volumen/intensidad) diciendo explícitamente qué cambias respecto al plan y por qué. Sin plan vigente, diseña la sesión de running más adecuada para los próximos 1-2 días, COHERENTE con el READINESS SCORE y la forma actual. Los campos numéricos (zona, fcMin, fcMax) y el ritmo salen EXCLUSIVAMENTE de "ZONAS DE FC CALCULADAS" y "RITMOS DE REFERENCIA"; PROHIBIDO inventar cifras fuera de esos anclajes. En "instrucciones":
 - Estructura de la sesión (calentamiento, bloques/series, vuelta a la calma) si aplica.
 - Una condición fisiológica de seguridad concreta (ej: "para si FC>{valor}ppm", "si VFC sigue bajo baseline mañana, pásalo a regenerativo").
 - Distribución de intensidad: cuenta el cruzado (fútbol, etc.) como la parte DURA del 80/20. Si tu carrera ya es 100% fácil y el cruzado cubre la intensidad, NO añadas calidad en carrera "para rellenar" el 0% de umbral. Con CTL bajo, el limitante es el VOLUMEN: prioriza progresar la tirada larga / km semanales, no frenar aún más el ritmo.

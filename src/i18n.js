@@ -484,6 +484,8 @@ const en = {
         "fm": "Marathon",
         "effort_badge": "best effort",
         "flat_badge": "flat",
+        "flat_approx": "approx.",
+        "flat_approx_detail": "Not yet calculated from the full elevation profile: only the net climb per km was checked, so it may hide hills. It fixes itself after syncing.",
         "flat_detail": "Elevation within the segment: +{{gain}} m / −{{loss}} m",
         "over_distance": "The segment covers {{delta}} m more: the time is an upper bound of the mark at the exact distance."
       },
@@ -2220,6 +2222,8 @@ const es = {
         "fm": "Maratón",
         "effort_badge": "mejor parcial",
         "flat_badge": "llano",
+        "flat_approx": "aprox.",
+        "flat_approx_detail": "Aún sin calcular con el perfil completo: solo se ha comprobado el desnivel neto por km, así que puede tener cuestas dentro. Se corrige solo al sincronizar.",
         "flat_detail": "Desnivel dentro del tramo: +{{gain}} m / −{{loss}} m",
         "over_distance": "El tramo cubre {{delta}} m de más: el tiempo es una cota superior de la marca a la distancia exacta."
       },
