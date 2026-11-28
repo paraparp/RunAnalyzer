@@ -34,5 +34,6 @@ describe('shapeForecast', () => {
     expect(f.days['2026-11-28']).toEqual({ cond: 'rain', hi: 16, lo: 8, p: 70 });
     expect(f.today).toMatchObject({ t: 14, cond: 'sun', rainFrom: 18 });
     expect(f.today.window.start).toBe(9);
+    expect(f.tomorrow).toBeNull();
   });
 });

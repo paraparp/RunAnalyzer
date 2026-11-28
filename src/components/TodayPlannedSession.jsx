@@ -29,27 +29,37 @@ const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const COND_ICON = { sun: '☀', moon: '☾', partly: '⛅', cloud: '☁', rain: '☂' };
 const COND_LABEL = { sun: 'despejado', moon: 'despejado', partly: 'nubes y claros', cloud: 'nublado', rain: 'lluvia' };
 
-/** Una línea discreta con el tiempo de hoy: franja más fresca, lluvia y coste por calor si lo hay. */
+function dayParts(d, isToday) {
+  const w = d.window;
+  const nowH = new Date().getHours();
+  return [
+    isToday && d.t != null ? `${COND_ICON[d.cond]} ${d.t}°` : `${COND_ICON[d.cond]} ${d.lo}–${d.hi}°`,
+    w && `mejor ${w.start}–${w.end} h${w.wbgt != null ? ` (WBGT ${Math.round(w.wbgt)})` : ''}`,
+    d.rainFrom != null && (isToday && d.rainFrom <= nowH ? 'lloviendo' : `lluvia desde las ${d.rainFrom} h`),
+  ].filter(Boolean).join(' · ');
+}
+
+/** Dos líneas discretas, hoy y mañana: mejor franja, lluvia y coste por calor si lo hay. Sirve para decidir si mover la sesión. */
 export function WeatherLine({ forecast, onUseLocation }) {
-  const t = forecast?.today;
-  if (!t) return null;
-  const w = t.window;
-  const hot = w?.penaltyPct >= 2;
-  const parts = [
-    `${COND_ICON[t.cond]} ${t.t}°`,
-    w && `mejor franja ${w.start}–${w.end} h${w.wbgt != null ? ` (WBGT ${Math.round(w.wbgt)})` : ''}`,
-    t.rainFrom != null && (t.rainFrom <= new Date().getHours() ? 'lloviendo' : `lluvia desde las ${t.rainFrom} h`),
-  ].filter(Boolean);
+  const rows = [['Hoy', forecast?.today, true], ['Mañana', forecast?.tomorrow, false]].filter(([, d]) => d);
+  if (!rows.length) return null;
   return (
-    <p className="text-[11px] text-slate-400 dark:text-white/40 flex flex-wrap items-center gap-x-1.5">
-      <span>{parts.join(' · ')}</span>
-      {hot && <span className="text-amber-600 dark:text-amber-400">· calor: +{Math.round(w.penaltyPct)} % a ritmo exigente</span>}
+    <div className="text-[11px] text-slate-400 dark:text-white/40 space-y-0.5">
+      {rows.map(([label, d, isToday]) => (
+        <p key={label} className="flex flex-wrap items-center gap-x-1.5">
+          <span className="font-semibold w-12 text-slate-500 dark:text-white/55">{label}</span>
+          <span>{dayParts(d, isToday)}</span>
+          {d.window?.penaltyPct >= 2 && (
+            <span className="text-amber-600 dark:text-amber-400">· calor: +{Math.round(d.window.penaltyPct)} % a ritmo exigente</span>
+          )}
+        </p>
+      ))}
       {onUseLocation && (
         <button type="button" onClick={onUseLocation} className="underline decoration-dotted hover:text-slate-600 dark:hover:text-white/70">
           usar mi ubicación
         </button>
       )}
-    </p>
+    </div>
   );
 }
 

@@ -60,8 +60,7 @@ export function shapeForecast(json, now = new Date()) {
       p: d.precipitation_probability_max[i] ?? 0,
     };
   });
-  const todayISO = d.time[0];
-  const hours = h.time.map((ts, i) => ({ ts, i })).filter(({ ts }) => ts.startsWith(todayISO)).map(({ ts, i }) => ({
+  const hoursOf = (date) => h.time.map((ts, i) => ({ ts, i })).filter(({ ts }) => ts.startsWith(date)).map(({ ts, i }) => ({
     h: Number(ts.slice(11, 13)),
     t: h.temperature_2m[i],
     p: h.precipitation_probability[i] ?? 0,
@@ -69,15 +68,22 @@ export function shapeForecast(json, now = new Date()) {
     wbgt: wbgtFromCelsius(h.temperature_2m[i], h.relative_humidity_2m[i]),
   }));
   const nowH = now.getHours();
-  const current = hours.find((x) => x.h === nowH) ?? hours[0];
-  const rainFrom = hours.find((x) => x.h >= nowH && x.p >= RAIN_PCT)?.h ?? null;
+  const dayView = (date, fromH) => {
+    const hours = hoursOf(date);
+    if (!hours.length) return null;
+    const current = fromH > 0 ? hours.find((x) => x.h === fromH) : null;
+    return {
+      date,
+      ...days[date],
+      t: current ? Math.round(current.t) : null,
+      cond: current?.cond ?? days[date].cond,
+      window: bestWindow(hours, { nowH: fromH }),
+      rainFrom: hours.find((x) => x.h >= fromH && x.p >= RAIN_PCT)?.h ?? null,
+    };
+  };
   return {
     days,
-    today: current && {
-      t: Math.round(current.t),
-      cond: current.cond,
-      window: bestWindow(hours, { nowH }),
-      rainFrom,
-    },
+    today: dayView(d.time[0], nowH),
+    tomorrow: d.time[1] ? dayView(d.time[1], 0) : null,
   };
 }
