@@ -54,6 +54,9 @@ let degraded = false; // true cuando Supabase no responde y trabajamos con el es
  * sigue funcionando con la copia en localStorage, pero las escrituras a la nube
  * no se están persistiendo. El UI puede usar esto para avisar al usuario.
  */
+/** Usuario cuyo almacén está cargado ahora (null sin sesión). */
+export const currentUser = () => currentUserId;
+
 export function isDegraded() {
   return degraded;
 }

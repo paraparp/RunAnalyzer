@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, useMemo, Suspense, lazy } fro
 import { Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from './lib/supabase';
 import cloudStorage, { hydrate, reset as resetCloudStorage, flush as flushCloudStorage } from './lib/cloudStorage';
+import { forgetPushDevice } from './lib/pushClient';
 import { useTranslation } from 'react-i18next';
 import './App.css';
 // Solo se monta al volver del login de Strava: bajo demanda, fuera del arranque.
@@ -1016,6 +1017,9 @@ function App() {
   }, [userId]);
 
   const handleLogout = async () => {
+    // Antes del signOut (aún hay sesión para escribir): este dispositivo deja de
+    // recibir los avisos de esta cuenta.
+    await forgetPushDevice().catch(() => {});
     await supabase.auth.signOut();
     resetCloudStorage();
     // Fotos de perfil/actividades cacheadas por el service worker: no dejarlas en un equipo compartido.
