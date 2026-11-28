@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchForecast } from '@paraparp/open-meteo';
 import { DAILY, HOURLY, homeLocation, shapeForecast } from '../lib/forecast';
+import { fetchPlaceName } from '../lib/placeName';
 
 const TTL_MS = 60 * 60 * 1000;
 const KEY = 'ra:forecast';
+const MAX_ACCURACY_M = 5000;
 // ~1 km: suficiente para la previsión y no guarda la posición exacta.
 const round = (x) => Math.round(x * 100) / 100;
 
@@ -20,9 +22,9 @@ function writeCache(locKey, json) {
 }
 
 /**
- * Previsión de 7 días. Ubicación: la del dispositivo si el permiso ya está
- * concedido (o el usuario la pide con `useMyLocation`); si no, la zona habitual
- * de salida de sus actividades. Nunca lanza el aviso de permiso por su cuenta.
+ * Previsión de 7 días en la ubicación real del dispositivo (se pide al abrir).
+ * Si el navegador no la da o es imprecisa (> 5 km, típico de la ubicación por IP
+ * en escritorio), se usa la zona habitual de salida de las actividades.
  */
 export default function useForecast(activities) {
   const home = homeLocation(activities);
@@ -32,17 +34,20 @@ export default function useForecast(activities) {
 
   const locate = useCallback(() => {
     geo?.getCurrentPosition(
-      (p) => setGps({ lat: round(p.coords.latitude), lon: round(p.coords.longitude) }),
+      (p) => {
+        // En escritorio sin GPS la posición sale de la IP: con muchas operadoras cae
+        // en Madrid aunque estés en otro sitio. Si el margen es grande, no vale.
+        if (!(p.coords.accuracy <= MAX_ACCURACY_M)) return;
+        setGps({ lat: round(p.coords.latitude), lon: round(p.coords.longitude) });
+      },
       () => { /* denegado o sin señal: se queda la zona habitual */ },
-      { maximumAge: 30 * 60 * 1000, timeout: 10000 },
+      { enableHighAccuracy: true, maximumAge: 30 * 60 * 1000, timeout: 10000 },
     );
   }, [geo]);
 
-  useEffect(() => {
-    navigator.permissions?.query({ name: 'geolocation' })
-      .then((s) => { if (s.state === 'granted') locate(); })
-      .catch(() => {});
-  }, [locate]);
+  // Se pide la ubicación al abrir (el navegador pregunta una sola vez). Si se
+  // deniega o es imprecisa, queda la zona habitual de salida.
+  useEffect(() => { locate(); }, [locate]);
 
   const loc = gps ?? home;
   const locKey = loc ? `${loc.lat},${loc.lon}` : null;
@@ -61,6 +66,21 @@ export default function useForecast(activities) {
     return () => ctrl.abort();
   }, [locKey, cached]);
 
+  const [place, setPlace] = useState({ key: null, name: null });
+  useEffect(() => {
+    if (!locKey) return undefined;
+    const [lat, lon] = locKey.split(',').map(Number);
+    const ctrl = new AbortController();
+    fetchPlaceName({ lat, lon, signal: ctrl.signal })
+      .then((name) => setPlace({ key: locKey, name }))
+      .catch(() => { /* sin nombre: se enseñan coordenadas */ });
+    return () => ctrl.abort();
+  }, [locKey]);
+
   const forecast = useMemo(() => (json ? shapeForecast(json) : null), [json]);
-  return { forecast, usingGps: !!gps, useMyLocation: geo && !gps ? locate : null };
+  // De dónde sale la previsión, para decirlo en pantalla.
+  const kind = gps ? 'gps' : 'activities';
+  const placeName = place.key === locKey ? place.name : null;
+  const source = loc ? { kind, lat: loc.lat, lon: loc.lon, provider: 'Open-Meteo', place: placeName } : null;
+  return { forecast, source, usingGps: !!gps };
 }

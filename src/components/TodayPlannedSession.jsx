@@ -8,6 +8,8 @@
 import { workoutBlocks } from '../lib/todaySession';
 import { isRestWorkout } from '../lib/planActuals';
 import WorkoutCard from './WorkoutCard';
+import { COND_ICON, COND_LABEL } from '../lib/forecast';
+import WeatherSource from './WeatherSource';
 
 // Color por intensidad (1-5) del bloque, de suave a máximo.
 const INTENSITY_CLS = {
@@ -26,8 +28,6 @@ const sourceLabel = (session) => (
 
 const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
-const COND_ICON = { sun: '☀', moon: '☾', partly: '⛅', cloud: '☁', rain: '☂' };
-const COND_LABEL = { sun: 'despejado', moon: 'despejado', partly: 'nubes y claros', cloud: 'nublado', rain: 'lluvia' };
 
 function dayParts(d, isToday) {
   const w = d.window;
@@ -40,7 +40,7 @@ function dayParts(d, isToday) {
 }
 
 /** Dos líneas discretas, hoy y mañana: mejor franja, lluvia y coste por calor si lo hay. Sirve para decidir si mover la sesión. */
-export function WeatherLine({ forecast, onUseLocation }) {
+export function WeatherLine({ forecast, source = null }) {
   const rows = [['Hoy', forecast?.today, true], ['Mañana', forecast?.tomorrow, false]].filter(([, d]) => d);
   if (!rows.length) return null;
   return (
@@ -54,11 +54,7 @@ export function WeatherLine({ forecast, onUseLocation }) {
           )}
         </p>
       ))}
-      {onUseLocation && (
-        <button type="button" onClick={onUseLocation} className="underline decoration-dotted hover:text-slate-600 dark:hover:text-white/70">
-          usar mi ubicación
-        </button>
-      )}
+      <WeatherSource source={source} />
     </div>
   );
 }
@@ -278,12 +274,12 @@ function bodyFromPlanDay(day) {
   };
 }
 
-export default function TodayPlannedSession({ forecast = null, onUseLocation, session, day, todayISO, action, adapted = null, showingAdapted = false, onToggleAdapted, onSendAdapted, sendState }) {
+export default function TodayPlannedSession({ forecast = null, forecastSource = null, session, day, todayISO, action, adapted = null, showingAdapted = false, onToggleAdapted, onSendAdapted, sendState }) {
   const banner = adapted && (
     <AdaptedBanner session={session} showing={showingAdapted} onToggle={onToggleAdapted} onSend={onSendAdapted} sendState={sendState} />
   );
 
-  const wx = <WeatherLine forecast={forecast} onUseLocation={onUseLocation} />;
+  const wx = <WeatherLine forecast={forecast} source={forecastSource} />;
 
   if (showingAdapted && adapted) {
     return (

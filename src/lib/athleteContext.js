@@ -76,12 +76,11 @@ function analyzeHRV(garmin, now) {
 
 /**
  * Composite recovery readiness 0–100 (deterministic, NOT LLM-generated).
- * Evidence-weighted blend: HRV-vs-baseline 30% · Body Battery 20% · sleep 20%
- * · resting-HR trend 15% · TSB/form 15%. Red flags (HRV under its range, BB
- * peak < 50, sleep < 60, RHR +5 %) cap the score so a good TSB can't mask them.
- * HRV, Body Battery and RHR blend today's value (70 %) with the 7-day mean
- * (30 %): today drives the score, but one odd night doesn't swing it alone.
- * Red flags look at today's value only.
+ * Only measured signals. Weights in READINESS_WEIGHTS (HRV 40 · sleep 20 ·
+ * RHR 15 · TSB 15 · resp 5 · Body Battery 5), renormalised over the signals
+ * present. Red flags cap the score (one → no "Óptimo", two → no "Bueno"); the
+ * illness veto (resp + RHR rising together) always caps it below "Bueno". HRV is driven by its
+ * 7-day rolling mean vs the personal range, as in HRV-guided training trials.
  * This is the number the athlete can trust blindly; the LLM is told to align
  * its prescription to it.
  */
@@ -100,11 +99,14 @@ export function pickSleep(garminRows, weeklySleep, nowMs = Date.now()) {
   const last = nights[0];
   if (last && last.date >= day(nowMs - 2 * 86400000)) {
     const w7 = day(nowMs - 7 * 86400000);
+    const w3 = day(nowMs - 3 * 86400000);
     return {
       nightly: true,
       date: last.date,
       score: last.sleepScore,
       durationMin: last.sleepMin ?? null,
+      // Duración media de las 3 últimas noches: la deuda de sueño acumulada.
+      dur3: mean(nights.filter(d => d.date >= w3 && d.sleepMin).map(d => d.sleepMin)),
       deepMin: last.deepSleepMin ?? null,
       avg7: mean(nights.filter(d => d.date >= w7).map(d => d.sleepScore)),
       series: nights.slice(0, 8).reverse().map(d => d.sleepScore),
@@ -118,6 +120,7 @@ export function pickSleep(garminRows, weeklySleep, nowMs = Date.now()) {
     score: wk.score ?? null,
     quality: wk.quality ?? null,
     durationMin: wk.durationMin ?? null,
+    dur3: null,
     needMin: wk.needMin ?? null,
     deepMin: wk.deepMin ?? null,
     remMin: wk.remMin ?? null,
@@ -160,52 +163,107 @@ const TODAY_WEIGHT = 0.7;
 const blendScore = (score, today, avg7) =>
   avg7 != null ? TODAY_WEIGHT * score(today) + (1 - TODAY_WEIGHT) * score(avg7) : score(today);
 
+/**
+ * Pesos del readiness. Ningún estudio valida unos pesos concretos (revisión de
+ * 14 scores comerciales, 2025: validez sin demostrar), así que se ordenan por la
+ * sensibilidad que muestra la evidencia y evitando contar dos veces lo mismo.
+ * Solo métricas medidas (sin diario subjetivo):
+ *  · VFC 40 %: la base de los ensayos de entrenamiento guiado por VFC
+ *    (Kiviniemi 2007, Vesterinen 2016, Javaloyes 2019).
+ *  · sueño 20 %: la privación aguda empeora la resistencia del día siguiente.
+ *  · FC reposo 15 %: menos sensible y más lenta que la VFC (Buchheit 2014).
+ *  · TSB 15 %: modelo de carga (Banister), no una medida del estado.
+ *  · respiración 5 %: sobre todo detecta enfermedad, que va como veto.
+ *  · Body Battery 5 %: compuesto propietario que ya incluye VFC, estrés y sueño.
+ */
+export const READINESS_WEIGHTS = { hrv: 0.40, sleep: 0.20, rhr: 0.15, tsb: 0.15, resp: 0.05, bb: 0.05 };
+const W = READINESS_WEIGHTS;
+
+// Duración de sueño → puntos: 5 h = 40, 6 h = 60, 7 h = 80, ≥ 8 h = 100.
+const sleepHoursScore = (min) => clamp(40 + (min / 60 - 5) * 20, 15, 100);
+
 export function computeReadiness({ hrv, rhr, bb, sleep, pmc, resp }) {
   const parts = [];
   // Señales en rojo: una media ponderada las diluye, así que limitan el techo.
   const red = [];
+  // Vetos: patrón de enfermedad. No se promedian: dejan el día en "Moderado"
+  // como mucho, sin calidad, por bien que vaya lo demás.
+  const vetoes = [];
+
   if (hrv) {
     const b = hrv.baseline;
     if (b?.balancedLow && b?.balancedUpper) {
       const hrvScore = (v) => {
-        if (v >= b.balancedUpper) return 95;
+        // Muy por encima del rango no es "mejor todavía": con carga alta puede ser
+        // saturación parasimpática. Se queda en bueno, no en máximo.
+        if (v > b.balancedUpper * 1.15) return 80;
+        if (v >= b.balancedUpper) return 90;
         if (v >= b.balancedLow) return 70 + (v - b.balancedLow) / (b.balancedUpper - b.balancedLow) * 20;
         // Por debajo del rango propio ya no es "normal": cae rápido desde 55
         // (−10 % bajo el límite → 35).
         return clamp(55 - (1 - v / b.balancedLow) * 200, 15, 55);
       };
-      parts.push(['hrv', clamp(blendScore(hrvScore, hrv.latest, hrv.hrv7), 10, 100), 0.30, `rango propio ${Math.round(b.balancedLow)}–${Math.round(b.balancedUpper)} ms`]);
-      if (hrv.latest < b.balancedLow) red.push('VFC bajo tu rango');
+      // Plews 2012/2013 y los ensayos guiados por VFC deciden con la media móvil
+      // de 7 días frente al rango propio; la lectura de un día es ruidosa. Manda
+      // la media (70 %) y el valor de hoy matiza (30 %).
+      const main = hrv.hrv7 ?? hrv.latest;
+      const v = hrv.hrv7 != null ? 0.7 * hrvScore(hrv.hrv7) + 0.3 * hrvScore(hrv.latest) : hrvScore(hrv.latest);
+      parts.push(['hrv', clamp(v, 10, 100), W.hrv, `media 7 d ${Math.round(main)} ms · rango ${Math.round(b.balancedLow)}–${Math.round(b.balancedUpper)}`]);
+      if (hrv.hrv7 != null && hrv.hrv7 < b.balancedLow) red.push('VFC 7 d bajo tu rango');
+      else if (hrv.latest < b.balancedLow * 0.9) red.push('VFC de hoy muy baja');
     } else {
       const map = { BALANCED: 82, LOW: 38, UNBALANCED: 45, POOR: 30, GOOD: 88 };
       const s = map[hrv.status] ?? 70;
-      parts.push(['hrv', s, 0.30, `estado Garmin ${hrv.status ?? 'n/d'}`]);
+      parts.push(['hrv', s, W.hrv, `estado Garmin ${hrv.status ?? 'n/d'}`]);
       if (s < 50) red.push('VFC baja');
     }
   }
-  if (bb?.high != null) {
-    parts.push(['bb', blendScore(v => clamp(v, 5, 100), bb.high, bb.avg7), 0.20, bb.avg7 != null ? `media 7 d ${Math.round(bb.avg7)}` : '']);
-    if (bb.high < 50) red.push('Body Battery < 50');
+
+  // Sueño: manda la duración (lo que miden los estudios de privación), con la
+  // deuda de 3 noches; el score de Garmin aporta la calidad, pero lleva VFC y
+  // estrés dentro, así que pesa menos para no contarlos dos veces.
+  if (sleep?.score != null || sleep?.durationMin) {
+    const scorePts = sleep.score != null ? blendScore(v => clamp(v, 20, 100), sleep.score, sleep.avg7) : null;
+    const durPts = sleep.durationMin
+      ? (sleep.dur3 != null ? 0.7 * sleepHoursScore(sleep.durationMin) + 0.3 * sleepHoursScore(sleep.dur3) : sleepHoursScore(sleep.durationMin))
+      : null;
+    const v = durPts != null && scorePts != null ? 0.6 * durPts + 0.4 * scorePts : (durPts ?? scorePts);
+    const ref = [sleep.durationMin ? `${(sleep.durationMin / 60).toFixed(1)} h` : null,
+      sleep.dur3 != null ? `3 noches ${(sleep.dur3 / 60).toFixed(1)} h` : null,
+      sleep.score != null ? `score ${sleep.score}` : null].filter(Boolean).join(' · ');
+    parts.push(['sleep', v, W.sleep, ref]);
+    if (sleep.nightly !== false && sleep.durationMin && sleep.durationMin < 330) red.push('sueño < 5,5 h');
+    else if (sleep.score != null && sleep.score < 50) red.push('sueño < 50');
   }
-  if (sleep?.score != null) {
-    parts.push(['sleep', blendScore(v => clamp(v, 20, 100), sleep.score, sleep.avg7), 0.20, sleep.avg7 != null ? `media 7 d ${Math.round(sleep.avg7)}` : '']);
-    if (sleep.score < 60) red.push('sueño < 60');
-  }
+
   // FC reposo: hoy (o, sin dato diario, la media 7d) frente a su media de 28 días.
   const rhrToday = rhr?.latest ?? rhr?.r7;
-  if (rhrToday && rhr?.r28) {
+  const rhrDelta = rhrToday && rhr?.r28 ? (rhrToday - rhr.r28) / rhr.r28 : null;
+  if (rhrDelta != null) {
     const rhrScore = (v) => clamp(78 - (v - rhr.r28) / rhr.r28 * 100 * 3.5, 15, 100); // >media = peor
-    parts.push(['rhr', blendScore(rhrScore, rhrToday, rhr.latest ? rhr.r7 : null), 0.15, `media 28 d ${rhr.r28.toFixed(1)} ppm`]);
-    if ((rhrToday - rhr.r28) / rhr.r28 >= 0.05) red.push('FC reposo +5 %');
+    parts.push(['rhr', blendScore(rhrScore, rhrToday, rhr.latest ? rhr.r7 : null), W.rhr, `media 28 d ${rhr.r28.toFixed(1)} ppm`]);
+    if (rhrDelta >= 0.05) red.push('FC reposo +5 %');
   }
   // Respiración nocturna frente a su media de 28 días: sube con fiebre, infección
-  // o fatiga. +1 rpm ya es señal; +1,5 rpm cuenta como roja.
-  if (resp?.latest != null && resp?.r28) {
+  // o fatiga. +1,5 rpm cuenta como roja.
+  const respDelta = resp?.latest != null && resp?.r28 ? resp.latest - resp.r28 : null;
+  if (respDelta != null) {
     const respScore = (v) => clamp(80 - (v - resp.r28) * 25, 15, 100);
-    parts.push(['resp', blendScore(respScore, resp.latest, resp.r7 ?? null), 0.10, `media 28 d ${resp.r28.toFixed(1)} rpm`]);
-    if (resp.latest - resp.r28 >= 1.5) red.push('respiración +1,5 rpm');
+    parts.push(['resp', blendScore(respScore, resp.latest, resp.r7 ?? null), W.resp, `media 28 d ${resp.r28.toFixed(1)} rpm`]);
+    if (respDelta >= 1.5) red.push('respiración +1,5 rpm');
   }
-  if (pmc?.tsb != null) parts.push(['tsb', clamp(62 + pmc.tsb * 1.1, 15, 100), 0.15, `TSB ${pmc.tsb}`]);
+  // Respiración y FC de reposo subiendo a la vez: patrón de enfermedad. Cada una
+  // sola puede ser ruido; juntas son la señal que más se repite antes de enfermar.
+  if (respDelta != null && rhrDelta != null && respDelta >= 1 && rhrDelta >= 0.03) {
+    vetoes.push('posible enfermedad (respiración y FC reposo al alza)');
+  }
+
+  if (bb?.high != null) {
+    // Sin señal roja propia: el Body Battery se calcula con la VFC, el estrés y el
+    // sueño, que ya tienen las suyas.
+    parts.push(['bb', blendScore(v => clamp(v, 5, 100), bb.high, bb.avg7), W.bb, bb.avg7 != null ? `media 7 d ${Math.round(bb.avg7)}` : '']);
+  }
+  if (pmc?.tsb != null) parts.push(['tsb', clamp(62 + pmc.tsb * 1.1, 15, 100), W.tsb, `TSB ${pmc.tsb}`]);
   // ACWR: no es fatiga de hoy (ni predictor fiable de lesión, Impellizzeri 2020),
   // así que no pondera; pero una subida brusca (>1,5) impide "Óptimo".
   if (pmc?.acwr != null && pmc.acwr > 1.5) red.push(`ACWR ${pmc.acwr} > 1,5`);
@@ -214,8 +272,8 @@ export function computeReadiness({ hrv, rhr, bb, sleep, pmc, resp }) {
   const raw = Math.round(parts.reduce((s, [, v, w]) => s + v * w, 0) / wsum);
   let score = raw;
   const redFlags = red.length;
-  // Una señal roja impide "Óptimo"; dos o más impiden "Bueno".
-  if (redFlags >= 2) score = Math.min(score, 58);
+  // Una señal roja impide "Óptimo"; dos o más, o un veto, impiden "Bueno".
+  if (vetoes.length || redFlags >= 2) score = Math.min(score, 58);
   else if (redFlags === 1) score = Math.min(score, 75);
   let label, band;
   if (score >= 80) { label = 'Óptimo · listo para calidad'; band = 'high'; }
@@ -224,7 +282,7 @@ export function computeReadiness({ hrv, rhr, bb, sleep, pmc, resp }) {
   else { label = 'Bajo · prioriza recuperación'; band = 'low'; }
   // Desglose: puntos de cada señal y su peso efectivo (renormalizado si falta alguna).
   const breakdown = parts.map(([key, v, w, ref]) => ({ key, points: Math.round(v), weight: w / wsum, ref }));
-  return { score, raw, label, band, breakdown, redFlags: red, capped: score < raw };
+  return { score, raw, label, band, breakdown, redFlags: red, vetoes, capped: score < raw };
 }
 
 /**
@@ -792,7 +850,7 @@ export const buildPrompt = (activities, garminData, sleepData, weeklyTarget, goa
     ? ` MATIZ CRÍTICO: tu carga crónica es BAJA (${lowChronicReasons.join(' · ')}). Aquí un readiness alto significa que estás fresco por FALTA de entrenamiento acumulado, NO por supercompensación. Prioriza CONSTRUIR BASE AERÓBICA y subir volumen de forma progresiva y segura ANTES que sesiones de calidad/intervalos, aunque el score las permita. Forzar intensidad sobre una base baja dispara el riesgo de lesión.`
     : '';
   const readinessLine = readiness
-    ? `READINESS SCORE (0-100, calculado de forma determinista combinando VFC-vs-baseline, Body Battery, sueño, FC-reposo y forma TSB): ${readiness.score}/100 → "${readiness.label}". ESTE SCORE ES AUTORITATIVO: tu prescripción del próximo entrenamiento DEBE ser coherente con él (≥80 permite calidad/intervalos; 62-79 entreno normal; 45-61 baja la carga; <45 solo regenerativo o descanso).${lowChronicNote}`
+    ? `READINESS SCORE (0-100, calculado de forma determinista combinando VFC (media 7 d vs rango propio), sueño, FC-reposo, forma TSB, respiración y Body Battery): ${readiness.score}/100 → "${readiness.label}".${readiness.vetoes?.length ? ` VETO: ${readiness.vetoes.join('; ')} → hoy NADA de calidad ni intensidad.` : ''} ESTE SCORE ES AUTORITATIVO: tu prescripción del próximo entrenamiento DEBE ser coherente con él (≥80 permite calidad/intervalos; 62-79 entreno normal; 45-61 baja la carga; <45 solo regenerativo o descanso).${lowChronicNote}`
     : 'READINESS SCORE: no disponible (faltan datos de wearable) — sé MÁS CONSERVADOR: por defecto prescribe base aeróbica/rodaje fácil, no intervalos, y declara explícitamente que la recomendación es prudente por falta de datos de recuperación.';
 
   // Temporal context: anchor "today" + staleness of last run (avoids the model

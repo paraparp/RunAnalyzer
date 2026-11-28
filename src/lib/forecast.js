@@ -9,6 +9,9 @@ export const DAILY = ['weather_code', 'temperature_2m_max', 'temperature_2m_min'
 
 const RAIN_PCT = 50;
 
+export const COND_ICON = { sun: '☀', moon: '☾', partly: '⛅', cloud: '☁', rain: '☂' };
+export const COND_LABEL = { sun: 'despejado', moon: 'despejado', partly: 'nubes y claros', cloud: 'nublado', rain: 'lluvia' };
+
 /**
  * Ubicación habitual: la celda (~1 km) que más se repite entre las últimas
  * `last` salidas al aire libre. null si no hay ninguna con GPS.
@@ -68,6 +71,12 @@ export function shapeForecast(json, now = new Date()) {
     wbgt: wbgtFromCelsius(h.temperature_2m[i], h.relative_humidity_2m[i]),
   }));
   const nowH = now.getHours();
+  // Horas y mejor franja de cada día (hoy, solo lo que queda), para el desglose de una sesión.
+  d.time.forEach((date, i) => {
+    const hours = hoursOf(date);
+    days[date].hours = hours;
+    days[date].window = bestWindow(hours, { nowH: i === 0 ? nowH : 0 });
+  });
   const dayView = (date, fromH) => {
     const hours = hoursOf(date);
     if (!hours.length) return null;
@@ -86,4 +95,38 @@ export function shapeForecast(json, now = new Date()) {
     today: dayView(d.time[0], nowH),
     tomorrow: d.time[1] ? dayView(d.time[1], 0) : null,
   };
+}
+
+const isBetter = (a, b) => {
+  // ¿La franja `a` es claramente mejor que `b`? Lluvia manda; luego el calor.
+  if (!a) return false;
+  if (!b) return true;
+  const rainA = a.rain >= RAIN_PCT, rainB = b.rain >= RAIN_PCT;
+  if (rainA !== rainB) return rainB;
+  return (b.penaltyPct ?? 0) - (a.penaltyPct ?? 0) >= 2 || (b.wbgt ?? 0) - (a.wbgt ?? 0) >= 5;
+};
+
+/**
+ * Días vecinos de `date` (±1) con previsión, y cuál es claramente mejor para
+ * correr, si alguno. `todayISO` evita proponer días pasados.
+ */
+export function alternatives(days, date, todayISO) {
+  if (!days?.[date]) return { options: [], better: null };
+  const shift = (k) => {
+    const t = new Date(date + 'T12:00:00Z');
+    t.setUTCDate(t.getUTCDate() + k);
+    return t.toISOString().slice(0, 10);
+  };
+  const options = [-1, 1].map(shift).filter((x) => days[x] && x >= todayISO).map((x) => ({ date: x, ...days[x] }));
+  const better = options.filter((o) => isBetter(o.window, days[date].window))
+    .sort((a, b) => (a.window.wbgt ?? 0) - (b.window.wbgt ?? 0))[0] ?? null;
+  return { options, better };
+}
+
+/** Texto corto de la procedencia: "Ames · tu ubicación actual · Open-Meteo". */
+export function sourceText(source) {
+  if (!source) return null;
+  const where = source.kind === 'gps' ? 'Tu ubicación actual' : 'Tu zona habitual de salida';
+  const at = source.place ?? `${source.lat.toFixed(2)}, ${source.lon.toFixed(2)}`;
+  return `${at} · ${where.toLowerCase()} · ${source.provider}`;
 }

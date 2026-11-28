@@ -1,5 +1,8 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import useForecast from '../hooks/useForecast';
+import { COND_ICON, COND_LABEL } from '../lib/forecast';
+import SessionWeather from './SessionWeather';
 import {
     CalendarDaysIcon, PlusIcon, TrashIcon, PencilSquareIcon, XMarkIcon,
     ChevronDownIcon, ClockIcon, CheckCircleIcon, ChatBubbleLeftRightIcon, FlagIcon,
@@ -388,7 +391,20 @@ const relativeDay = (iso, todayISO, t) => {
  *   default  — próximas: resumen visible, acciones al pasar el ratón.
  *   compact  — historial: una línea, sin resumen ni nota desplegada.
  */
-const WorkoutRow = ({ workout, actual, isPast, todayISO, variant = 'default', onEdit, onDelete, onToggleDone, onMove, onSendToWatch, onOpenActivity, t }) => {
+/** Tiempo previsto de una sesión, en pequeño: icono y temperaturas; hoy y mañana, también la mejor franja. */
+const WeatherChip = ({ day, best }) => {
+    if (!day) return null;
+    const w = best?.window;
+    const title = `${COND_LABEL[day.cond]} ${day.lo}–${day.hi}°${day.p >= 30 ? `, ${day.p} % lluvia` : ''}${w ? ` · mejor franja ${w.start}–${w.end} h` : ''}`;
+    return (
+        <span title={title} className="text-[11px] text-slate-400 dark:text-white/40 tabular-nums whitespace-nowrap">
+            {COND_ICON[day.cond]} {day.lo}–{day.hi}°{day.p >= 30 ? ` · ${day.p} %` : ''}{w ? ` · ${w.start}–${w.end} h` : ''}
+            {w?.penaltyPct >= 2 && <span className="text-amber-600 dark:text-amber-400"> · +{Math.round(w.penaltyPct)} % calor</span>}
+        </span>
+    );
+};
+
+const WorkoutRow = ({ wx = null, forecastDays = null, forecastSource = null, workout, actual, isPast, todayISO, variant = 'default', onEdit, onDelete, onToggleDone, onMove, onSendToWatch, onOpenActivity, t }) => {
     const featured = variant === 'featured';
     const compact = variant === 'compact';
     const [expanded, setExpanded] = useState(featured);
@@ -458,6 +474,7 @@ const WorkoutRow = ({ workout, actual, isPast, todayISO, variant = 'default', on
                     <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                         <span className={`font-black text-slate-900 dark:text-white ${featured ? 'text-xl tracking-tight' : 'text-sm'}`}>{workout.type}</span>
                         <span className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${accent.wash} ${accent.text}`}>{accent.label}</span>
+                        {!isPast && !featured && <WeatherChip day={wx?.day} best={wx?.best} />}
                         {compact && metrics.length > 0 && (
                             <span className="font-bold text-slate-500 dark:text-white/55 tabular-nums text-xs">{metrics.join(' · ')}</span>
                         )}
@@ -482,6 +499,9 @@ const WorkoutRow = ({ workout, actual, isPast, todayISO, variant = 'default', on
 
                     {!compact && workout.summary && (
                         <p className={`text-slate-600 dark:text-white/75 leading-relaxed mt-1 ${featured ? 'text-sm' : 'text-sm line-clamp-2'}`}>{workout.summary}</p>
+                    )}
+                    {featured && !isPast && workout.status !== 'done' && (
+                        <SessionWeather days={forecastDays} date={workout.date} todayISO={todayISO} onMove={(d) => onMove(workout, d)} source={forecastSource} />
                     )}
                     {hasSteps && !compact && !featured && (
                         <MiniProfile workout={workout} className="h-5 mt-2 max-w-xs" />
@@ -924,6 +944,7 @@ const ADHERENCE_DOT = {
 
 const TrainingPlans = ({ activities = [], onOpenActivity, raceId = null }) => {
     const { t } = useTranslation();
+    const { forecast, source: forecastSource } = useForecast(activities);
     const [plans, setPlans] = useState(getTrainingPlans);
     const [selectedPlanId, setSelectedPlanId] = useState(() => {
         const list = getTrainingPlans();
@@ -1199,6 +1220,12 @@ const TrainingPlans = ({ activities = [], onOpenActivity, raceId = null }) => {
         <WorkoutRow
             key={w.id}
             workout={w}
+            forecastDays={forecast?.days ?? null}
+            forecastSource={forecastSource}
+            wx={forecast?.days[w.date] ? {
+                day: forecast.days[w.date],
+                best: [forecast.today, forecast.tomorrow].find((d) => d?.date === w.date) ?? null,
+            } : null}
             variant={variant}
             todayISO={todayISO}
             actual={w.date <= todayISO ? workoutActual(w, byDay) : null}

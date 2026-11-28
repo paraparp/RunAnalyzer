@@ -339,7 +339,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
 
   // ── 3. Motor fisiológico: PMC, wearables y telemetría ─────────────────────
   const { pmc } = useCalibratedPMC(activities);
-  const { forecast, useMyLocation } = useForecast(runs);
+  const { forecast, source: forecastSource } = useForecast(runs);
   const { garmin, sleep } = useGarminWearableData();
   // "Ahora" fijo por montaje: las ventanas de 7/28/60 días son el corazón de
   // todo esto y no pueden moverse entre repintados. Solo lo mueve "Recalcular".
@@ -935,6 +935,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
     ? [
         ...readiness.breakdown.map(b => `${PART_LABEL[b.key]}: ${b.points} pts × ${Math.round(b.weight * 100)} %${b.ref ? `  (${b.ref})` : ''}`),
         `Media ponderada: ${readiness.raw}`,
+        readiness.vetoes?.length ? `Veto (sin calidad hoy): ${readiness.vetoes.join(', ')}` : null,
         readiness.redFlags.length
           ? `Señales rojas: ${readiness.redFlags.join(', ')}${readiness.capped ? ` → tope ${readiness.score}` : ''}`
           : 'Sin señales rojas',
@@ -1427,7 +1428,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
             <TodayPlannedSession
               session={todaySession}
               forecast={forecast}
-              onUseLocation={useMyLocation}
+              forecastSource={forecastSource}
               day={todayWorkout.day}
               todayISO={todayISO}
               adapted={adaptedSession}
@@ -1435,7 +1436,9 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
               onToggleAdapted={toggleAdapted}
               onSendAdapted={adaptedSession ? sendAdapted : undefined}
               sendState={adaptSend}
-              action={<DetailLink onClick={() => onNavigate('planner')}>Planificador</DetailLink>}
+              action={todaySession.source === 'training_plan'
+                ? <DetailLink onClick={() => onNavigate('trainingplans')}>Ver plan</DetailLink>
+                : <DetailLink onClick={() => onNavigate('planner')}>Planificador</DetailLink>}
             />
           )}
         </div>

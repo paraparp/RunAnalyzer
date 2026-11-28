@@ -373,3 +373,44 @@ describe('pickSleep', () => {
     expect(bad.score).toBeLessThan(good.score);
   });
 });
+
+describe('computeReadiness · pesos y vetos', () => {
+  const baseline = { balancedLow: 50, balancedUpper: 70 };
+
+  it('manda la media de 7 días de VFC, no la lectura suelta de hoy', () => {
+    const dipHoy = computeReadiness({ hrv: { latest: 47, hrv7: 62, baseline } });
+    const semanaBaja = computeReadiness({ hrv: { latest: 62, hrv7: 47, baseline } });
+    expect(semanaBaja.score).toBeLessThan(dipHoy.score);
+    expect(semanaBaja.redFlags).toContain('VFC 7 d bajo tu rango');
+    expect(dipHoy.redFlags).toHaveLength(0); // −6 % un día es ruido, no roja
+  });
+
+  it('una VFC muy por encima del rango no puntúa más que una alta normal', () => {
+    const alta = computeReadiness({ hrv: { latest: 72, hrv7: 72, baseline } });
+    const disparada = computeReadiness({ hrv: { latest: 90, hrv7: 90, baseline } });
+    expect(disparada.score).toBeLessThan(alta.score);
+  });
+
+  it('respiración y FC de reposo al alza a la vez vetan por posible enfermedad', () => {
+    const r = computeReadiness({
+      rhr: { latest: 52.5, r7: 51, r28: 50 }, // +5 %… pero basta +3 %
+      resp: { latest: 15.2, r7: 14.5, r28: 14 },
+      pmc: { tsb: 15 },
+    });
+    expect(r.vetoes.join()).toContain('enfermedad');
+    expect(r.score).toBeLessThanOrEqual(58);
+  });
+
+  it('el Body Battery pesa poco y no tiene señal roja propia', () => {
+    const r = computeReadiness({ bb: { high: 30, avg7: 35 }, hrv: { latest: 65, hrv7: 65, baseline } });
+    expect(r.redFlags).toHaveLength(0);
+    expect(r.breakdown.find(b => b.key === 'bb').weight).toBeLessThan(0.2);
+  });
+
+  it('el sueño mira la duración y la deuda de 3 noches', () => {
+    const largo = computeReadiness({ sleep: { score: 70, durationMin: 480, dur3: 470 } });
+    const corto = computeReadiness({ sleep: { score: 70, durationMin: 310, dur3: 360 } });
+    expect(corto.score).toBeLessThan(largo.score);
+    expect(corto.redFlags).toContain('sueño < 5,5 h');
+  });
+});

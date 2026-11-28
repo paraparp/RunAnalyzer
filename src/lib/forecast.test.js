@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestWindow, homeLocation, shapeForecast } from './forecast';
+import { alternatives, bestWindow, homeLocation, shapeForecast } from './forecast';
 
 describe('homeLocation', () => {
   it('elige la celda más repetida e ignora indoor', () => {
@@ -31,9 +31,21 @@ describe('shapeForecast', () => {
       daily: { time: ['2026-11-28'], weather_code: [61], temperature_2m_max: [16.4], temperature_2m_min: [7.6], precipitation_probability_max: [70] },
     };
     const f = shapeForecast(json, new Date(2026, 10, 28, 9));
-    expect(f.days['2026-11-28']).toEqual({ cond: 'rain', hi: 16, lo: 8, p: 70 });
+    expect(f.days['2026-11-28']).toMatchObject({ cond: 'rain', hi: 16, lo: 8, p: 70 });
     expect(f.today).toMatchObject({ t: 14, cond: 'sun', rainFrom: 18 });
     expect(f.today.window.start).toBe(9);
     expect(f.tomorrow).toBeNull();
+  });
+});
+
+describe('alternatives', () => {
+  const day = (rain, wbgt) => ({ window: { rain, wbgt, penaltyPct: 0 } });
+  it('propone el día vecino sin lluvia', () => {
+    const days = { '2026-11-28': day(80, 10), '2026-11-29': day(0, 11), '2026-11-27': day(0, 9) };
+    expect(alternatives(days, '2026-11-28', '2026-11-28').better.date).toBe('2026-11-29');
+  });
+  it('no propone nada si la diferencia es pequeña', () => {
+    const days = { '2026-11-28': day(0, 10), '2026-11-29': day(0, 12) };
+    expect(alternatives(days, '2026-11-28', '2026-11-28').better).toBeNull();
   });
 });
