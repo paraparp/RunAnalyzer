@@ -3,10 +3,19 @@
   "headers": [
     {
       "source": "/(sw.js|manifest.webmanifest)",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/push/test",
+      "destination": "/api/sync?action=push-test"
+    },
     {
       "source": "/.well-known/oauth-authorization-server",
       "destination": "/api/oauth/authorization-server-metadata"

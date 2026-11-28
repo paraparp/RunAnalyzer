@@ -14,12 +14,35 @@
 // endpoint mueve credenciales de terceros y no puede quedar abierto.
 // ============================================================================
 import { runFullSync, listSyncableUsers } from './_lib/mcp-sync.js';
-import { notifyUser } from './_lib/push.js';
+import { notifyUser, sendToUser } from './_lib/push.js';
+import { ensureAuth } from './_lib/auth.js';
 
 // El sync completo de un usuario (Garmin + backlog) puede irse a minutos.
 export const config = { maxDuration: 300 };
 
+// Notificación de prueba del usuario autenticado (botón de Ajustes). Vive aquí y
+// no en su propio archivo porque el plan Hobby de Vercel admite como mucho 12
+// funciones serverless; `/api/push/test` llega por un rewrite de vercel.json.
+export async function pushTest(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+  const user = await ensureAuth(req, res);
+  if (!user) return;
+  try {
+    const r = await sendToUser(user.id, {
+      title: 'Avisos activados',
+      body: 'Te escribiré por la mañana con la sesión de hoy y al sincronizar lo que corras.',
+      tag: 'push-test',
+      url: '/',
+    });
+    if (r.error) return res.status(500).json(r);
+    res.json(r);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+}
+
 export default async function handler(req, res) {
+  if (req.query?.action === 'push-test') return pushTest(req, res);
   if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).end();
 
   const secret = process.env.CRON_SECRET;

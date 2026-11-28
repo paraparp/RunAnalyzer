@@ -11,7 +11,7 @@ import garminActivities from './api/garmin/activities.js';
 import garminWorkouts from './api/garmin/workouts.js';
 import garminMetrics from './api/garmin/metrics.js';
 import admin from './api/admin.js';
-import pushTest from './api/push/test.js';
+import { pushTest } from './api/sync.js';
 import pkg from 'garmin-connect';
 const { GarminConnect } = pkg;
 
