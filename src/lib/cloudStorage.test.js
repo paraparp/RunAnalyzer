@@ -11,45 +11,69 @@ const db = vi.hoisted(() => ({
   failSelect: 0, failUpsert: false, failDelete: false, selects: 0,
 }));
 
-vi.mock('./supabase', () => ({
-  supabase: {
-    from: () => ({
-      select: () => ({
-        eq: async (_col, userId) => {
-          db.selects++;
-          if (db.failSelect > 0) { db.failSelect--; return { data: null, error: { message: 'HTTP 522' } }; }
+// El arranque hace dos lecturas (lista de (key, updated_at) y luego los valores
+// que cambiaron, con `.in()`), y el upsert pide de vuelta `updated_at`. El doble
+// imita las dos formas: se puede esperar el builder tal cual o encadenarle más.
+vi.mock('./supabase', () => {
+  let clock = 0;
+  const read = (cols, userId, keys = null) => {
+    db.selects++;
+    if (db.failSelect > 0) { db.failSelect--; return { data: null, error: { message: 'HTTP 522' } }; }
+    const rows = db.rows.filter((r) => r.user_id === userId && (!keys || keys.includes(r.key)));
+    return {
+      data: rows.map((r) => (cols.includes('value')
+        ? { key: r.key, value: r.value, updated_at: r.updated_at }
+        : { key: r.key, updated_at: r.updated_at })),
+      error: null,
+    };
+  };
+  const writeRows = (rows) => {
+    db.upserts.push(...rows);
+    if (db.failUpsert) return { data: null, error: { message: 'upsert 522' } };
+    let last = null;
+    for (const row of rows) {
+      const stamped = { ...row, updated_at: `t${++clock}` };
+      const i = db.rows.findIndex((r) => r.user_id === row.user_id && r.key === row.key);
+      if (i >= 0) db.rows[i] = stamped; else db.rows.push(stamped);
+      last = stamped;
+    }
+    return { data: last ? { updated_at: last.updated_at } : null, error: null };
+  };
+  return {
+    supabase: {
+      from: () => ({
+        select: (cols) => ({
+          eq: (_col, userId) => ({
+            in: async (_c, keys) => read(cols, userId, keys),
+            then: (resolve, reject) => Promise.resolve(read(cols, userId)).then(resolve, reject),
+          }),
+        }),
+        upsert: (payload) => {
+          const rows = Array.isArray(payload) ? payload : [payload];
+          let result = null;
+          const run = () => (result ??= writeRows(rows));
           return {
-            data: db.rows.filter((r) => r.user_id === userId).map(({ key, value }) => ({ key, value })),
-            error: null,
+            select: () => ({ maybeSingle: async () => run() }),
+            then: (resolve, reject) => Promise.resolve(run()).then((r) => ({ error: r.error })).then(resolve, reject),
           };
         },
+        delete: () => {
+          const f = {};
+          const builder = {
+            eq(col, val) { f[col] = val; return builder; },
+            then(resolve, reject) {
+              db.deletes.push({ ...f });
+              if (db.failDelete) return Promise.resolve({ error: { message: 'delete 522' } }).then(resolve, reject);
+              db.rows = db.rows.filter((r) => !(r.user_id === f.user_id && r.key === f.key));
+              return Promise.resolve({ error: null }).then(resolve, reject);
+            },
+          };
+          return builder;
+        },
       }),
-      upsert: async (payload) => {
-        const rows = Array.isArray(payload) ? payload : [payload];
-        db.upserts.push(...rows);
-        if (db.failUpsert) return { error: { message: 'upsert 522' } };
-        for (const row of rows) {
-          const i = db.rows.findIndex((r) => r.user_id === row.user_id && r.key === row.key);
-          if (i >= 0) db.rows[i] = row; else db.rows.push(row);
-        }
-        return { error: null };
-      },
-      delete: () => {
-        const f = {};
-        const builder = {
-          eq(col, val) { f[col] = val; return builder; },
-          then(resolve, reject) {
-            db.deletes.push({ ...f });
-            if (db.failDelete) return Promise.resolve({ error: { message: 'delete 522' } }).then(resolve, reject);
-            db.rows = db.rows.filter((r) => !(r.user_id === f.user_id && r.key === f.key));
-            return Promise.resolve({ error: null }).then(resolve, reject);
-          },
-        };
-        return builder;
-      },
-    }),
-  },
-}));
+    },
+  };
+});
 
 // localStorage no existe en el entorno de node de vitest; el módulo lo usa siempre
 // dentro de try/catch, así que el doble también sabe fallar (modo privado / cuota).
@@ -65,7 +89,7 @@ const ls = vi.hoisted(() => {
 vi.stubGlobal('localStorage', ls);
 
 const cloudStorage = (await import('./cloudStorage')).default;
-const { hydrate, flush, reset, isDegraded, onDegradedChange } = await import('./cloudStorage');
+const { hydrate, flush, reset, isDegraded, onDegradedChange, planHydrate } = await import('./cloudStorage');
 
 const DEBOUNCE = 2000;
 const settle = async (ms = DEBOUNCE) => { await vi.advanceTimersByTimeAsync(ms); };
@@ -237,7 +261,8 @@ describe('resiliencia', () => {
     await settle(1000);
     await p;
 
-    expect(db.selects).toBe(2);
+    // Lista de claves (falla y se reintenta) + descarga de los valores que faltan.
+    expect(db.selects).toBe(3);
     expect(isDegraded()).toBe(false);
     expect(cloudStorage.getItem('ai_model')).toBe('opus');
   });
@@ -392,5 +417,25 @@ describe('sesión', () => {
     await settle();
     expect(db.upserts).toHaveLength(1);
     expect(db.upserts[0].user_id).toBe('u2');
+  });
+});
+
+describe('planHydrate (copia local de IndexedDB frente a la nube)', () => {
+  const snap = (entries) => new Map(Object.entries(entries).map(([k, t]) => [k, { v: `valor-${k}`, t }]));
+
+  it('descarga solo lo que cambió o falta, conserva lo igual y suelta lo borrado', () => {
+    const plan = planHydrate(
+      snap({ stravaData: 't1', training_plans: 't2', viejo: 't0' }),
+      [{ key: 'stravaData', updated_at: 't1' }, { key: 'training_plans', updated_at: 't9' }, { key: 'nuevo', updated_at: 't3' }],
+    );
+    expect(plan).toEqual({ keep: ['stravaData'], fetch: ['training_plans', 'nuevo'], drop: ['viejo'] });
+  });
+
+  it('una copia sin fecha (escrita sin confirmar) se vuelve a pedir', () => {
+    expect(planHydrate(snap({ a: null }), [{ key: 'a', updated_at: 't1' }]).fetch).toEqual(['a']);
+  });
+
+  it('sin copia local, lo descarga todo (como antes)', () => {
+    expect(planHydrate(new Map(), [{ key: 'a', updated_at: 't1' }, { key: 'b', updated_at: 't2' }]).fetch).toEqual(['a', 'b']);
   });
 });

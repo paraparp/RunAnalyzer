@@ -33,6 +33,7 @@
     "framer-motion": "^12.25.0",
     "garmin-connect": "^1.6.2",
     "i18next": "^25.10.10",
+    "idb-keyval": "^6.3.0",
     "jose": "^5.10.0",
     "jspdf": "^4.1.0",
     "jspdf-autotable": "^5.0.7",
