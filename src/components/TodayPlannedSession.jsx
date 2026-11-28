@@ -26,14 +26,42 @@ const sourceLabel = (session) => (
 
 const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
+const COND_ICON = { sun: '☀', moon: '☾', partly: '⛅', cloud: '☁', rain: '☂' };
+const COND_LABEL = { sun: 'despejado', moon: 'despejado', partly: 'nubes y claros', cloud: 'nublado', rain: 'lluvia' };
+
+/** Una línea discreta con el tiempo de hoy: franja más fresca, lluvia y coste por calor si lo hay. */
+export function WeatherLine({ forecast, onUseLocation }) {
+  const t = forecast?.today;
+  if (!t) return null;
+  const w = t.window;
+  const hot = w?.penaltyPct >= 2;
+  const parts = [
+    `${COND_ICON[t.cond]} ${t.t}°`,
+    w && `mejor franja ${w.start}–${w.end} h${w.wbgt != null ? ` (WBGT ${Math.round(w.wbgt)})` : ''}`,
+    t.rainFrom != null && (t.rainFrom <= new Date().getHours() ? 'lloviendo' : `lluvia desde las ${t.rainFrom} h`),
+  ].filter(Boolean);
+  return (
+    <p className="text-[11px] text-slate-400 dark:text-white/40 flex flex-wrap items-center gap-x-1.5">
+      <span>{parts.join(' · ')}</span>
+      {hot && <span className="text-amber-600 dark:text-amber-400">· calor: +{Math.round(w.penaltyPct)} % a ritmo exigente</span>}
+      {onUseLocation && (
+        <button type="button" onClick={onUseLocation} className="underline decoration-dotted hover:text-slate-600 dark:hover:text-white/70">
+          usar mi ubicación
+        </button>
+      )}
+    </p>
+  );
+}
+
 /** La semana del plan (lunes-domingo) con hoy marcado: deja ver de un vistazo que hoy es hueco. */
-function WeekStrip({ week, todayISO }) {
+function WeekStrip({ week, todayISO, days }) {
   if (!Array.isArray(week) || !week.length) return null;
   return (
     <div className="grid grid-cols-7 gap-1">
       {week.map((d, i) => {
         const w = d.workouts.find((x) => x.status !== 'skipped') ?? d.workouts[0];
         const isToday = d.date === todayISO;
+        const wx = days?.[d.date];
         const rest = !w || w.status === 'skipped' || isRestWorkout(w);
         const tone = !w
           ? 'bg-slate-50 text-slate-400 dark:bg-white/[0.06] dark:text-white/45'
@@ -45,13 +73,14 @@ function WeekStrip({ week, todayISO }) {
         return (
           <div
             key={d.date}
-            title={w ? `${w.type}${w.summary ? ` — ${w.summary}` : ''}` : 'Descanso'}
+            title={`${w ? `${w.type}${w.summary ? ` — ${w.summary}` : ''}` : 'Descanso'}${wx ? ` · ${COND_LABEL[wx.cond]} ${wx.lo}–${wx.hi}°${wx.p >= 30 ? `, ${wx.p} % lluvia` : ''}` : ''}`}
             className={`flex flex-col items-center gap-0.5 px-1 py-1.5 rounded text-center ${tone} ${isToday ? 'ring-2 ring-blue-500' : ''}`}
           >
             <span className="text-label font-bold uppercase">{WEEKDAYS[i]}</span>
             <span className="text-[10px] font-semibold leading-tight truncate w-full">
               {w ? (w.status === 'done' ? '✓' : rest ? '—' : (Number.isFinite(w.distance_km) ? `${w.distance_km}k` : w.type)) : '—'}
             </span>
+            {wx && <span aria-hidden className="text-[10px] leading-none opacity-60">{COND_ICON[wx.cond]}</span>}
           </div>
         );
       })}
@@ -239,15 +268,18 @@ function bodyFromPlanDay(day) {
   };
 }
 
-export default function TodayPlannedSession({ session, day, todayISO, action, adapted = null, showingAdapted = false, onToggleAdapted, onSendAdapted, sendState }) {
+export default function TodayPlannedSession({ forecast = null, onUseLocation, session, day, todayISO, action, adapted = null, showingAdapted = false, onToggleAdapted, onSendAdapted, sendState }) {
   const banner = adapted && (
     <AdaptedBanner session={session} showing={showingAdapted} onToggle={onToggleAdapted} onSend={onSendAdapted} sendState={sendState} />
   );
+
+  const wx = <WeatherLine forecast={forecast} onUseLocation={onUseLocation} />;
 
   if (showingAdapted && adapted) {
     return (
       <Card>
         <Header session={{ ...session, isRace: false, rest: false }} day={day} action={action} />
+        {wx}
         <PlanBody session={bodyFromPlanDay(adapted)} />
         {banner}
       </Card>
@@ -258,6 +290,7 @@ export default function TodayPlannedSession({ session, day, todayISO, action, ad
     return (
       <Card>
         <Header session={session} day={day} action={action} />
+        {wx}
         <div>
           <p className="text-lg font-black text-slate-900 dark:text-white">{session.title}</p>
           <p className="text-xs text-slate-500 dark:text-white/55">
@@ -275,6 +308,7 @@ export default function TodayPlannedSession({ session, day, todayISO, action, ad
   return (
     <Card>
       <Header session={session} day={day} action={action} />
+        {wx}
       {session.source === 'training_plan' && session.workout ? (
         <>
           <div>
@@ -295,7 +329,7 @@ export default function TodayPlannedSession({ session, day, todayISO, action, ad
       {session.source === 'training_plan' && <CoachNote note={session.coachNote} />}
       <Conflict session={session} adapted={adapted} />
       {banner}
-      {session.source === 'training_plan' && <WeekStrip week={session.week} todayISO={todayISO} />}
+      {session.source === 'training_plan' && <WeekStrip week={session.week} todayISO={todayISO} days={forecast?.days} />}
     </Card>
   );
 }

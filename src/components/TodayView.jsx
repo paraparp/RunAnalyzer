@@ -19,6 +19,7 @@ import useAIInsights from '../hooks/useAIInsights';
 import { CoachBadge, CoachBanners, CoachDisclosure, CoachMD, CoachSettings, CoachText } from './CoachAI';
 import { CUR_BADGES, TREND_BADGES, deriveStatusKey, deriveTrendKey, formatTs } from '../lib/aiInsights';
 import TodayPlannedSession, { UpcomingSession } from './TodayPlannedSession';
+import useForecast from '../hooks/useForecast';
 import { computeReadiness, pickSleep, garminSignals } from '../lib/athleteContext';
 import { getPrimaryTargetRace, getTargetRaces, daysUntil, formatMinutes, TARGET_RACES_EVENT } from '../lib/targetRaces';
 import { DISTANCE_KM } from '../lib/raceDistances';
@@ -338,6 +339,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
 
   // ── 3. Motor fisiológico: PMC, wearables y telemetría ─────────────────────
   const { pmc } = useCalibratedPMC(activities);
+  const { forecast, useMyLocation } = useForecast(runs);
   const { garmin, sleep } = useGarminWearableData();
   // "Ahora" fijo por montaje: las ventanas de 7/28/60 días son el corazón de
   // todo esto y no pueden moverse entre repintados. Solo lo mueve "Recalcular".
@@ -1424,6 +1426,8 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
           ) : (
             <TodayPlannedSession
               session={todaySession}
+              forecast={forecast}
+              onUseLocation={useMyLocation}
               day={todayWorkout.day}
               todayISO={todayISO}
               adapted={adaptedSession}
