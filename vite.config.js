@@ -5,6 +5,8 @@ import { getBuildInfo } from './scripts/version.js'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // El pool por defecto (forks) no arranca con Node 26: "reading 'config'" en describe().
+  test: { pool: 'vmThreads' },
   plugins: [
     react(),
     VitePWA({
