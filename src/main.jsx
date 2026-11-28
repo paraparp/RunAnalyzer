@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './index.css';
-import './i18n';
+import { i18nReady } from './i18n';
 import './hooks/useTheme'; // aplica el tema y sigue al sistema desde el arranque
 import { buildInfo } from './lib/buildInfo';
 import PWAPrompts from './components/PWAPrompts';
@@ -16,11 +16,13 @@ window.__APP_BUILD__ = buildInfo;
 // navegador no lo borre por falta de espacio (Chrome lo concede sin preguntar si está instalada).
 navigator.storage?.persist?.().catch(() => {});
 
-createRoot(document.getElementById('root')).render(
+// Se pinta con el idioma ya cargado (su chunk se pide nada más ejecutarse este;
+// tras la primera visita sale del service worker). Si falla, se pinta igual.
+i18nReady.catch(() => {}).finally(() => createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <App />
       <PWAPrompts />
     </BrowserRouter>
   </StrictMode>,
-);
+));
