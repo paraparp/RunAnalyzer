@@ -2,13 +2,18 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { getBuildInfo } from './scripts/version.js'
+import { visualizer } from 'rollup-plugin-visualizer'
+
+// `npm run analyze`: build con el mapa del bundle en dist/stats.html (tamaño bruto,
+// gzip y brotli por módulo). Fuera de ese script no se genera nada.
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   // El pool por defecto (forks) no arranca con Node 26: "reading 'config'" en describe().
   test: { pool: 'vmThreads' },
   plugins: [
     react(),
+    mode === 'analyze' && visualizer({ filename: 'dist/stats.html', gzipSize: true, brotliSize: true, template: 'treemap' }),
     VitePWA({
       // 'prompt': la app avisa de la nueva versión y el usuario decide cuándo recargar
       // (ver src/components/PWAPrompts.jsx); así no se pierde un chat o un formulario a medias.
@@ -148,4 +153,4 @@ export default defineConfig({
       '/api': 'http://localhost:3001',
     },
   },
-})
+}))

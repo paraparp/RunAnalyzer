@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { exchangeToken, getActivities, getAthleteStats } from '../services/strava';
-import { Card, Title, Text, Flex } from "@tremor/react";
 
 const StravaCallback = ({ onConnect }) => {
     const [searchParams] = useSearchParams();
@@ -56,13 +55,13 @@ const StravaCallback = ({ onConnect }) => {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
-            <Card className="max-w-md mx-auto p-8 text-center ring-1 ring-slate-200 shadow-lg">
-                <Flex flexDirection="col" className="items-center gap-4">
+            <div className="w-full max-w-md mx-auto p-8 text-center rounded-lg bg-white ring-1 ring-slate-200 shadow-lg">
+                <div className="flex flex-col items-center gap-4">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
-                    <Title className="text-xl text-slate-800">Conectando...</Title>
-                    <Text className="text-slate-500">{status}</Text>
-                </Flex>
-            </Card>
+                    <h2 className="text-xl font-medium text-slate-800">Conectando...</h2>
+                    <p className="text-sm text-slate-500">{status}</p>
+                </div>
+            </div>
         </div>
     );
 };

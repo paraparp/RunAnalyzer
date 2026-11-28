@@ -4,7 +4,8 @@ import { supabase } from './lib/supabase';
 import cloudStorage, { hydrate, reset as resetCloudStorage, flush as flushCloudStorage } from './lib/cloudStorage';
 import { useTranslation } from 'react-i18next';
 import './App.css';
-import StravaCallback from './components/StravaCallback';
+// Solo se monta al volver del login de Strava: bajo demanda, fuera del arranque.
+const StravaCallback = lazy(() => import('./components/StravaCallback'));
 import OfflineBanner from './components/OfflineBanner';
 // El chat solo se monta al abrirlo: con él bajan el renderizador OpenUI, el
 // markdown y el cliente de IA, que no hacen falta para pintar la app.
@@ -1046,7 +1047,7 @@ function App() {
       <OfflineBanner />
       <Routes>
         <Route path="/strava-callback" element={
-          <StravaCallback onConnect={handleStravaConnected} />
+          <Suspense fallback={<AppSplash />}><StravaCallback onConnect={handleStravaConnected} /></Suspense>
         } />
         <Route path="/:view?/:raceId?" element={
           !user ? (
