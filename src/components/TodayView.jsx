@@ -31,6 +31,7 @@ import LastRunPanel from './today/LastRunPanel';
 import CoachReading from './today/CoachReading';
 import SessionReviewCard from './today/SessionReviewCard';
 import AdjustProposal, { AdjustNotice } from './today/AdjustProposal';
+import PushInvite from './today/PushInvite';
 import { PRESS } from './today/todayTheme';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -218,6 +219,8 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
           <span>{busy ? 'Recalculando…' : ai.loading ? 'Analizando…' : 'Recalcular'}</span>
         </button>
       </div>
+
+      <PushInvite />
 
       <RaceStrip races={upcomingRaces} targetRace={targetRace} onNavigate={onNavigate} />
 

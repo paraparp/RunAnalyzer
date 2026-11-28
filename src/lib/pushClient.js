@@ -56,3 +56,21 @@ export async function sendTestPush() {
   if (!res.ok) throw new Error(body.error || `Error ${res.status}`);
   return body;
 }
+
+/**
+ * Al abrir la app: si el permiso ya está concedido, suscribe (o vuelve a guardar)
+ * este dispositivo sin preguntar nada. Sin permiso no hace nada: pedirlo exige un
+ * toque del usuario. Devuelve el estado para pintar (o no) la invitación.
+ */
+export async function syncPushSubscription() {
+  if (!pushSupported()) return 'unsupported';
+  if (Notification.permission === 'denied') return 'denied';
+  if (Notification.permission !== 'granted') return 'ask';
+  const reg = await navigator.serviceWorker.ready;
+  const sub = (await reg.pushManager.getSubscription())
+    ?? await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8(PUBLIC_KEY) });
+  const json = sub.toJSON();
+  const subs = readSubs();
+  if (!subs.some((s) => s.endpoint === json.endpoint)) writeSubs([...subs, json]);
+  return 'on';
+}
