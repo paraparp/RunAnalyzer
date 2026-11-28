@@ -21,6 +21,7 @@
     "@modelcontextprotocol/sdk": "^1.30.0",
     "@openuidev/react-lang": "^1.1.1",
     "@paraparp/ai-kit": "^0.4.1",
+    "@paraparp/open-meteo": "^0.1.0",
     "@supabase/supabase-js": "^2.108.2",
     "@tremor/react": "^3.18.7",
     "ai": "^6.0.77",
