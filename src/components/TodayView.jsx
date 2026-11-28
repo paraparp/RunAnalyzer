@@ -1035,7 +1035,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
                 <button
                   key={r.id}
                   type="button"
-                  onClick={() => onNavigate(`targets/${r.id}`)}
+                  onClick={() => onNavigate(`trainingplans/${r.id}`)}
                   title={isMain ? 'Carrera principal: abrir su plan' : 'Abrir el plan de esta carrera'}
                   className={`group text-left flex items-center gap-3 min-w-0 px-3 py-2 rounded-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white ${PRESS} ${isMain ? 'bg-white/10 hover:bg-white/15' : 'hover:bg-white/5'}`}
                 >

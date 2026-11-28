@@ -342,13 +342,47 @@ textarea {
 }
 
 .skeleton-delay {
-  animation: skeletonIn 0.2s ease-out 0.15s both, pulse 2s cubic-bezier(0.4, 0, 0.6, 1) 0.35s infinite;
+  animation: skeletonIn 0.2s ease-out 0.15s both;
+}
+
+/* Brillo que recorre los bloques del esqueleto */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Splash de arranque: aparece con retardo y barra indeterminada */
+.splash-in {
+  animation: skeletonIn 0.3s ease-out 0.1s both;
+}
+.splash-bar {
+  animation: splashBar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes splashBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton-delay {
     animation: skeletonIn 0.01s linear 0.15s both;
   }
+  .skeleton-shimmer::after { animation: none; }
+  .splash-bar { animation: none; width: 100%; opacity: 0.5; }
 }
 
 /* Hide scrollbar for nav tabs */

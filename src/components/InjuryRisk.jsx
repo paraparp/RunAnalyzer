@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, Title, Text } from '@tremor/react';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid,
-  Tooltip as RechartsTooltip, ResponsiveContainer, ReferenceArea
+  Line, XAxis, YAxis, CartesianGrid,
+  Tooltip as RechartsTooltip, ResponsiveContainer, ReferenceArea, ComposedChart, Bar
 } from 'recharts';
 import { 
   ShieldExclamationIcon, 
@@ -21,6 +21,7 @@ import cloudStorage from '../lib/cloudStorage';
 import { DIARY_EVENT, readDiary, subjectiveRisk, diaryRecommendations } from '../lib/wellnessDiary';
 import WellnessDiary from './WellnessDiary';
 import InjuryLog from './InjuryLog';
+import { INJURY_EVENT, readInjuries, priorInjuryRisk, injuryLabel } from '../lib/injuryLog';
 
 function getRiskLevel(score, t) {
   if (score < 35) return { label: t('injury.risk_levels.low'), color: COLORS.good, bg: 'bg-emerald-50 dark:bg-emerald-400/10', border: 'border-emerald-200 dark:border-emerald-300/25', text: 'text-emerald-700 dark:text-emerald-300' };
@@ -46,6 +47,14 @@ export default function InjuryRisk({ activities }) {
     return () => window.removeEventListener(DIARY_EVENT, reload);
   }, []);
   const subjective = useMemo(() => subjectiveRisk(diary, dayKey(new Date())), [diary]);
+  // Histórico de lesiones: la lesión previa es el predictor con más evidencia.
+  const [injuries, setInjuries] = useState(() => readInjuries(cloudStorage));
+  useEffect(() => {
+    const reload = () => setInjuries(readInjuries(cloudStorage));
+    window.addEventListener(INJURY_EVENT, reload);
+    return () => window.removeEventListener(INJURY_EVENT, reload);
+  }, []);
+  const prior = useMemo(() => priorInjuryRisk(injuries, dayKey(new Date())), [injuries]);
   const { riskScore, factors, context, historyData, recommendations } = useMemo(() => {
     if (!activities || activities.length === 0) return { riskScore: 0, factors: [], context: [], historyData: [], recommendations: [] };
 
@@ -153,10 +162,13 @@ export default function InjuryRisk({ activities }) {
     // --- Composite score ---
     // Con diario de la última semana, lo subjetivo pesa un 25 % y los factores de
     // carga se reescalan al 75 %; sin él, no se puntúa lo que no se sabe.
-    const loadShare = subjective ? 0.75 : 1;
+    // La lesión previa (si hay histórico) pesa un 20 %; la carga se reescala al resto.
+    const priorW = prior ? 0.20 : 0;
+    const diaryW = subjective ? 0.25 : 0;
+    const loadShare = 1 - priorW - diaryW;
     const weights = {
       ramp: 0.30 * loadShare, volume: 0.25 * loadShare, rest: 0.20 * loadShare,
-      monotony: 0.10 * loadShare, strain: 0.15 * loadShare, diary: subjective ? 0.25 : 0,
+      monotony: 0.10 * loadShare, strain: 0.15 * loadShare, diary: diaryW, prior: priorW,
     };
     const pct = (w) => `${Math.round(w * 100)}%`;
     const composite = Math.round(
@@ -165,7 +177,8 @@ export default function InjuryRisk({ activities }) {
       restRisk * weights.rest +
       monotonyRisk * weights.monotony +
       strainRisk * weights.strain +
-      (subjective?.score ?? 0) * weights.diary
+      (subjective?.score ?? 0) * weights.diary +
+      (prior?.score ?? 0) * weights.prior
     );
     const finalScore = Math.min(100, Math.max(0, composite));
 
@@ -181,6 +194,13 @@ export default function InjuryRisk({ activities }) {
         risk: subjective.score,
         weight: pct(weights.diary),
         detail: subjective.signals[0]?.reasons.join(', ') || `${subjective.entries} días anotados esta semana`,
+      }] : []),
+      ...(prior ? [{
+        name: 'Lesión previa (histórico)',
+        value: prior.active ? 'Activa' : prior.lastEnded != null ? `hace ${prior.lastEnded} d` : '—',
+        risk: prior.score,
+        weight: pct(weights.prior),
+        detail: prior.detail,
       }] : []),
     ];
 
@@ -202,34 +222,45 @@ export default function InjuryRisk({ activities }) {
     if (restDays7 <= 1) recs.push('Necesitas más días de descanso. Considera al menos 2 días de reposo por semana.');
     if (monotony > 1.5) recs.push('Varía más tus sesiones. Alterna días duros y suaves para reducir la monotonía.');
     recs.push(...diaryRecommendations(subjective));
+    if (prior?.active) recs.push('Tienes una lesión activa: que la carga la paute el dolor (≤3/10 durante y sin empeorar a las 24 h), no el plan.');
+    else if (prior?.lastEnded != null && prior.lastEnded <= 90) recs.push(`Volviste de lesión hace ${prior.lastEnded} días. Es la ventana con más recaídas: sube volumen antes que intensidad y mantén la fuerza.`);
+    if (!prior) recs.push('Sin histórico de lesiones. Registra abajo las que hayas tenido: la lesión previa es el factor de riesgo con más evidencia en corredores.');
     if (!subjective) recs.push('Sin diario esta semana, el índice solo ve la carga. Anota molestias y cómo estás abajo: entra en el cálculo con un 25 %.');
     if (finalScore < 35) recs.push('Tu riesgo de lesión es bajo. Buen trabajo manteniendo el equilibrio entre carga y descanso.');
 
     // --- History (weekly risk scores) ---
     const history = [];
-    const weeksForHistory = weekKeys.slice(-16);
+    const weeksForHistory = weekKeys.slice(-26);
+    // CTL al cierre de cada semana, para la rampa semanal (misma escala que el factor actual).
+    const ctlAtWeekEnd = {};
+    for (const p of pmcSeries) ctlAtWeekEnd[isoWeekKey(p.date)] = p.ctl;
     weeksForHistory.forEach((weekKey, wIdx) => {
-      // Simplified weekly risk based on volume change
       const wKm = weeklyKm[weekKey] || 0;
       const prevKey = wIdx > 0 ? weeksForHistory[wIdx - 1] : null;
       const prevKm = prevKey ? weeklyKm[prevKey] || 0 : wKm;
       const change = prevKm > 0 ? ((wKm - prevKm) / prevKm) * 100 : 0;
+      const ramp = prevKey && ctlAtWeekEnd[prevKey] != null ? (ctlAtWeekEnd[weekKey] ?? 0) - ctlAtWeekEnd[prevKey] : 0;
 
-      // Simple composite for history
-      const volR = change > 30 ? 80 : change > 20 ? 50 : change > 10 ? 25 : 0;
-      const simpleScore = Math.min(100, Math.max(0, Math.round(volR * 0.6 + (wKm > 0 ? 10 : 0))));
+      // Solo lo reconstruible a posteriori (rampa y volumen), con su peso relativo.
+      const rR = ramp > 10 ? 85 : ramp > 8 ? 60 : ramp > 5 ? 30 : ramp > 3 ? 10 : 0;
+      const vR = weeklyVolumeRamp(wKm, prevKm).risk;
+      const score = Math.round((rR * 0.30 + vR * 0.25) / 0.55);
 
       const parts = weekKey.split('-W');
+      const injured = injuries.filter((i) => isoWeekKey(i.start_date) <= weekKey && (!i.end_date || isoWeekKey(i.end_date) >= weekKey));
+      const started = injuries.filter((i) => isoWeekKey(i.start_date) === weekKey);
       history.push({
         week: `S${parts[1]}`,
-        risk: simpleScore,
+        risk: score,
         km: Math.round(wKm * 10) / 10,
         change: Math.round(change),
+        injured: injured.length ? 100 : null,
+        injuryLabel: started.map(injuryLabel).join(', ') || null,
       });
     });
 
     return { riskScore: finalScore, factors: factorsList, context: contextList, historyData: history, recommendations: recs };
-  }, [activities, pmcSeries, pmcCurrent, subjective, t]);
+  }, [activities, pmcSeries, pmcCurrent, subjective, prior, injuries, t]);
 
   const level = getRiskLevel(riskScore, t);
 
@@ -369,15 +400,16 @@ export default function InjuryRisk({ activities }) {
       {historyData.length > 2 && (
         <Card className="shadow-lg border-slate-200 dark:border-white/10">
           <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('injury.history')}</Title>
-          <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">{t('injury.history_desc')}</Text>
+          <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">Rampa de CTL y cambio de volumen por semana (lo reconstruible a posteriori). Las franjas rojas son semanas con alguna lesión del histórico.</Text>
           <div className="h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-              <LineChart data={historyData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+              <ComposedChart data={historyData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={COLORS.hairline} />
                 <XAxis dataKey="week" tick={AXIS_TICK} />
                 <YAxis domain={[0, 100]} tick={AXIS_TICK} />
                 <RechartsTooltip
-                  formatter={(val, name) => {
+                  formatter={(val, name, item) => {
+                    if (name === 'injured') return [item.payload.injuryLabel ? `empieza: ${item.payload.injuryLabel}` : 'en curso', 'Lesión'];
                     if (name === 'risk') return [`${val}`, t('injury.risk_label')];
                     if (name === 'km') return [`${val} km`, t('dashboard.distance')];
                     return [val, name];
@@ -388,8 +420,9 @@ export default function InjuryRisk({ activities }) {
                 <ReferenceArea y1={35} y2={55} fill={COLORS.caution} fillOpacity={0.06} />
                 <ReferenceArea y1={55} y2={75} fill={COLORS.elevated} fillOpacity={0.06} />
                 <ReferenceArea y1={75} y2={100} fill={COLORS.risk} fillOpacity={0.06} />
+                <Bar dataKey="injured" fill={COLORS.risk} fillOpacity={0.18} barCategoryGap={0} isAnimationActive={false} />
                 <Line type="monotone" dataKey="risk" stroke={COLORS.signal} strokeWidth={2} dot={{ r: 3 }} />
-              </LineChart>
+              </ComposedChart>
             </ResponsiveContainer>
           </div>
         </Card>
@@ -428,6 +461,8 @@ export default function InjuryRisk({ activities }) {
             <li><span className="font-semibold">Descanso (20%)</span> — Días sin actividad en los últimos 7 días. Mínimo 1-2 días.</li>
             <li><span className="font-semibold">Monotonía (10%)</span> — Variabilidad de la carga diaria. Más variación = menos riesgo.</li>
             <li><span className="font-semibold">Strain (15%)</span> — Carga total × monotonía. Valores altos indican sobreentrenamiento.</li>
+            <li><span className="font-semibold">Lesión previa</span> — Con histórico pesa un 20 % y la carga se reescala. Es el predictor con más respaldo en corredores (van der Worp 2015, Hulme 2017): sobre todo una lesión activa, una vuelta de menos de 90 días o una zona que ya ha recaído.</li>
+            <li><span className="font-semibold">Diario</span> — Con entradas esta semana, dolor y bienestar pesan un 25 %.</li>
           </ul>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-3">
             El <span className="font-semibold">ACWR</span> se muestra como contexto pero <span className="font-semibold">no puntúa</span>:

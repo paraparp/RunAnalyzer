@@ -83,6 +83,13 @@ export function weeklyVolume(plan, byDay, todayISO) {
   const first = weekStartKey(dates[0]);
   const last = weekStartKey(dates[dates.length - 1]);
   const weeks = [];
+  let peakKm = 0;
+  for (let ws = first; ws <= last; ws = addDays(ws, 7)) {
+    const we = addDays(ws, 6);
+    const km = workouts.filter((w) => w.date >= ws && w.date <= we && !isRestWorkout(w))
+      .reduce((s, w) => s + (Number(w.distance_km) || 0), 0);
+    peakKm = Math.max(peakKm, km);
+  }
   for (let ws = first; ws <= last; ws = addDays(ws, 7)) {
     const we = addDays(ws, 6);
     const inWeek = workouts.filter((w) => w.date >= ws && w.date <= we);
@@ -94,9 +101,14 @@ export function weeklyVolume(plan, byDay, todayISO) {
       for (let i = 0; i < 7; i++) for (const a of byDay.get(addDays(ws, i)) || []) m += Number(a.distance) || 0;
       actualKm = round1(m / 1000);
     }
+    // Referencia: el máximo de las 3 semanas previas (volver al nivel tras una
+    // descarga no es subir volumen). La primera semana del plan no cuenta si es
+    // floja: suele ser parcial o de recuperación. Tras una semana vacía, sin base.
     const prev = weeks[weeks.length - 1];
-    const rampPct = prev && prev.planned_km > 0 && plannedKm > 0
-      ? Math.round(((plannedKm - prev.planned_km) / prev.planned_km) * 100)
+    const refs = weeks.slice(-3).filter((w) => !(w === weeks[0] && w.planned_km < peakKm * 0.6));
+    const prevRef = prev?.planned_km > 0 ? Math.max(0, ...refs.map((w) => w.planned_km)) : 0;
+    const rampPct = prevRef > 0 && plannedKm > 0
+      ? Math.round(((plannedKm - prevRef) / prevRef) * 100)
       : null;
     weeks.push({
       week_start: ws,

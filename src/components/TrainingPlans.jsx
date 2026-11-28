@@ -922,10 +922,13 @@ const ADHERENCE_DOT = {
     planned: 'bg-rose-400', // ya pasó y sigue pendiente: no consta que se hiciera
 };
 
-const TrainingPlans = ({ activities = [], onOpenActivity }) => {
+const TrainingPlans = ({ activities = [], onOpenActivity, raceId = null }) => {
     const { t } = useTranslation();
     const [plans, setPlans] = useState(getTrainingPlans);
-    const [selectedPlanId, setSelectedPlanId] = useState(() => immediatePlanId(getTrainingPlans()));
+    const [selectedPlanId, setSelectedPlanId] = useState(() => {
+        const list = getTrainingPlans();
+        return (raceId && list.find((p) => p.raceId === raceId)?.id) || immediatePlanId(list);
+    });
     const [showPast, setShowPast] = useState(false);
     const [editingWorkout, setEditingWorkout] = useState(null); // 'new' | workout | null
     const [newPlanName, setNewPlanName] = useState('');

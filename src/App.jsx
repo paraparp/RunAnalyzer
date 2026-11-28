@@ -828,7 +828,7 @@ const Dashboard = ({ user, handleLogout }) => {
               const catId = activeCat?.id;
               if (catId === 'engine') return <Suspense fallback={null}><EngineVerdict runs={runningActivities} hrParams={hrParams} /></Suspense>;
               if (catId === 'load') return <Suspense fallback={null}><LoadVerdict activities={allActivities} /></Suspense>;
-              if (catId === 'racing') return <Suspense fallback={null}><RacingVerdict /></Suspense>;
+              if (catId === 'racing' && !['trainingplans', 'targets'].includes(currentView)) return <Suspense fallback={null}><RacingVerdict /></Suspense>;
               return null;
             })()}
 
@@ -853,7 +853,7 @@ const Dashboard = ({ user, handleLogout }) => {
                 racehistory: <RaceDetector activities={runningActivities} />,
                 criticalspeed: <CriticalSpeed activities={runningActivities} />,
                 planner:     <TrainingPlanner activities={runningActivities} />,
-                trainingplans: <TrainingPlans activities={runningActivities} onOpenActivity={openActivity} />,
+                trainingplans: <TrainingPlans key={routeId || 'all'} activities={runningActivities} onOpenActivity={openActivity} raceId={routeId} />,
                 predictor:   <RacePredictor activities={runningActivities} />,
                 fitness:     <FitnessHub activities={runningActivities} />,
                 health:      <HealthHub key={routeId} tab={routeId} activities={runningActivities} allActivities={allActivities} onOpenConnections={() => setCurrentView('connections')} onOpenActivity={openActivity} />,

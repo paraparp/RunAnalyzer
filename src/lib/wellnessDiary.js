@@ -39,6 +39,16 @@ export const BODY_ZONES = [
 ];
 const ZONE_BY_ID = Object.fromEntries(BODY_ZONES.map((z) => [z.id, z]));
 
+/** Puntos clicables de una vista: zona, lado del atleta y posición en el dibujo. */
+export function zoneSpots(view) {
+  // En la vista frontal la derecha del atleta queda a la izquierda del dibujo; en la trasera, al revés.
+  const sideAt = (leftOfDrawing) => (view === 'front' ? (leftOfDrawing ? 'R' : 'L') : (leftOfDrawing ? 'L' : 'R'));
+  return BODY_ZONES.filter((z) => z.view === view).flatMap((z) => (z.bilateral
+    ? [{ zone: z.id, side: sideAt(true), x: z.x, y: z.y }, { zone: z.id, side: sideAt(false), x: 120 - z.x, y: z.y }]
+    : [{ zone: z.id, side: 'C', x: z.x, y: z.y }]));
+}
+
+
 export const SIDE_LABEL = { L: 'izq.', R: 'dcha.', C: '' };
 
 /** Nombre legible de una molestia ("Rodilla dcha."). */

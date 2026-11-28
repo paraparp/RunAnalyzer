@@ -151,3 +151,48 @@ export function injuryTimeline(injuries, todayISO) {
   }
   return { rows: [...rows.values()], ticks };
 }
+
+/**
+ * Episodios agrupados por zona y lado ("knee:R"), para pintarlos en la silueta.
+ * Una lesión sin lado en zona bilateral cuenta en los dos lados.
+ */
+export function injuriesBySpot(injuries) {
+  const out = {};
+  for (const i of injuries) {
+    if (!i.zone) continue;
+    const sides = i.side ? [i.side] : ['L', 'R'];
+    for (const s of sides) {
+      const k = `${i.zone}:${s}`;
+      out[k] ??= { count: 0, active: false, ids: [] };
+      out[k].count += 1;
+      out[k].active ||= !i.end_date;
+      out[k].ids.push(i.id);
+    }
+  }
+  return out;
+}
+
+/**
+ * Riesgo por lesión previa (0-100). Es el predictor con más respaldo en
+ * corredores (van der Worp 2015; Hulme 2017; Toresdahl 2023): pesa sobre todo
+ * una lesión activa o terminada hace poco, y se suma si alguna zona ya ha recaído.
+ */
+export function priorInjuryRisk(injuries, todayISO) {
+  if (!injuries.length) return null;
+  const today = dayNumber(todayISO);
+  const active = injuries.filter((i) => !i.end_date);
+  const sinceEnd = injuries.filter((i) => i.end_date).map((i) => today - dayNumber(i.end_date));
+  const lastEnded = sinceEnd.length ? Math.min(...sinceEnd) : null;
+  const inYear = injuries.filter((i) => today - dayNumber(i.start_date) <= 365).length;
+  const { repeated } = injuryStats(injuries, todayISO);
+
+  let score;
+  let detail;
+  if (active.length) { score = 85; detail = `${active.length === 1 ? 'Lesión activa' : `${active.length} lesiones activas`}: ${injuryLabel(active[0])}`; }
+  else if (lastEnded <= 30) { score = 65; detail = `Terminó hace ${lastEnded} días: el tejido aún se está readaptando`; }
+  else if (lastEnded <= 90) { score = 40; detail = `Última lesión terminada hace ${lastEnded} días`; }
+  else if (inYear) { score = 20; detail = `${inYear} lesión${inYear > 1 ? 'es' : ''} en los últimos 12 meses`; }
+  else { score = 5; detail = 'Sin lesiones en el último año'; }
+  if (repeated) { score = Math.min(100, score + 10); detail += ` · recaídas en ${repeated.label} (${repeated.count})`; }
+  return { score, detail, active: active.length, lastEnded };
+}

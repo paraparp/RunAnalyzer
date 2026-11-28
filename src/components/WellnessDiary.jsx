@@ -3,9 +3,10 @@ import { PencilSquareIcon, CheckIcon } from '@heroicons/react/24/outline';
 import cloudStorage from '../lib/cloudStorage';
 import { toISODate } from '../lib/planSchedule';
 import {
-  BODY_ZONES, DIARY_EVENT, readDiary, saveEntry, painLabel, sessionRpeLoads,
+  zoneSpots, DIARY_EVENT, readDiary, saveEntry, painLabel, sessionRpeLoads,
 } from '../lib/wellnessDiary';
 import { COLORS } from '../lib/palette';
+import BodyFigure from './BodyFigure';
 
 // Diario de molestias, RPE y bienestar (lib/wellnessDiary). Alimenta el índice de
 // InjuryRisk, que escucha DIARY_EVENT para recalcular al guardar.
@@ -25,39 +26,22 @@ const addDays = (iso, n) => {
 // Silueta mínima (120 × 260): tronco, pelvis y dos piernas. Las zonas se
 // dibujan encima como puntos clicables, en espejo para el lado contrario.
 function Silhouette({ view, pains, selected, onPick }) {
-  const zones = BODY_ZONES.filter((z) => z.view === view);
   const levelOf = (zone, side) => pains.find((p) => p.zone === zone && p.side === side)?.level ?? 0;
-  // En la vista frontal la derecha del atleta queda a la izquierda del dibujo; en la trasera, al revés.
-  const sideAt = (isLeftOfDrawing) => (view === 'front' ? (isLeftOfDrawing ? 'R' : 'L') : (isLeftOfDrawing ? 'L' : 'R'));
   return (
-    <svg viewBox="0 0 120 262" className="w-full max-w-[150px]" role="group" aria-label={view === 'front' ? 'Vista frontal' : 'Vista trasera'}>
-      <g fill={COLORS.hairlineSoft} stroke={COLORS.hairlineStrong} strokeWidth="1">
-        <circle cx="60" cy="16" r="11" />
-        <rect x="40" y="30" width="40" height="78" rx="12" />
-        <rect x="38" y="104" width="44" height="24" rx="10" />
-        <rect x="39" y="122" width="17" height="118" rx="8" />
-        <rect x="64" y="122" width="17" height="118" rx="8" />
-        <ellipse cx="45" cy="250" rx="9" ry="6" />
-        <ellipse cx="75" cy="250" rx="9" ry="6" />
-      </g>
-      {zones.flatMap((z) => {
-        const spots = z.bilateral
-          ? [{ x: z.x, side: sideAt(true) }, { x: 120 - z.x, side: sideAt(false) }]
-          : [{ x: z.x, side: 'C' }];
-        return spots.map(({ x, side }) => {
-          const lvl = levelOf(z.id, side);
-          const isSel = selected?.zone === z.id && selected?.side === side;
-          return (
-            <g key={`${z.id}-${side}`} onClick={() => onPick({ zone: z.id, side })} className="cursor-pointer">
-              <title>{painLabel({ zone: z.id, side })}{lvl ? `: ${lvl}/10` : ''}</title>
-              <circle cx={x} cy={z.y} r={isSel ? 7.5 : 6} fill={painColor(lvl)} fillOpacity={lvl ? 0.9 : 0.5}
-                stroke={isSel ? COLORS.signal : COLORS.paper} strokeWidth={isSel ? 2.5 : 1.5} />
-              {lvl > 0 && <text x={x} y={z.y + 3} textAnchor="middle" fontSize="8" fontWeight="700" fill={COLORS.paper} pointerEvents="none">{lvl}</text>}
-            </g>
-          );
-        });
+    <BodyFigure view={view}>
+      {zoneSpots(view).map(({ zone, side, x, y }) => {
+        const lvl = levelOf(zone, side);
+        const isSel = selected?.zone === zone && selected?.side === side;
+        return (
+          <g key={`${zone}-${side}`} onClick={() => onPick({ zone, side })} className="cursor-pointer">
+            <title>{painLabel({ zone, side })}{lvl ? `: ${lvl}/10` : ''}</title>
+            <circle cx={x} cy={y} r={isSel ? 7.5 : 6} fill={painColor(lvl)} fillOpacity={lvl ? 0.9 : 0.5}
+              stroke={isSel ? COLORS.signal : COLORS.paper} strokeWidth={isSel ? 2.5 : 1.5} />
+            {lvl > 0 && <text x={x} y={y + 3} textAnchor="middle" fontSize="8" fontWeight="700" fill={COLORS.paper} pointerEvents="none">{lvl}</text>}
+          </g>
+        );
       })}
-    </svg>
+    </BodyFigure>
   );
 }
 

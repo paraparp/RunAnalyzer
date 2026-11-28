@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import Logo from './Logo';
 
-const BLOCK = 'rounded-md bg-slate-900/[0.06] dark:bg-white/[0.06]';
+const BLOCK = 'skeleton-shimmer rounded-md bg-slate-900/[0.06] dark:bg-white/[0.06]';
 
 /**
  * Esqueleto de una vista mientras baja su chunk (todas las secundarias son lazy).
@@ -36,10 +36,15 @@ export default function ViewSkeleton() {
 /** Pantalla completa de arranque: sesión resolviéndose o datos hidratándose. */
 export function AppSplash({ label }) {
   return (
-    <div role="status" className="min-h-screen flex items-center justify-center bg-bg">
-      <div className="flex flex-col items-center gap-4">
-        <Logo className="w-12 h-12 rounded-md animate-pulse motion-reduce:animate-none" />
-        {label && <span className="text-sm font-medium text-slate-500 dark:text-white/55">{label}</span>}
+    <div role="status" aria-live="polite" className="splash-in min-h-screen flex items-center justify-center bg-bg">
+      <div className="flex flex-col items-center">
+        <Logo className="w-11 h-11 rounded-lg shadow-sm" />
+        <div className="mt-6 h-[3px] w-40 overflow-hidden rounded-full bg-slate-900/[0.08] dark:bg-white/[0.08]">
+          <div className="splash-bar h-full w-2/5 rounded-full bg-blue-500" />
+        </div>
+        {label && (
+          <span className="mt-4 text-xs font-medium tracking-wide text-slate-500 dark:text-white/50">{label}</span>
+        )}
       </div>
     </div>
   );

@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { ClipboardDocumentListIcon, PlusIcon } from '@heroicons/react/24/outline';
 import cloudStorage from '../lib/cloudStorage';
 import { toISODate } from '../lib/planSchedule';
-import { BODY_ZONES } from '../lib/wellnessDiary';
+import { BODY_ZONES, painLabel, zoneSpots } from '../lib/wellnessDiary';
+import { COLORS } from '../lib/palette';
+import BodyFigure from './BodyFigure';
 import {
-  INJURY_EVENT, readInjuries, saveInjury, deleteInjury, injuryLabel, injuryDays, injuryStats, injuryTimeline,
+  injuriesBySpot, INJURY_EVENT, readInjuries, saveInjury, deleteInjury, injuryLabel, injuryDays, injuryStats, injuryTimeline,
 } from '../lib/injuryLog';
 
 // Histórico de lesiones (lib/injuryLog): cuándo empezó y acabó cada una. El diario
@@ -70,6 +72,43 @@ function Timeline({ timeline, titleOf, onPick }) {
   );
 }
 
+// Silueta con el histórico: el tamaño del punto es el número de episodios en esa
+// zona; rojo si alguno sigue activo. Al pulsar, la lista se filtra a esa zona.
+function InjuryBodyMap({ bySpot, spot, onSpot }) {
+  const max = Math.max(1, ...Object.values(bySpot).map((v) => v.count));
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div className="flex justify-center gap-2 w-full">
+        {['front', 'back'].map((view) => (
+          <BodyFigure key={view} view={view} className="w-full max-w-[130px]">
+            {zoneSpots(view).map(({ zone, side, x, y }) => {
+              const key = `${zone}:${side}`;
+              const v = bySpot[key];
+              const sel = spot === key;
+              const r = v ? 5 + (v.count / max) * 5 : 3;
+              return (
+                <g key={key} onClick={() => v && onSpot(sel ? null : key)} className={v ? 'cursor-pointer' : ''}>
+                  <title>{painLabel({ zone, side })}{v ? `: ${v.count} episodio${v.count > 1 ? 's' : ''}${v.active ? ' (activa)' : ''}` : ''}</title>
+                  <circle cx={x} cy={y} r={r}
+                    fill={v ? (v.active ? COLORS.risk : COLORS.caution) : COLORS.hairlineStrong}
+                    fillOpacity={v ? 0.85 : 0.35}
+                    stroke={sel ? COLORS.signal : COLORS.paper} strokeWidth={sel ? 2.5 : 1} />
+                  {v?.count > 1 && <text x={x} y={y + 3} textAnchor="middle" fontSize="8" fontWeight="700" fill={COLORS.paper} pointerEvents="none">{v.count}</text>}
+                </g>
+              );
+            })}
+          </BodyFigure>
+        ))}
+      </div>
+      <div className="flex gap-3 text-[11px] text-slate-500 dark:text-white/55">
+        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full" style={{ background: COLORS.risk }} />activa</span>
+        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full" style={{ background: COLORS.caution }} />pasada</span>
+        <span>tamaño = nº de episodios</span>
+      </div>
+    </div>
+  );
+}
+
 export default function InjuryLog() {
   const todayISO = toISODate(new Date());
   const [injuries, setInjuries] = useState(() => readInjuries(cloudStorage));
@@ -78,10 +117,13 @@ export default function InjuryLog() {
   const [confirmDelete, setConfirmDelete] = useState(null);
   const [filter, setFilter] = useState('all');
   const [picked, setPicked] = useState(null);
+  const [spot, setSpot] = useState(null);
 
   const stats = injuryStats(injuries, todayISO);
   const timeline = injuryTimeline(injuries, todayISO);
-  const visible = injuries.filter(FILTERS.find((f) => f.id === filter).match);
+  const bySpot = injuriesBySpot(injuries);
+  const spotIds = spot ? new Set(bySpot[spot]?.ids) : null;
+  const visible = injuries.filter(FILTERS.find((f) => f.id === filter).match).filter((i) => !spotIds || spotIds.has(i.id));
   const titleOf = (id) => {
     const i = injuries.find((x) => x.id === id);
     return `${injuryLabel(i)}: ${fmtDay(i.start_date)} – ${i.end_date ? fmtDay(i.end_date) : 'hoy'}`;
@@ -89,6 +131,7 @@ export default function InjuryLog() {
   // La barra lleva a su ficha; si el filtro la oculta, se quita el filtro.
   const pick = (id) => {
     setFilter('all');
+    setSpot(null);
     setPicked(id);
     requestAnimationFrame(() => document.getElementById(`injury-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
   };
@@ -176,9 +219,12 @@ export default function InjuryLog() {
       )}
 
       {injuries.length > 0 && (
-        <div className="space-y-2">
+        <div className="space-y-3">
           <p className="text-sm text-slate-600 dark:text-white/75 tabular-nums">{summaryOf(stats)}</p>
-          <Timeline timeline={timeline} titleOf={titleOf} onPick={pick} />
+          <div className="grid gap-4 md:grid-cols-[17rem_1fr] items-start">
+            <InjuryBodyMap bySpot={bySpot} spot={spot} onSpot={setSpot} />
+            <Timeline timeline={timeline} titleOf={titleOf} onPick={pick} />
+          </div>
         </div>
       )}
 
@@ -190,6 +236,11 @@ export default function InjuryLog() {
               className={`min-w-8 px-2 py-1 rounded-md text-xs font-semibold border tabular-nums ${filter === f.id ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white' : 'bg-white dark:bg-white/[0.03] text-slate-600 dark:text-white/75 border-slate-200 dark:border-white/10 hover:border-slate-400'}`}
             >{f.label} {injuries.filter(f.match).length}</button>
           ))}
+          {spot && (
+            <button type="button" onClick={() => setSpot(null)} className="px-2 py-1 rounded-md text-xs font-semibold border border-teal-600 text-teal-700 dark:border-teal-300 dark:text-teal-300">
+              {painLabel({ zone: spot.split(':')[0], side: spot.split(':')[1] })} ✕
+            </button>
+          )}
         </div>
       )}
 

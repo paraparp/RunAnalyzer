@@ -135,12 +135,15 @@ export function planWarnings(workouts, weeks, todayISO) {
     }
   }
 
+  // Semanas de recuperación o descarga (poco volumen) no necesitan tirada larga.
+  const peakKm = Math.max(0, ...weeks.map((w) => w.planned_km || 0));
   for (const wk of weeks) {
     if (wk.week_start < from) continue;
+    if (peakKm > 0 && (wk.planned_km || 0) < peakKm * 0.6) continue;
     const end = addDays(wk.week_start, 6);
     const inWeek = ahead.filter((w) => w.date >= wk.week_start && w.date <= end);
     const sessions = inWeek.filter((w) => workoutCategory(w) !== 'rest');
-    const hasLong = inWeek.some((w) => ['long', 'race'].includes(workoutCategory(w)));
+    const hasLong = inWeek.some((w) => ['long', 'race', 'test'].includes(workoutCategory(w)));
     if (sessions.length >= 3 && !hasLong) out.push({ type: 'no_long', week_start: wk.week_start });
   }
 
