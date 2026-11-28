@@ -6,7 +6,7 @@
 // ritmo min/km en la UI), por eso incluyen Walk/Hike. El criterio CIENTÍFICO de
 // "carrera" para el análisis (athleteContext.js → isRunning) es más estricto
 // (solo Run/TrailRun/VirtualRun): no unificar sin revisar ambos usos.
-import { formatPaceFromMinPerKm } from './timeFormat';
+import { formatPaceFromMinPerKm } from './timeFormat.js';
 
 export const RUN_TYPES = ['Run', 'TrailRun', 'VirtualRun', 'Walk', 'Hike'];
 export const RIDE_TYPES = ['Ride', 'VirtualRide'];

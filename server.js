@@ -11,6 +11,7 @@ import garminActivities from './api/garmin/activities.js';
 import garminWorkouts from './api/garmin/workouts.js';
 import garminMetrics from './api/garmin/metrics.js';
 import admin from './api/admin.js';
+import pushTest from './api/push/test.js';
 import pkg from 'garmin-connect';
 const { GarminConnect } = pkg;
 
@@ -96,6 +97,7 @@ app.get('/api/garmin/metrics', garminMetrics);
 // en .env: sin ella responde 500 en vez de 404.
 // ---------------------------------------------------------------------------
 app.all('/api/admin', admin);
+app.post('/api/push/test', pushTest);
 
 // POST /api/garmin/debug — inspecciona la respuesta cruda de Garmin para una
 // fecha. Solo desarrollo: no existe como función serverless.

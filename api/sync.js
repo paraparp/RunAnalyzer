@@ -14,6 +14,7 @@
 // endpoint mueve credenciales de terceros y no puede quedar abierto.
 // ============================================================================
 import { runFullSync, listSyncableUsers } from './_lib/mcp-sync.js';
+import { notifyUser } from './_lib/push.js';
 
 // El sync completo de un usuario (Garmin + backlog) puede irse a minutos.
 export const config = { maxDuration: 300 };
@@ -37,11 +38,20 @@ export default async function handler(req, res) {
     // En serie: cada usuario hace login en Garmin y varias decenas de requests.
     // En paralelo se dispararían los rate limits de Strava y Garmin a la vez.
     for (const id of users) {
+      let result;
       try {
-        results.push(await runFullSync(id, { force, backfill }));
+        result = await runFullSync(id, { force, backfill });
       } catch (e) {
-        results.push({ userId: id, error: e.message });
+        result = { userId: id, error: e.message };
       }
+      // Avisos push con los datos recién sincronizados (aviso de la mañana y
+      // revisión de la sesión). Un fallo aquí no tumba el sync.
+      try {
+        result.push = await notifyUser(id);
+      } catch (e) {
+        result.push = { error: e.message };
+      }
+      results.push(result);
     }
     res.json({ users: users.length, results });
   } catch (e) {

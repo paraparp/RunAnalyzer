@@ -4,6 +4,7 @@ import {
   ExclamationTriangleIcon, HeartIcon, KeyIcon, LockClosedIcon, TrashIcon, UserIcon,
 } from '@heroicons/react/24/outline';
 import useGarminConnection from '../hooks/useGarminConnection';
+import PushSettings from './PushSettings';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Ajustes › Conexiones. Reúne lo que la app necesita de terceros: la cuenta de
@@ -392,6 +393,9 @@ export default function Connections({ stravaData, onConnectStrava }) {
           </>
         )}
       </SectionCard>
+
+      {/* ── Avisos ─────────────────────────────────────────────────────────── */}
+      <PushSettings SectionCard={SectionCard} />
 
       <p className="text-xs text-slate-500 dark:text-white/55 leading-relaxed">
         El botón de sincronizar de la barra superior refresca los dos carriles a la vez (Strava y

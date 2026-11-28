@@ -55,6 +55,8 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       workbox: {
+        // Avisos push: los handlers de `push` y `notificationclick` (public/push-sw.js).
+        importScripts: ['push-sw.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         // Capturas: solo las usa el diálogo de instalación. Librerías pesadas y de uso
         // ocasional (diagramas, PDF, fórmulas): se cachean al usarse (ver runtimeCaching).
