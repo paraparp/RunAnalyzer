@@ -2,9 +2,10 @@
 // Garmin o el día del plan del Entrenador IA. La propuesta automática sigue
 // pintándose en TodayView; esto sustituye a esa tarjeta cuando hay plan.
 //
-// Plan adaptativo (lib/adaptivePlan): si la sesión es dura y el estado pide
-// descargar, se enseña por defecto la versión regenerativa (`adapted`), con
-// opción de volver a la original y de mandar la adaptada al reloj.
+// Plan adaptativo: TodayView pasa la propuesta de reajuste (`adjustSlot`,
+// lib/sessionAdjust) y, en cuanto hay carrera hoy, la revisión (`reviewSlot`,
+// lib/sessionReview). Si se aceptó la regenerativa (`showingAdapted`), se pinta
+// esa, con opción de volver a la original y de mandarla al reloj.
 import { workoutBlocks } from '../lib/todaySession';
 import { isRestWorkout } from '../lib/planActuals';
 import WorkoutCard from './WorkoutCard';
@@ -220,9 +221,9 @@ function AdaptedBanner({ session, showing, onToggle, onSend, sendState }) {
   return (
     <div className="p-3 rounded bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-900 dark:text-emerald-200 flex flex-col gap-2">
       <p>
-        <span className="font-bold">{showing ? 'Sesión adaptada a tu estado.' : 'Tu estado pide descargar.'}</span>{' '}
+        <span className="font-bold">{showing ? 'Sesión adaptada.' : 'Tu estado pide descargar.'}</span>{' '}
         {showing
-          ? <>La readiness o el TSB desaconsejan <span className="font-semibold">{original}</span> hoy: toca regenerativo. La original se puede reprogramar desde el Planificador.</>
+          ? <>Hoy va un regenerativo en lugar de <span className="font-semibold">{original}</span>. La original se puede reprogramar desde el plan.</>
           : <>Hay una versión regenerativa de <span className="font-semibold">{original}</span> lista.</>}
       </p>
       <div className="flex flex-wrap gap-2">
@@ -274,17 +275,26 @@ function bodyFromPlanDay(day) {
   };
 }
 
-export default function TodayPlannedSession({ forecast = null, forecastSource = null, session, day, todayISO, action, adapted = null, showingAdapted = false, onToggleAdapted, onSendAdapted, sendState }) {
-  const banner = adapted && (
-    <AdaptedBanner session={session} showing={showingAdapted} onToggle={onToggleAdapted} onSend={onSendAdapted} sendState={sendState} />
+export default function TodayPlannedSession({
+  forecast = null, forecastSource = null, session, day, todayISO, action,
+  adapted = null, showingAdapted = false, onToggleAdapted, onSendAdapted, sendState,
+  reviewSlot = null, adjustSlot = null,
+}) {
+  // Con la adaptada aceptada, el banner deja volver a la original y mandarla al reloj.
+  const banner = showingAdapted && adapted && (
+    <AdaptedBanner session={session} showing onToggle={onToggleAdapted} onSend={onSendAdapted} sendState={sendState} />
   );
+  // Con propuesta de reajuste o adaptada aceptada, el aviso genérico sobra.
+  const quietConflict = showingAdapted || !!adjustSlot;
+  const head = { ...session, done: session.done || !!reviewSlot };
 
   const wx = <WeatherLine forecast={forecast} source={forecastSource} />;
 
   if (showingAdapted && adapted) {
     return (
       <Card>
-        <Header session={{ ...session, isRace: false, rest: false }} day={day} action={action} />
+        <Header session={{ ...head, isRace: false, rest: false }} day={day} action={action} />
+        {reviewSlot}
         {wx}
         <PlanBody session={bodyFromPlanDay(adapted)} />
         {banner}
@@ -295,7 +305,8 @@ export default function TodayPlannedSession({ forecast = null, forecastSource = 
   if (session.source === 'garmin') {
     return (
       <Card>
-        <Header session={session} day={day} action={action} />
+        <Header session={head} day={day} action={action} />
+        {reviewSlot}
         {wx}
         <div>
           <p className="text-lg font-black text-slate-900 dark:text-white">{session.title}</p>
@@ -304,8 +315,8 @@ export default function TodayPlannedSession({ forecast = null, forecastSource = 
             {session.extra > 0 ? ` (y ${session.extra} más para hoy)` : ''}. La estructura y los objetivos los tienes en el reloj.
           </p>
         </div>
-        <Conflict session={session} adapted={adapted} />
-        {banner}
+        {adjustSlot}
+        <Conflict session={session} adapted={quietConflict} />
       </Card>
     );
   }
@@ -313,8 +324,10 @@ export default function TodayPlannedSession({ forecast = null, forecastSource = 
   // Plan de entrenamiento o plan del Entrenador IA
   return (
     <Card>
-      <Header session={session} day={day} action={action} />
-        {wx}
+      <Header session={head} day={day} action={action} />
+      {reviewSlot}
+      {wx}
+      {adjustSlot}
       {session.source === 'training_plan' && session.workout ? (
         <>
           <div>
@@ -333,8 +346,7 @@ export default function TodayPlannedSession({ forecast = null, forecastSource = 
       )}
       <UpcomingSession upcoming={session.upcoming} />
       {session.source === 'training_plan' && <CoachNote note={session.coachNote} />}
-      <Conflict session={session} adapted={adapted} />
-      {banner}
+      <Conflict session={session} adapted={quietConflict} />
       {session.source === 'training_plan' && <WeekStrip week={session.week} todayISO={todayISO} days={forecast?.days} />}
     </Card>
   );
