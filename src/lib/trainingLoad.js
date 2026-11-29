@@ -324,10 +324,23 @@ export function dailyLoad(activities, params) {
 
 // ── PMC ──────────────────────────────────────────────────────────────────────
 
-const ewmaStep = (prev, value, tau) => {
+export const ewmaStep = (prev, value, tau) => {
   const k = Math.exp(-1 / tau);
   return prev * k + value * (1 - k);
 };
+
+/** Constantes de tiempo del PMC, para quien lo prolonga (lib/loadProjection). */
+export const PMC_TAU = { ctl: TAU_CTL, atl: TAU_ATL };
+
+/**
+ * TSS de `minutes` a una FC dada, con la calibración de `params`. Es la misma
+ * cuenta que `sessionLoad` hace por split: la usa la proyección para estimar
+ * sesiones planificadas en la misma unidad que las corridas.
+ */
+export function tssAtHr(minutes, hr, params) {
+  if (!(minutes > 0) || !(hr > 0) || !(params?.refTrimp > 0)) return 0;
+  return (100 * rawTrimp(minutes, hrrOf(hr, params), params.k1, params.k2)) / params.refTrimp;
+}
 
 /**
  * Performance Management Chart completo.

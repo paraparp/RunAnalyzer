@@ -14,6 +14,7 @@ import { DISTANCE_M, RACE_KEYS, RACE_DISTANCES } from '../../src/lib/raceDistanc
 import { buildMeanMaxCurve, fitCriticalSpeed, predictTime } from '../../src/lib/criticalSpeed.js';
 import { predictRaces, DEFAULT_WINDOW_MONTHS } from '../../src/lib/racePrediction.js';
 import { computeSplitDecoupling } from '../../src/lib/decoupling.js';
+import { projectPMC } from '../../src/lib/loadProjection.js';
 import { durabilityProfile, MIN_PER_CLASS, RECENT_DAYS, BREAKPOINT_PCT } from '../../src/lib/durabilityProfile.js';
 import { gapFactor } from '../../src/lib/gap.js';
 import { hasStreamGap } from '../../src/lib/streamGap.js';
@@ -1603,11 +1604,13 @@ function toWeekly(series) {
  * - `tsb_today`: CTL−ATL del propio día (evita el desfase al leerlo junto a CTL/ATL).
  * - `granularity: 'weekly'` colapsa a semana; `summary_only` devuelve solo `current`.
  */
-export async function getTrainingLoadModel(userId, { from, to, granularity = 'daily', summary_only = false } = {}) {
-  const [acts, garminData, overrides] = await Promise.all([
+export async function getTrainingLoadModel(userId, { from, to, granularity = 'daily', summary_only = false, include_projection = true } = {}) {
+  const [acts, garminData, overrides, plans, races] = await Promise.all([
     getActivities(userId),
     readKey(userId, 'garmin_cardiac_data'),
     readKey(userId, HR_OVERRIDES_KEY),
+    include_projection ? readTrainingPlans(userId) : [],
+    include_projection ? readTargetRaces(userId) : [],
   ]);
   // La calibración NO se implementa aquí: se delega en src/lib/loadCalibration,
   // el mismo módulo que usan las cuatro vistas de la app y el coach IA. Esa es la
@@ -1708,9 +1711,39 @@ export async function getTrainingLoadModel(userId, { from, to, granularity = 'da
           + '. El CTL de esta respuesta usa el valor manual; revisa el override en la pestaña de Zonas.'
         : ''),
   };
-  if (summary_only) return { current, model, granularity: 'summary' };
+  const projection = include_projection ? shapeProjection(pmc, plans, races, acts) : undefined;
+  if (summary_only) return { current, model, granularity: 'summary', ...(projection !== undefined && { projection }) };
   const out = granularity === 'weekly' ? toWeekly(daily) : daily;
-  return { current, model, granularity, count: out.length, series: out };
+  return { current, model, granularity, count: out.length, series: out, ...(projection !== undefined && { projection }) };
+}
+
+// Proyección de CTL/ATL/TSB sobre las sesiones planificadas (src/lib/loadProjection,
+// la misma que pinta la pestaña de forma) hasta la carrera principal. La serie va
+// por semanas para no saturar el contexto; el día de carrera, entero.
+function shapeProjection(pmc, plans, races, acts) {
+  const primaryId = primaryRaceId(races);
+  const race = races.find((r) => r.id === primaryId) || null;
+  const p = projectPMC(pmc, plans, { raceDate: race?.date, activities: acts });
+  if (!p) return null;
+  const weekly = [];
+  for (let i = 6; i < p.series.length; i += 7) weekly.push(p.series[i]);
+  const lastP = p.series[p.series.length - 1];
+  if (weekly[weekly.length - 1] !== lastP) weekly.push(lastP);
+  return {
+    race: race ? { id: race.id, name: race.name || null, date: race.date } : null,
+    race_day: p.race_day && {
+      date: p.race_day.date, ctl: round(p.race_day.ctl, 1), atl: round(p.race_day.atl, 1), tsb: round(p.race_day.tsb, 1),
+    },
+    peak: p.peak && { date: p.peak.date, ctl: round(p.peak.ctl, 1) },
+    n_planned: p.n_planned,
+    methods: p.methods,
+    weekly: weekly.map((d) => ({ date: d.date, ctl: round(d.ctl, 1), atl: round(d.atl, 1), tsb: round(d.tsb, 1) })),
+    note: 'Supone que se cumplen TODAS las sesiones con estado planned. La carga de cada una se estima con '
+      + 'el mismo TRIMP y la misma calibración que las corridas: por la FC de cada paso (steps_hr), por su '
+      + 'intensidad 1-5 (steps_intensity) o, sin pasos, por la categoría y la duración (category, lo menos fiable). '
+      + '`race_day.tsb` es la forma de la MAÑANA de la carrera (la víspera), como `tsb` en la serie. Orientativo: '
+      + 'fresco sin perder forma física suele ser TSB +5 a +25.',
+  };
 }
 
 // ── Alertas de patrón (firma de infección / sobrecarga) ──────────────────────

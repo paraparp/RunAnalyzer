@@ -1302,6 +1302,26 @@ export default {
       good_threshold: "5% bueno",
       high_threshold: "10% alto"
     },
+    projection: {
+      title: "Proyección hasta la carrera",
+      subtitle_race: "Forma física, fatiga y forma si cumples las {{n}} sesiones planificadas hasta {{race}}.",
+      subtitle_plan: "Forma física, fatiga y forma si cumples las {{n}} sesiones planificadas.",
+      race: "la carrera",
+      race_ctl: "CTL el día D",
+      race_tsb: "Forma (TSB) el día D",
+      peak: "Pico de CTL",
+      form: {
+        loaded: "Llegarías cargado: con TSB por debajo de −10 la fatiga pesa más que la forma. Suaviza la última semana.",
+        tight: "Llegarías justo: la fatiga aún no se ha ido del todo. Un taper algo más largo te daría frescura.",
+        fresh: "Buen punto: fresco sin haber perdido forma física (TSB entre +5 y +25).",
+        detrained: "Demasiado descanso: con TSB por encima de +25 empiezas a perder forma física."
+      },
+      series: { ctl: "Forma física (CTL)", atl: "Fatiga (ATL)", tsb: "Forma (TSB)", ctlP: "CTL previsto", atlP: "ATL previsto", tsbP: "TSB previsto" },
+      dashed: "Discontinua: previsto",
+      method_steps: "Carga estimada paso a paso con la FC o la intensidad de cada bloque y tu calibración.",
+      method_estimated_one: "{{count}} de {{n}} sesiones no tiene pasos y se estima por su tipo y duración: tómalo como orientación.",
+      method_estimated_other: "{{count}} de {{n}} sesiones no tienen pasos y se estiman por su tipo y duración: tómalo como orientación."
+    },
     durability: {
       title: "Durabilidad por duración",
       subtitle: "Deriva típica (mediana) según lo que dura la salida. Un tramo necesita al menos {{n}} salidas.",

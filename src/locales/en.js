@@ -1548,6 +1548,26 @@ export default {
       good_threshold: "5% good",
       high_threshold: "10% high"
     },
+    projection: {
+      title: "Projection to race day",
+      subtitle_race: "Fitness, fatigue and form if you complete the {{n}} planned sessions up to {{race}}.",
+      subtitle_plan: "Fitness, fatigue and form if you complete the {{n}} planned sessions.",
+      race: "the race",
+      race_ctl: "Race-day CTL",
+      race_tsb: "Race-day form (TSB)",
+      peak: "CTL peak",
+      form: {
+        loaded: "You would arrive loaded: below −10 TSB fatigue outweighs fitness. Ease off the last week.",
+        tight: "You would arrive a bit tight: fatigue has not fully cleared. A slightly longer taper would freshen you up.",
+        fresh: "Good spot: fresh without losing fitness (TSB between +5 and +25).",
+        detrained: "Too much rest: above +25 TSB you start losing fitness."
+      },
+      series: { ctl: "Fitness (CTL)", atl: "Fatigue (ATL)", tsb: "Form (TSB)", ctlP: "Projected CTL", atlP: "Projected ATL", tsbP: "Projected TSB" },
+      dashed: "Dashed: projected",
+      method_steps: "Load estimated step by step from each block's HR or intensity and your calibration.",
+      method_estimated_one: "{{count}} of {{n}} sessions has no steps and is estimated from its type and duration: take it as a guide.",
+      method_estimated_other: "{{count}} of {{n}} sessions have no steps and are estimated from their type and duration: take it as a guide."
+    },
     durability: {
       title: "Durability by duration",
       subtitle: "Typical (median) drift by how long the run lasts. A bracket needs at least {{n}} runs.",

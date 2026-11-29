@@ -13,6 +13,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { activityDayKey } from '../lib/trainingLoad';
 import useCalibratedPMC from '../hooks/useCalibratedPMC';
+import LoadProjection from './LoadProjection';
 import useTimeScope from '../hooks/useTimeScope';
 import { scopeMonths } from '../lib/timeScope';
 import { formatPaceFromMinPerKm } from '../lib/timeFormat';
@@ -567,6 +568,8 @@ export default function FitnessFatigue({ activities }) {
           </div>
         ))}
       </div>
+
+      <LoadProjection pmc={pmc} activities={activities} />
 
       {/* ── Scatter: forma vs rendimiento ────────────────────────────────────── */}
       {topEfforts.length > 0 && (

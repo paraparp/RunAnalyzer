@@ -369,13 +369,14 @@ const TOOLS = [
   },
   {
     name: 'get_training_load_model',
-    description: 'Modelo de Banister: carga crónica (CTL), aguda (ATL) y forma (TSB/tsb_today) con la rampa semanal. La carga es TSS (100 = 1 h a umbral, TRIMP sobre HRR) del mismo modelo que pinta la pestaña Estado de la app, así que las cifras coinciden. Usa granularity=weekly o summary_only para no saturar el contexto. CTL/ATL/TSB dependen de la calibración que va en `model` (FCmax, FC de reposo y LTHR, re-detectados del historial en cada llamada): compara series entre llamadas SOLO si coincide `model.version`. Si `model.hrrest_source` es "default" o `model.lthr_source` es "formula", ese parámetro está estimado y no medido. Un `*_source` de "manual" es un override del atleta: `model.*_detected` dice lo que sacan los datos hoy, y `model.stale_overrides` lista los manuales que ya se han quedado atrás.',
+    description: 'Modelo de Banister: carga crónica (CTL), aguda (ATL) y forma (TSB/tsb_today) con la rampa semanal. La carga es TSS (100 = 1 h a umbral, TRIMP sobre HRR) del mismo modelo que pinta la pestaña Estado de la app, así que las cifras coinciden. Usa granularity=weekly o summary_only para no saturar el contexto. CTL/ATL/TSB dependen de la calibración que va en `model` (FCmax, FC de reposo y LTHR, re-detectados del historial en cada llamada): compara series entre llamadas SOLO si coincide `model.version`. Si `model.hrrest_source` es "default" o `model.lthr_source` es "formula", ese parámetro está estimado y no medido. Un `*_source` de "manual" es un override del atleta: `model.*_detected` dice lo que sacan los datos hoy, y `model.stale_overrides` lista los manuales que ya se han quedado atrás. `projection` proyecta CTL/ATL/TSB sobre el plan hasta la carrera principal (`race_day.tsb` = forma de la mañana de la carrera): es la respuesta a "¿cómo llego?".',
     inputSchema: {
       type: 'object',
       properties: {
         from: dateArg, to: dateArg,
         granularity: { type: 'string', enum: ['daily', 'weekly'], description: 'daily (por defecto) o weekly (colapsa la serie por semana)' },
         summary_only: { type: 'boolean', description: 'Devuelve solo el estado actual, sin la serie' },
+        include_projection: { type: 'boolean', description: 'Añade `projection`: CTL/ATL/TSB proyectados sobre las sesiones planificadas hasta la carrera principal (por defecto true)' },
       },
     },
     run: (userId, args) => getTrainingLoadModel(userId, args).then(text),
