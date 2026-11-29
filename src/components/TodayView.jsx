@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react';
+import { lazy, Suspense, useMemo, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import cloudStorage from '../lib/cloudStorage';
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
@@ -32,7 +32,6 @@ import CoachReading from './today/CoachReading';
 import SessionReviewCard from './today/SessionReviewCard';
 import AdjustProposal, { AdjustNotice } from './today/AdjustProposal';
 import PushInvite from './today/PushInvite';
-import RaceWeekCard from './today/RaceWeekCard';
 import YearOverYearPanel from './today/YearOverYearPanel';
 import { raceWeekPhase } from '../lib/raceWeek';
 import { yearOverYear } from '../lib/yearOverYear';
@@ -54,6 +53,8 @@ import { PRESS } from './today/todayTheme';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const RUNNING_TYPES = ['Run', 'TrailRun', 'VirtualRun'];
+// Solo se ve 7 días al año y arrastra el predictor y la estrategia: bajo demanda.
+const RaceWeekCard = lazy(() => import('./today/RaceWeekCard'));
 
 function useTargetRaces() {
   const [targetRace, setTargetRace] = useState(getPrimaryTargetRace);
@@ -230,7 +231,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
       <PushInvite />
 
       {raceWeek
-        ? <RaceWeekCard race={targetRace} phase={raceWeek} activities={runs} onNavigate={onNavigate} />
+        ? <Suspense fallback={<RaceStrip races={upcomingRaces} targetRace={targetRace} onNavigate={onNavigate} />}><RaceWeekCard race={targetRace} phase={raceWeek} activities={runs} onNavigate={onNavigate} /></Suspense>
         : <RaceStrip races={upcomingRaces} targetRace={targetRace} onNavigate={onNavigate} />}
 
       <ReadinessHero

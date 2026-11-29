@@ -17,6 +17,7 @@ import { ensureAuth } from '../_lib/auth.js';
 import { createWorkout, deleteWorkout, listWorkouts } from '../_lib/garmin-write.js';
 import { planDayToWorkoutSpec, isRestDay } from '../_lib/plan-to-garmin.js';
 import { getPlannedWorkouts } from '../_lib/garmin-live.js';
+import { withSentry } from '../_lib/sentry.js';
 
 export const config = { maxDuration: 60 };
 
@@ -26,7 +27,7 @@ const MAX_DAYS = 7;
 
 const NO_CREDS = /credenciales de Garmin/i;
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const user = await ensureAuth(req, res);
   if (!user) return;
 
@@ -82,3 +83,5 @@ export default async function handler(req, res) {
     return res.status(NO_CREDS.test(e.message) ? 400 : 502).json({ error: e.message });
   }
 }
+
+export default withSentry(handler);

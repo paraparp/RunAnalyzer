@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { Sentry } from './api/_lib/sentry.js';
 import express from 'express';
 import cors from 'cors';
 import { stravaToken } from './api/_lib/strava-oauth.js';
@@ -124,6 +125,9 @@ app.post('/api/garmin/debug', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3001;
+// Errores no capturados de las rutas montadas aquí (las de api/ ya van envueltas).
+if (process.env.SENTRY_DSN) Sentry.setupExpressErrorHandler(app);
+
 app.listen(PORT, () => {
   console.log(`Garmin/Strava proxy running on http://localhost:${PORT}`);
 });

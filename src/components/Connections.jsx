@@ -5,6 +5,7 @@ import {
 } from '@heroicons/react/24/outline';
 import useGarminConnection from '../hooks/useGarminConnection';
 import PushSettings from './PushSettings';
+import FitImport from './FitImport';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Ajustes › Conexiones. Reúne lo que la app necesita de terceros: la cuenta de
@@ -393,6 +394,9 @@ export default function Connections({ stravaData, onConnectStrava }) {
           </>
         )}
       </SectionCard>
+
+      {/* ── Importar .fit ───────────────────────────────────────────────────── */}
+      <FitImport SectionCard={SectionCard} />
 
       {/* ── Avisos ─────────────────────────────────────────────────────────── */}
       <PushSettings SectionCard={SectionCard} />

@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useRef, useState, useMemo, Suspense, lazy } from 'react';
 import { Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import * as Sentry from '@sentry/react';
+
+// Rutas parametrizadas en las trazas de Sentry (/:view en vez de cada URL).
+const SentryRoutes = Sentry.wrapReactRouterRouting(Routes);
 import { supabase } from './lib/supabase';
 import cloudStorage, { hydrate, reset as resetCloudStorage, flush as flushCloudStorage } from './lib/cloudStorage';
 import { forgetPushDevice } from './lib/pushClient';
+import { FIT_IMPORTS_EVENT, mergeFitImports, readFitImports } from './lib/fitImportStore';
 import { useTranslation } from 'react-i18next';
 import './App.css';
 // Solo se monta al volver del login de Strava: bajo demanda, fuera del arranque.
@@ -455,9 +460,24 @@ const Dashboard = ({ user, handleLogout }) => {
 
   // Memoized: useHrParams runs the HRmax/LTHR detectors over this list, so a new
   // array identity every render would re-scan the whole history on every keystroke.
-  const runningActivities = useMemo(() => stravaData?.activities
-    ? stravaData.activities.filter(activity => RUNNING_TYPES.includes(activity.type) || RUNNING_TYPES.includes(activity.sport_type))
-    : [], [stravaData]);
+  // Actividades importadas de archivos .fit (lib/fitImport): aparte de Strava para
+  // que su sync no las pise, y mezcladas aquí sin duplicar la misma salida.
+  const [fitImports, setFitImports] = useState(readFitImports);
+  useEffect(() => {
+    const reload = () => setFitImports(readFitImports());
+    window.addEventListener(FIT_IMPORTS_EVENT, reload);
+    return () => window.removeEventListener(FIT_IMPORTS_EVENT, reload);
+  }, []);
+  // Al cambiar de usuario (hidratación nueva) se relee.
+  useEffect(() => { setFitImports(readFitImports()); }, [stravaData]);
+  const mergedActivities = useMemo(
+    () => mergeFitImports(stravaData?.activities ?? [], fitImports),
+    [stravaData, fitImports],
+  );
+
+  const runningActivities = useMemo(
+    () => mergedActivities.filter(activity => RUNNING_TYPES.includes(activity.type) || RUNNING_TYPES.includes(activity.sport_type)),
+    [mergedActivities]);
 
   // Entrenos del plan ya corridos → hechos (lib/planActuals). Tras cada sync.
   useEffect(() => {
@@ -467,7 +487,7 @@ const Dashboard = ({ user, handleLogout }) => {
   // Memoizada por el mismo motivo que `runningActivities`: el modelo de carga
   // (CTL/ATL/ACWR) consume TODOS los deportes, y una identidad nueva por render
   // le hace recalcular el PMC entero en cada repintado.
-  const allActivities = useMemo(() => stravaData?.activities ?? [], [stravaData]);
+  const allActivities = mergedActivities;
 
   // Calibrated FCmax / FCreposo / LTHR, resolved once and shared by the zones tab
   // and the per-lap zone badges so both classify a given bpm identically.
@@ -1009,6 +1029,8 @@ function App() {
   // Hidratar la caché de cloudStorage cuando hay usuario.
   const userId = session?.user?.id ?? null;
   const storageReady = userId !== null && hydratedFor === userId;
+  // Sentry: solo el id de Supabase (sin email ni nombre) para agrupar errores por usuario.
+  useEffect(() => { Sentry.setUser(userId ? { id: userId } : null); }, [userId]);
   useEffect(() => {
     let active = true;
     if (userId) hydrate(userId).finally(() => { if (active) setHydratedFor(userId); });
@@ -1049,7 +1071,7 @@ function App() {
   return (
     <>
       <OfflineBanner />
-      <Routes>
+      <SentryRoutes>
         <Route path="/strava-callback" element={
           <Suspense fallback={<AppSplash />}><StravaCallback onConnect={handleStravaConnected} /></Suspense>
         } />
@@ -1064,7 +1086,7 @@ function App() {
             </TimeScopeProvider>
           )
         } />
-      </Routes>
+      </SentryRoutes>
     </>
   );
 }

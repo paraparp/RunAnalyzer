@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import { sentryVitePlugin } from '@sentry/bundler-plugins/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { getBuildInfo } from './scripts/version.js'
@@ -8,7 +9,10 @@ import { visualizer } from 'rollup-plugin-visualizer'
 // gzip y brotli por módulo). Fuera de ese script no se genera nada.
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const buildInfo = getBuildInfo();
+  return {
   // El pool por defecto (forks) no arranca con Node 26: "reading 'config'" en describe().
   test: { pool: 'vmThreads' },
   plugins: [
@@ -118,12 +122,26 @@ export default defineConfig(({ mode }) => ({
       },
       devOptions: { enabled: false },
     }),
+    // Sentry: sube los source maps en cada build de producción y luego los borra de
+    // dist/ (no se publican). Sin SENTRY_AUTH_TOKEN no hace nada. Va el último.
+    sentryVitePlugin({
+      org: 'runanalyzer',
+      project: 'runanalyzer-frontend',
+      authToken: env.SENTRY_AUTH_TOKEN,
+      disable: !env.SENTRY_AUTH_TOKEN,
+      release: { name: `run-analyzer@${buildInfo.version}+${buildInfo.sha}` },
+      sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+      telemetry: false,
+    }),
   ],
   // Versión derivada de git en tiempo de build: cada commit produce una versión.
   define: {
-    __BUILD_INFO__: JSON.stringify(getBuildInfo()),
+    __BUILD_INFO__: JSON.stringify(buildInfo),
   },
   build: {
+    // 'hidden': genera los .map para Sentry sin enlazarlos desde los .js. Solo con
+    // token: si no se van a subir (y borrar), no se generan para no publicarlos.
+    sourcemap: env.SENTRY_AUTH_TOKEN ? 'hidden' : false,
     rollupOptions: {
       output: {
         // Vendors grandes en chunks propios: el bundle de la app se cachea
@@ -155,4 +173,5 @@ export default defineConfig(({ mode }) => ({
       '/api': 'http://localhost:3001',
     },
   },
-}))
+  };
+});

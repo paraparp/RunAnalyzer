@@ -14,6 +14,7 @@ import {
 } from 'recharts';
 import ActivitySplits from './ActivitySplits';
 import RouteMap from './RouteMap';
+import ShareCardButton from './ShareCard';
 import SessionStreams from './SessionStreams';
 import { karvonenBounds, classifyHR } from '../lib/hrZones';
 import { ZONES } from '../lib/zoneColors';
@@ -776,6 +777,9 @@ export default function SessionView({
     ? activity.laps
     : activity.splits_metric?.map((s) => ({ ...s, lap_index: s.split }));
   const polyline = activity.map?.summary_polyline || activity.map?.polyline || null;
+  // Importada de un .fit: no está en Strava (ni enlace ni streams que pedirle).
+  const isFit = activity.source === 'fit';
+  const streamsToken = isFit ? null : accessToken;
   const start = new Date(activity.start_date);
   const cadence = spm(activity.average_cadence);
   const bpm = t('session.u_bpm');
@@ -860,7 +864,7 @@ export default function SessionView({
 
   // El mapa de la cabecera solo cuando no hay streams: con ellos, el mapa vive en
   // el perfil de la sesión (enlazado al tramo) y no se repite.
-  const headerMap = !accessToken && polyline;
+  const headerMap = !streamsToken && polyline;
   const totals = [
     { primary: true, label: t('session.distance'), value: (activity.distance / 1000).toFixed(2), unit: 'km' },
     { primary: true, label: t('session.moving_time'), value: formatDuration(moving),
@@ -896,7 +900,7 @@ export default function SessionView({
 
   // Orden del índice = orden de lectura.
   const sections = [
-    ...(accessToken ? [{ id: 'streams', label: t('session.streams_title') }] : []),
+    ...(streamsToken ? [{ id: 'streams', label: t('session.streams_title') }] : []),
     { id: 'pace', label: t('session.pace_title') },
     { id: 'hr', label: t('session.hr_title') },
     ...(race ? [] : [{ id: 'similar', label: t('session.similar_title') }]),
@@ -971,13 +975,16 @@ export default function SessionView({
               </div>
               <h1 className="mt-1 text-2xl font-black tracking-tight leading-tight text-slate-900 dark:text-white text-balance break-words">{activity.name}</h1>
             </div>
-            <a
+            <div className="flex items-center gap-2 shrink-0">
+            <ShareCardButton activity={activity} polyline={polyline} dateLabel={dateLabel} verdict={verdict.join(' ') || null} />
+            {!isFit && <a
               href={`https://www.strava.com/activities/${activity.id}`} target="_blank" rel="noopener noreferrer"
               className={`inline-flex items-center gap-1.5 h-8 px-3 rounded border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-600 dark:text-white/75 hover:border-[var(--strava)] hover:text-[var(--strava)] transition-colors shrink-0 ${FOCUS}`}
               style={{ '--strava': COLORS.strava }}
             >
               {t('session.open_strava')} <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+            </a>}
+            </div>
           </div>
 
           {/* La respuesta, en palabras: lo primero que se lee después del nombre. */}
@@ -1010,7 +1017,7 @@ export default function SessionView({
       </section>
 
       {/* ── Perfil: métricas sincronizadas, tramo y mapa ─────────────────── */}
-      {accessToken && (
+      {streamsToken && (
         <Card id="streams" title={t('session.streams_title')}>
           <SessionStreams
             activityId={activity.id}

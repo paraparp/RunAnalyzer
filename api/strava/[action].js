@@ -2,6 +2,7 @@
 // una sola función serverless (ahorra funciones frente al límite del plan
 // Hobby). Los dos grants solo difieren en el campo del body y el grant_type.
 import { stravaTokenHandler } from '../_lib/strava-oauth.js';
+import { withSentry } from '../_lib/sentry.js';
 
 const HANDLERS = {
   token:   stravaTokenHandler('code', (code) => ({ code, grant_type: 'authorization_code' })),
@@ -11,8 +12,10 @@ const HANDLERS = {
   })),
 };
 
-export default function handler(req, res) {
+function handler(req, res) {
   const fn = HANDLERS[req.query?.action];
   if (!fn) return res.status(404).json({ error: 'Acción no soportada' });
   return fn(req, res);
 }
+
+export default withSentry(handler);

@@ -18,6 +18,7 @@
 import { ensureAdmin, serviceClient } from './_lib/admin.js';
 import { reportIssue, deleteIssue } from './_lib/mcp-feedback.js';
 import { runFullSync } from './_lib/mcp-sync.js';
+import { withSentry } from './_lib/sentry.js';
 
 const MAX_USERS = 1000;
 
@@ -175,7 +176,7 @@ async function syncUser({ user_id, force = true }) {
 // El sync manual de un usuario arrastra decenas de peticiones a Garmin/Strava.
 export const config = { maxDuration: 300 };
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const user = await ensureAdmin(req, res);
   if (!user) return;                    // ensureAdmin ya respondió 401/403
 
@@ -209,3 +210,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: e.message });
   }
 }
+
+export default withSentry(handler);

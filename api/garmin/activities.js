@@ -1,4 +1,5 @@
 import { createClient, fetchGarminActivities } from '../_lib/garmin-helpers.js';
+import { withSentry } from '../_lib/sentry.js';
 
 export const config = { maxDuration: 60 };
 
@@ -10,7 +11,7 @@ export const config = { maxDuration: 60 };
 // pasa su sesión cacheada. Sin esta firma la ruta no se podía montar en
 // `server.js` — y sin montarla, el carril de actividades de `syncAll` respondía
 // "Cannot POST /api/garmin/activities" en cada arranque en local.
-export default async function handler(req, res, { getClient = createClient, onError } = {}) {
+async function handler(req, res, { getClient = createClient, onError } = {}) {
   if (req.method !== 'POST') return res.status(405).end();
 
   const { username, password, limit = 100, enrichedIds, enrichDetail, enrichRuns } = req.body ?? {};
@@ -35,3 +36,5 @@ export default async function handler(req, res, { getClient = createClient, onEr
     res.status(502).json({ error: e.message });
   }
 }
+
+export default withSentry(handler);

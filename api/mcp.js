@@ -34,6 +34,7 @@ import { ensureFresh } from './_lib/mcp-sync.js';
 import { getVitals, getStoredWeights, VITAL_KEYS } from './_lib/mcp-vitals.js';
 import { logWellness, getWellnessDiary, getWellnessStatus, ZONE_IDS } from './_lib/mcp-wellness.js';
 import { listInjuries, upsertInjury, removeInjury } from './_lib/mcp-injuries.js';
+import { withSentry } from './_lib/sentry.js';
 
 // ── Definición de tools (JSON Schema puro: sin dependencia de zod) ───────────
 // Cada tool declara su `name`/`description`/`inputSchema` (lo que ve el cliente) y
@@ -1037,7 +1038,7 @@ function buildServer(userId) {
   return server;
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   applyCors(res);
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
 
@@ -1079,3 +1080,5 @@ export default async function handler(req, res) {
     }
   }
 }
+
+export default withSentry(handler);

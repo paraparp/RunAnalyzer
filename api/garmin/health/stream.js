@@ -2,6 +2,7 @@ import {
   createClient, toDateStr, mergeData, mergeSleepData,
   threeMonthChunks, fetchHrvBulk, fetchBodyBatteryBulk, fetchSleepBulk, fetchDayData,
 } from '../../_lib/garmin-helpers.js';
+import { withSentry } from '../../_lib/sentry.js';
 
 export const config = { maxDuration: 300 };
 
@@ -13,7 +14,7 @@ const fmt = (d) => { const dt = new Date(d); return `${MONTHS_ES[dt.getMonth()]}
  * llamada. El proxy de desarrollo (`server.js`) lo monta pasando un tercer
  * argumento para reutilizar su sesión de Garmin cacheada e invalidarla si falla.
  */
-export default async function handler(req, res, { getClient = createClient, onError } = {}) {
+async function handler(req, res, { getClient = createClient, onError } = {}) {
   if (req.method !== 'POST') return res.status(405).end();
 
   const { username, password, days = 365 } = req.body ?? {};
@@ -74,3 +75,5 @@ export default async function handler(req, res, { getClient = createClient, onEr
     res.end();
   }
 }
+
+export default withSentry(handler);

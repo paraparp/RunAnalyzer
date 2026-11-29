@@ -10,6 +10,7 @@
 // ============================================================================
 import { ensureAuth } from '../_lib/auth.js';
 import { getWeightHistory, getLactateThreshold } from '../_lib/garmin-live.js';
+import { withSentry } from '../_lib/sentry.js';
 
 export const config = { maxDuration: 30 };
 
@@ -20,7 +21,7 @@ const KINDS = {
   lactate: (userId, q) => getLactateThreshold(userId, { from: q.from, to: q.to }),
 };
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const user = await ensureAuth(req, res);
   if (!user) return;
   if (req.method !== 'GET') return res.status(405).end();
@@ -35,3 +36,5 @@ export default async function handler(req, res) {
     return res.status(status).json({ error: e?.message || 'Error leyendo Garmin.' });
   }
 }
+
+export default withSentry(handler);

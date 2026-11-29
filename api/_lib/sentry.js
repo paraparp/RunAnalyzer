@@ -1,0 +1,77 @@
+// Sentry en el servidor: las funciones de Vercel (`api/`) y server.js en local.
+//
+// Vercel no tiene un punto de entrada común: cada función envuelve su handler con
+// `withSentry`. Captura lo que se lanza sin capturar Y las respuestas 5xx que el
+// handler devuelve con `res.status(500).json({ error })` desde su propio catch,
+// que de otro modo no llegarían nunca. Después hace `flush`, porque la función
+// se congela al responder y los eventos en cola se perderían.
+//
+// Sin SENTRY_DSN no se inicializa y `withSentry` deja el handler tal cual.
+import * as Sentry from '@sentry/node';
+
+const dsn = process.env.SENTRY_DSN;
+const isProd = process.env.VERCEL_ENV === 'production';
+
+// Nada de credenciales ni datos personales hacia Sentry: los endpoints de Garmin
+// reciben usuario y contraseña en el cuerpo, y todos llevan el token de Supabase
+// en `Authorization`. Se borra el cuerpo, las cookies, las cabeceras de
+// autenticación y los parámetros de URL con pinta de secreto.
+const SECRET_PARAM = /([?&](?:code|token|access_token|refresh_token|password|secret|api_key|key)=)[^&#]*/gi;
+const SECRET_HEADERS = ['authorization', 'cookie', 'set-cookie', 'x-api-key', 'proxy-authorization'];
+
+export function scrubEvent(event) {
+  const r = event?.request;
+  if (r) {
+    delete r.data;
+    delete r.cookies;
+    if (r.headers) for (const h of Object.keys(r.headers)) if (SECRET_HEADERS.includes(h.toLowerCase())) delete r.headers[h];
+    if (typeof r.url === 'string') r.url = r.url.replace(SECRET_PARAM, '$1[filtrado]');
+    if (typeof r.query_string === 'string') r.query_string = `?${r.query_string}`.replace(SECRET_PARAM, '$1[filtrado]').slice(1);
+    else if (r.query_string && typeof r.query_string === 'object') delete r.query_string;
+  }
+  if (event?.user) event.user = event.user.id ? { id: event.user.id } : undefined;
+  return event;
+}
+
+if (dsn && !Sentry.isInitialized()) {
+  Sentry.init({
+    dsn,
+    environment: process.env.VERCEL_ENV || 'development',
+    release: process.env.VERCEL_GIT_COMMIT_SHA ? `run-analyzer@${process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7)}` : undefined,
+    sendDefaultPii: false,
+    integrations: [Sentry.httpIntegration({ maxIncomingRequestBodySize: 'none' })],
+    beforeSend: scrubEvent,
+    beforeSendTransaction: scrubEvent,
+    enableLogs: true,
+    tracesSampleRate: isProd ? 0.1 : 1.0,
+  });
+}
+
+export function withSentry(handler) {
+  if (!dsn) return handler;
+  return async function sentryHandler(req, res, ...rest) {
+    const json = res.json?.bind(res);
+    if (json) {
+      res.json = (body) => {
+        if (res.statusCode >= 500) {
+          const msg = typeof body?.error === 'string' ? body.error : `HTTP ${res.statusCode}`;
+          Sentry.captureException(new Error(msg), {
+            tags: { route: req.url?.split('?')[0] },
+            extra: { status: res.statusCode },
+          });
+        }
+        return json(body);
+      };
+    }
+    try {
+      return await handler(req, res, ...rest);
+    } catch (err) {
+      Sentry.captureException(err, { tags: { route: req.url?.split('?')[0] } });
+      throw err;
+    } finally {
+      await Sentry.flush(2000);
+    }
+  };
+}
+
+export { Sentry };

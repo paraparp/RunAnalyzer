@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ComposedChart, Line, Area, XAxis, YAxis, CartesianGrid, ReferenceArea,
@@ -45,11 +45,36 @@ function FitTo({ bounds }) {
   return null;
 }
 
-function StreamsMap({ track, selection, hover }) {
+// MapLibre pesa: el mapa 3D solo se descarga al pulsar "3D".
+const Route3DMap = lazy(() => import('./Route3DMap'));
+
+function StreamsMap({ track, selection, hover, series }) {
   const { isDark } = useTheme();
+  const [is3d, setIs3d] = useState(false);
   if (track.length < 2) return null;
+  const toggle = (
+    <button
+      type="button"
+      onClick={() => setIs3d((v) => !v)}
+      title={is3d ? 'Volver al mapa plano enlazado al gráfico' : 'Relieve 3D con la ruta coloreada por ritmo o FC'}
+      className="absolute right-2 top-2 z-[1000] px-2.5 py-1 rounded bg-white/90 dark:bg-slate-900/90 shadow text-xs font-bold text-slate-700 dark:text-white cursor-pointer"
+    >
+      {is3d ? '2D' : '3D'}
+    </button>
+  );
+  if (is3d) {
+    return (
+      <div className="relative isolate h-64 lg:h-full min-h-[240px] rounded overflow-hidden border border-slate-100 dark:border-white/10">
+        <Suspense fallback={<div className="w-full h-full grid place-items-center text-xs text-slate-500">Cargando mapa 3D…</div>}>
+          <Route3DMap series={series} className="w-full h-full" />
+        </Suspense>
+        {toggle}
+      </div>
+    );
+  }
   return (
-    <div className="isolate h-64 lg:h-full min-h-[240px] rounded overflow-hidden border border-slate-100 dark:border-white/10">
+    <div className="relative isolate h-64 lg:h-full min-h-[240px] rounded overflow-hidden border border-slate-100 dark:border-white/10">
+      {toggle}
       <MapContainer bounds={track} scrollWheelZoom={false} className="w-full h-full" style={{ background: COLORS.hairlineSoft }}>
         <TileLayer key={isDark ? 'dark' : 'light'} url={isDark ? getDarkMapTileUrl() : getLightMapTileUrl()} attribution={getMapAttribution(isDark ? 'dark' : 'light')} />
         <Polyline positions={track} pathOptions={{ color: COLORS.paper, weight: 6, opacity: 0.9 }} />
@@ -358,7 +383,7 @@ export default function SessionStreams({ activityId, accessToken, fallback = nul
             </div>
           ))}
         </div>
-        <StreamsMap track={track} selection={selTrack} hover={hover} />
+        <StreamsMap track={track} selection={selTrack} hover={hover} series={series} />
       </div>
     </div>
   );

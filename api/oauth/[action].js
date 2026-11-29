@@ -5,6 +5,7 @@ import {
   handleAsMetadata, handleProtectedResourceMetadata,
   handleRegister, handleAuthorize, handleToken,
 } from '../_lib/oauth-handlers.js';
+import { withSentry } from '../_lib/sentry.js';
 
 const ROUTES = {
   'authorization-server-metadata': handleAsMetadata,
@@ -14,8 +15,10 @@ const ROUTES = {
   token: handleToken,
 };
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const fn = ROUTES[req.query.action];
   if (!fn) return res.status(404).json({ error: 'not_found' });
   return fn(req, res);
 }
+
+export default withSentry(handler);

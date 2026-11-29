@@ -96,10 +96,14 @@ describe('TodayView', () => {
     expect(html).toContain('Mover al');
   });
 
-  it('a 3 días de la carrera principal enseña el modo carrera', () => {
+  it('a 3 días de la carrera principal enseña el modo carrera', async () => {
+    // En la portada va bajo demanda (lazy): aquí se pinta la tarjeta directamente.
+    const { default: RaceWeekCard } = await import('./today/RaceWeekCard');
     const in3 = toISODate(new Date(Date.now() + 3 * 86400000));
-    store.set('target_races', JSON.stringify([{ id: 'r1', name: 'Media de prueba', date: in3, distance: '21k', goalTimeMin: 95, primary: true }]));
-    const html = render([run(1), run(3)]);
+    const race = { id: 'r1', name: 'Media de prueba', date: in3, distance: '21k', goalTimeMin: 95, primary: true };
+    const html = renderToStaticMarkup(
+      <RaceWeekCard race={race} phase={{ daysLeft: 3, phase: 'week' }} activities={[run(1), run(3)]} onNavigate={() => {}} />,
+    );
     expect(html).toContain('Semana de carrera');
     expect(html).toContain('Media de prueba');
     expect(html).toContain('Los días que quedan');

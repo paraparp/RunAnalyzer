@@ -16,6 +16,7 @@
 import { runFullSync, listSyncableUsers } from './_lib/mcp-sync.js';
 import { notifyUser, sendToUser } from './_lib/push.js';
 import { ensureAuth } from './_lib/auth.js';
+import { withSentry } from './_lib/sentry.js';
 
 // El sync completo de un usuario (Garmin + backlog) puede irse a minutos.
 export const config = { maxDuration: 300 };
@@ -41,7 +42,7 @@ export async function pushTest(req, res) {
   }
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.query?.action === 'push-test') return pushTest(req, res);
   if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).end();
 
@@ -81,3 +82,5 @@ export default async function handler(req, res) {
     res.status(500).json({ error: e.message });
   }
 }
+
+export default withSentry(handler);

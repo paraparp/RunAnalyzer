@@ -1,3 +1,4 @@
+import { useState } from 'react';
 // Ficha técnica de un entreno de plan (lib/workoutProtocol): categoría con color,
 // título con la dosis, perfil por bloques proporcional al tiempo, línea de tiempo
 // con ritmo y FC de cada bloque, y la regla clave al pie. La usan la sección de
@@ -115,6 +116,37 @@ function Blocks({ rows, accent }) {
  * `showHeader` pinta categoría, título y totales; la portada lo omite porque ya
  * tiene su propia cabecera.
  */
+// Descarga el entreno como .fit de entrenamiento (lib/fitWorkout) para cargarlo en
+// cualquier reloj. El SDK de Garmin se importa al pulsar: no viaja en el arranque.
+function FitDownload({ workout }) {
+    const [state, setState] = useState(null);
+    const download = async () => {
+        setState('busy');
+        try {
+            const { workoutToFit, fitFileName } = await import('../lib/fitWorkout');
+            const blob = new Blob([workoutToFit(workout)], { type: 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            Object.assign(document.createElement('a'), { href: url, download: fitFileName(workout) }).click();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            setState(null);
+        } catch (e) {
+            setState(`error:${e.message}`);
+        }
+    };
+    return (
+        <div className="flex flex-wrap items-center justify-end gap-2 px-4 sm:px-5 py-2 border-t border-slate-100 dark:border-white/10">
+            {state?.startsWith('error:') && <span className="text-xs text-rose-600 dark:text-rose-300">{state.slice(6)}</span>}
+            <button
+                type="button" onClick={download} disabled={state === 'busy'}
+                title="Archivo de entrenamiento para Garmin, Coros, Suunto, Wahoo…: cópialo al reloj o impórtalo en su app"
+                className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-white/55 dark:hover:text-white disabled:opacity-50 cursor-pointer"
+            >
+                {state === 'busy' ? 'Generando…' : 'Descargar .fit'}
+            </button>
+        </div>
+    );
+}
+
 export default function WorkoutCard({ workout, kicker, showHeader = true }) {
     const category = workoutCategory(workout);
     const accent = CATEGORY_STYLE[category] || CATEGORY_STYLE.easy;
@@ -149,6 +181,7 @@ export default function WorkoutCard({ workout, kicker, showHeader = true }) {
                     <span className="font-bold text-slate-800 dark:text-white">Regla clave · </span>{workout.key_rule}
                 </div>
             )}
+            {rows.length > 0 && <FitDownload workout={workout} />}
         </div>
     );
 }

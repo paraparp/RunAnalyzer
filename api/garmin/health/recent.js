@@ -2,11 +2,12 @@ import {
   createClient, toDateStr, mergeSleepData,
   fetchHrvBulk, fetchBodyBatteryBulk, fetchSleepBulk, fetchDayData,
 } from '../../_lib/garmin-helpers.js';
+import { withSentry } from '../../_lib/sentry.js';
 
 export const config = { maxDuration: 60 };
 
 /** Ver la nota de inyección de cliente en `health/stream.js`. */
-export default async function handler(req, res, { getClient = createClient, onError } = {}) {
+async function handler(req, res, { getClient = createClient, onError } = {}) {
   if (req.method !== 'POST') return res.status(405).end();
 
   const { username, password, days = 30 } = req.body ?? {};
@@ -44,3 +45,5 @@ export default async function handler(req, res, { getClient = createClient, onEr
     res.status(500).json({ error: e.message });
   }
 }
+
+export default withSentry(handler);
