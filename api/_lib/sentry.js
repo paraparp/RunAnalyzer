@@ -16,7 +16,7 @@ const isProd = process.env.VERCEL_ENV === 'production';
 // reciben usuario y contraseña en el cuerpo, y todos llevan el token de Supabase
 // en `Authorization`. Se borra el cuerpo, las cookies, las cabeceras de
 // autenticación y los parámetros de URL con pinta de secreto.
-const SECRET_PARAM = /([?&](?:code|token|access_token|refresh_token|password|secret|api_key|key)=)[^&#]*/gi;
+const SECRET_PARAM = /([?&#](?:code|token|access_token|refresh_token|password|secret|api_key|key)=)[^&#]*/gi;
 const SECRET_HEADERS = ['authorization', 'cookie', 'set-cookie', 'x-api-key', 'proxy-authorization'];
 
 export function scrubEvent(event) {
@@ -30,7 +30,27 @@ export function scrubEvent(event) {
     else if (r.query_string && typeof r.query_string === 'object') delete r.query_string;
   }
   if (event?.user) event.user = event.user.id ? { id: event.user.id } : undefined;
+  // Las llamadas salientes (Gemini lleva la clave en `?key=`, Strava el `code`)
+  // dejan la URL en migas y spans: también se filtran.
+  for (const b of event?.breadcrumbs ?? []) scrubBreadcrumb(b);
+  for (const s of event?.spans ?? []) scrubSpan(s);
+  if (typeof event?.transaction === 'string') event.transaction = scrubUrl(event.transaction);
   return event;
+}
+
+const scrubUrl = (u) => (typeof u === 'string' ? u.replace(SECRET_PARAM, '$1[filtrado]') : u);
+const URL_KEYS = ['url', 'url.full', 'http.url', 'http.query', 'http.target', 'to', 'from'];
+
+export function scrubBreadcrumb(b) {
+  if (b?.data) for (const k of URL_KEYS) if (b.data[k]) b.data[k] = scrubUrl(b.data[k]);
+  if (typeof b?.message === 'string') b.message = scrubUrl(b.message);
+  return b;
+}
+
+export function scrubSpan(s) {
+  if (s?.data) for (const k of URL_KEYS) if (s.data[k]) s.data[k] = scrubUrl(s.data[k]);
+  if (typeof s?.description === 'string') s.description = scrubUrl(s.description);
+  return s;
 }
 
 if (dsn && !Sentry.isInitialized()) {
@@ -42,6 +62,8 @@ if (dsn && !Sentry.isInitialized()) {
     integrations: [Sentry.httpIntegration({ maxIncomingRequestBodySize: 'none' })],
     beforeSend: scrubEvent,
     beforeSendTransaction: scrubEvent,
+    beforeBreadcrumb: scrubBreadcrumb,
+    beforeSendSpan: scrubSpan,
     enableLogs: true,
     tracesSampleRate: isProd ? 0.1 : 1.0,
   });

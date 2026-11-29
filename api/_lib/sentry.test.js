@@ -23,4 +23,13 @@ describe('scrubEvent', () => {
   it('deja pasar eventos sin request', () => {
     expect(scrubEvent({ message: 'x' })).toEqual({ message: 'x' });
   });
+  it('filtra la clave de Gemini en migas y spans de llamadas salientes', () => {
+    const e = scrubEvent({
+      breadcrumbs: [{ category: 'http', data: { url: 'https://generativelanguage.googleapis.com/v1/models/x:generate?key=AIzaSECRETO' } }],
+      spans: [{ description: 'POST https://api.x/y?key=AIzaSECRETO', data: { 'url.full': 'https://api.x/y?key=AIzaSECRETO', 'http.query': '?key=AIzaSECRETO' } }],
+    });
+    const json = JSON.stringify(e);
+    expect(json).not.toContain('AIzaSECRETO');
+    expect(e.breadcrumbs[0].data.url).toContain('key=[filtrado]');
+  });
 });
