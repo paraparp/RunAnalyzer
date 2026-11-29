@@ -116,7 +116,8 @@ export function resolveHrCalibration(activities = [], { garminData = null, overr
     // coincide: la calibración se re-detecta con el historial vivo, así que una
     // FCmax nueva o un LTHR recién medido mueven la serie entera sin que cambie
     // nada en la petición.
-    version: `tss-banister/hrmax=${hrmax}/hrrest=${hrrest}/lthr=${lthr}`,
+    // `trimp=stream` marca el TRIMP integrado sobre `hr_hist` (antes, por splits).
+    version: `tss-banister/trimp=stream/hrmax=${hrmax}/hrrest=${hrrest}/lthr=${lthr}`,
   };
 }
 

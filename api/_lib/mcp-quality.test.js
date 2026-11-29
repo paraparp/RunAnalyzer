@@ -282,7 +282,7 @@ describe('get_training_load_model: calibracion real y versionado', () => {
       hrrest: 52, hrrest_source: 'manual',
       lthr: 181, lthr_source: 'manual',
     });
-    expect(res.model.version).toBe('tss-banister/hrmax=191/hrrest=52/lthr=181');
+    expect(res.model.version).toBe('tss-banister/trimp=stream/hrmax=191/hrrest=52/lthr=181');
   });
 
   it('ensena el valor detectado al lado del manual y avisa cuando el manual esta viejo', async () => {

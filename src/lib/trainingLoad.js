@@ -81,6 +81,7 @@
 // que corre en Node ESM (sin bundler) y ahí un import extensionless no resuelve.
 import { detectMaxHR, detectRestHR, estimateLTHR, DEFAULT_REST_HR } from './hrZones.js';
 import { activityGapSpeed } from './streamGap.js';
+import { hasHrHist, trimpFromHist } from './hrHistogram.js';
 
 // ── Constantes del modelo ────────────────────────────────────────────────────
 
@@ -247,6 +248,17 @@ export function sessionLoad(a, params) {
   if (!a || seconds <= 0) return { load: 0, method: 'none' };
 
   const toTss = (trimp) => (params.refTrimp > 0 ? (100 * trimp) / params.refTrimp : 0);
+
+  // 0) TRIMP muestra a muestra sobre el histograma de FC (lib/hrHistogram). Es el
+  // único que no infravalora las series: el término exponencial no se puede
+  // promediar. Se exige que cubra el 80% de la sesión, como el GAP por streams.
+  if (hasHrHist(a.hr_hist) && a.hr_hist.total_s >= seconds * 0.8) {
+    const trimp = trimpFromHist(a.hr_hist, (bpm) => {
+      const x = hrrOf(bpm, params);
+      return x * params.k1 * Math.exp(params.k2 * x);
+    });
+    return { load: toTss(trimp), method: 'hrtss_stream' };
+  }
 
   // 1) TRIMP por splits — recupera la estructura interna de la sesión.
   const splits = Array.isArray(a.splits_metric) ? a.splits_metric : null;

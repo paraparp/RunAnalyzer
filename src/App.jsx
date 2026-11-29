@@ -70,6 +70,7 @@ import { getActivity, getActivityStreams, getStravaAuthUrl } from './services/st
 import { computeFlatEfforts, needsFlatEfforts } from './lib/flatEfforts';
 import { computeStreamGap, needsStreamGap } from './lib/streamGap';
 import { computeHrEffort, needsHrEffort } from './lib/hrEffortWindow';
+import { computeHrHist, needsHrHist } from './lib/hrHistogram';
 import { slimActivity, persistStravaData, readStravaData } from './lib/stravaStore';
 import syncAll from './lib/syncAll';
 import { syncPlanStatuses } from './lib/trainingPlans';
@@ -334,7 +335,7 @@ const Dashboard = ({ user, handleLogout }) => {
     const isRun = (a) => ['Run', 'TrailRun', 'VirtualRun'].includes(a.type);
     const need = acts
       .filter(a => isRun(a) && a.distance >= 1000
-        && (needsFlatEfforts(a) || needsStreamGap(a) || needsHrEffort(a)))
+        && (needsFlatEfforts(a) || needsStreamGap(a) || needsHrEffort(a) || needsHrHist(a)))
       .sort((a, b) => b.start_date.localeCompare(a.start_date))
       .slice(0, cap);
     enrichStart(need.length);
@@ -347,12 +348,13 @@ const Dashboard = ({ user, handleLogout }) => {
         const flat_efforts = computeFlatEfforts(streams);
         const stream_gap = computeStreamGap(streams);
         const hr_effort = computeHrEffort(streams);
+        const hr_hist = computeHrHist(streams);
         setStravaData(prev => {
           if (!prev?.activities) return prev;
           const idx = prev.activities.findIndex(x => x.id === act.id);
           if (idx === -1) return prev;
           const updated = [...prev.activities];
-          updated[idx] = { ...prev.activities[idx], flat_efforts, stream_gap, hr_effort };
+          updated[idx] = { ...prev.activities[idx], flat_efforts, stream_gap, hr_effort, hr_hist };
           const nd = { ...prev, activities: updated };
           persistStravaData(nd);
           return nd;

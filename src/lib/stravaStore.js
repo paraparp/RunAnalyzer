@@ -37,7 +37,7 @@ export const slimActivity = (act, fallback = {}) => {
 // parciales que costó traer. Clave para que el dato viva de forma estable en Supabase.
 // `hr_effort` faltaba: cada refresco del listado lo borraba y el enriquecido en
 // segundo plano volvía a bajar los streams de hasta 30 carreras para recalcularlo.
-const ENRICHED_FIELDS = ['splits_metric', 'laps', 'best_efforts', 'flat_efforts', 'stream_gap', 'hr_effort'];
+const ENRICHED_FIELDS = ['splits_metric', 'laps', 'best_efforts', 'flat_efforts', 'stream_gap', 'hr_effort', 'hr_hist'];
 
 export const mergeEnrichedActivities = (fresh, existing) => {
   const byId = new Map((existing || []).map(a => [a.id, a]));

@@ -39,6 +39,7 @@ import { WEIGHT_KEY, mergeWeights } from '../../src/lib/weightHistory.js';
 import { computeFlatEfforts, needsFlatEfforts } from '../../src/lib/flatEfforts.js';
 import { computeStreamGap, needsStreamGap } from '../../src/lib/streamGap.js';
 import { computeHrEffort, needsHrEffort } from '../../src/lib/hrEffortWindow.js';
+import { computeHrHist, needsHrHist } from '../../src/lib/hrHistogram.js';
 
 // ── Política de frescura ────────────────────────────────────────────────────
 const STATE_KEY = 'mcp_sync_state';
@@ -334,7 +335,7 @@ async function backfillStrava(userId, { token, splitsBudget = 15, flatBudget = 1
   // pedirlos.
   const needFlat = stored
     .filter((a) => isRun(a) && a.distance >= 1000
-      && (needsFlatEfforts(a) || needsStreamGap(a) || needsHrEffort(a)))
+      && (needsFlatEfforts(a) || needsStreamGap(a) || needsHrEffort(a) || needsHrHist(a)))
     .sort(recentFirst).slice(0, flatBudget);
 
   let splits = 0, flat = 0;
@@ -357,6 +358,7 @@ async function backfillStrava(userId, { token, splitsBudget = 15, flatBudget = 1
         flat_efforts: computeFlatEfforts(streams),
         stream_gap: computeStreamGap(streams),
         hr_effort: computeHrEffort(streams),
+        hr_hist: computeHrHist(streams),
       });
       flat++;
     } catch (e) { console.warn(`[mcp-sync] flat_efforts ${act.id}:`, e.message); }
