@@ -51,6 +51,7 @@ const Connections = lazy(() => import('./components/Connections'));
 const GlobalHeatmap = lazy(() => import('./components/GlobalHeatmap'));
 const GeoZones = lazy(() => import('./components/GeoZones'));
 const RouteProgression = lazy(() => import('./components/RouteProgression'));
+const YearReview = lazy(() => import('./components/YearReview'));
 const AdminPanel = lazy(() => import('./components/AdminPanel'));
 const SessionView = lazy(() => import('./components/SessionView'));
 const SessionCompare = lazy(() => import('./components/SessionCompare'));
@@ -98,7 +99,7 @@ const NAV_ITEMS = [
   'dashboard', 'pmc', 'weekly', 'injury', 'hranalysis', 'technique', 'zones', 'log',
   'heatmap', 'gallery', 'geozones', 'routes', 'consistency', 'gear', 'targets',
   'racehistory', 'criticalspeed', 'planner', 'trainingplans', 'predictor', 'fitness',
-  'health', 'calibration', 'connections', 'export',
+  'health', 'calibration', 'connections', 'export', 'yearreview',
 ].map(id => ({ id }));
 
 // Vista solo para administradores. Vive fuera de NAV_ITEMS a propósito: se añade
@@ -117,7 +118,7 @@ const ADMIN_NAV_ITEM = { id: 'admin' };
 // "fisiología" y "rendimiento".
 const NAV_CATEGORIES = [
   { id: 'today', icon: Squares2X2Icon, itemIds: ['dashboard'] },
-  { id: 'sessions', icon: ChartBarIcon, itemIds: ['log', 'routes', 'heatmap', 'gallery', 'geozones', 'gear'] },
+  { id: 'sessions', icon: ChartBarIcon, itemIds: ['log', 'yearreview', 'routes', 'heatmap', 'gallery', 'geozones', 'gear'] },
   { id: 'load', icon: ChartPieIcon, itemIds: ['pmc', 'weekly', 'injury', 'consistency'] },
   // Capacidad primero (el techo: curva, VDOT/VO2, umbrales), adaptación después
   // (la tendencia: respuesta cardíaca, técnica, vitales). Son los dos ejes en
@@ -872,6 +873,7 @@ const Dashboard = ({ user, handleLogout }) => {
                 geozones:    <GeoZones activities={runningActivities} />,
                 routes:      <RouteProgression activities={runningActivities} onOpenActivity={openActivity} />,
                 consistency: <ConsistencyHeatmap activities={runningActivities} />,
+                yearreview:  <YearReview activities={runningActivities} allActivities={allActivities} onOpenActivity={openActivity} />,
                 gear:        <GearTracker activities={runningActivities} stravaData={stravaData} setStravaData={setStravaData} />,
                 targets:     <TargetRaces activities={runningActivities} planRaceId={routeId} />,
                 racehistory: <RaceDetector activities={runningActivities} />,

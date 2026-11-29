@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { ShareIcon, XMarkIcon, ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 import { RouteShape } from './TodayVisuals';
 import { formatDuration, formatPaceFromSpeed } from '../lib/timeFormat';
+import { shareNodeAsImage, safeFileName } from '../lib/shareImage';
 
 const FONT = "'Plus Jakarta Sans', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
 
@@ -52,22 +53,9 @@ export default function ShareCardButton({ activity, polyline, dateLabel, verdict
     setBusy(true);
     setError(null);
     try {
-      // html-to-image solo hace falta al compartir: fuera del bundle de la sesión.
-      const { toBlob } = await import('html-to-image');
-      // Las fuentes de Google no se pueden incrustar (CORS): se usa la del sistema.
-      const blob = await toBlob(cardRef.current, { pixelRatio: 2, skipFonts: true, cacheBust: true });
-      if (!blob) throw new Error('No se pudo generar la imagen.');
-      const file = new File([blob], `${activity.name.replace(/[^\w\d-]+/g, '_').slice(0, 40) || 'sesion'}.png`, { type: 'image/png' });
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: activity.name });
-      } else {
-        const url = URL.createObjectURL(blob);
-        const a = Object.assign(document.createElement('a'), { href: url, download: file.name });
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-      }
+      await shareNodeAsImage(cardRef.current, { title: activity.name, fileName: safeFileName(activity.name, 'sesion') });
     } catch (e) {
-      if (e?.name !== 'AbortError') setError(e.message || 'No se pudo compartir.');
+      setError(e.message || 'No se pudo compartir.');
     } finally {
       setBusy(false);
     }
