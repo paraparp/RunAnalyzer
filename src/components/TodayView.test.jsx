@@ -95,4 +95,20 @@ describe('TodayView', () => {
     expect(html).toContain('Calor fuerte hoy');
     expect(html).toContain('Mover al');
   });
+
+  it('a 3 días de la carrera principal enseña el modo carrera', () => {
+    const in3 = toISODate(new Date(Date.now() + 3 * 86400000));
+    store.set('target_races', JSON.stringify([{ id: 'r1', name: 'Media de prueba', date: in3, distance: '21k', goalTimeMin: 95, primary: true }]));
+    const html = render([run(1), run(3)]);
+    expect(html).toContain('Semana de carrera');
+    expect(html).toContain('Media de prueba');
+    expect(html).toContain('Los días que quedan');
+    expect(html).toContain('Dorsal');
+  });
+
+  it('con salidas de hace un año compara con entonces', () => {
+    const html = render([run(1), run(3), run(366), run(370)]);
+    expect(html).toContain('Frente a hace un año');
+    expect(html).toContain('Km por semana');
+  });
 });

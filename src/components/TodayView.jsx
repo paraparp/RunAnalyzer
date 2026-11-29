@@ -32,6 +32,10 @@ import CoachReading from './today/CoachReading';
 import SessionReviewCard from './today/SessionReviewCard';
 import AdjustProposal, { AdjustNotice } from './today/AdjustProposal';
 import PushInvite from './today/PushInvite';
+import RaceWeekCard from './today/RaceWeekCard';
+import YearOverYearPanel from './today/YearOverYearPanel';
+import { raceWeekPhase } from '../lib/raceWeek';
+import { yearOverYear } from '../lib/yearOverYear';
 import { PRESS } from './today/todayTheme';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -165,6 +169,9 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
   const briefing = useMemo(() => briefingFrom(stats, nowMs), [stats, nowMs]);
   const weekStrip = useMemo(() => weekStripFrom(runs, nowMs), [runs, nowMs]);
   const upcomingRaces = useMemo(() => upcomingRacesFrom(allRaces, targetRace), [allRaces, targetRace]);
+  // Modo carrera: los 7 días previos a la carrera principal.
+  const raceWeek = useMemo(() => raceWeekPhase(targetRace, new Date(nowMs)), [targetRace, nowMs]);
+  const yoy = useMemo(() => yearOverYear(runs, pmc?.series, { now: nowMs, bounds }), [runs, pmc, nowMs, bounds]);
   const activeAiModel = useMemo(() => cloudStorage.getItem('ai_model') || null, []);
 
   // ── "Ampliar en el chat" desde cualquier bloque ───────────────────────────
@@ -222,7 +229,9 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
 
       <PushInvite />
 
-      <RaceStrip races={upcomingRaces} targetRace={targetRace} onNavigate={onNavigate} />
+      {raceWeek
+        ? <RaceWeekCard race={targetRace} phase={raceWeek} activities={runs} onNavigate={onNavigate} />
+        : <RaceStrip races={upcomingRaces} targetRace={targetRace} onNavigate={onNavigate} />}
 
       <ReadinessHero
         state={state}
@@ -297,6 +306,8 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
           askCoach={askCoach}
         />
       </div>
+
+      <YearOverYearPanel yoy={yoy} />
 
       <CoachReading
         ai={ai}
