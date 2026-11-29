@@ -32,4 +32,14 @@ describe('scrubEvent', () => {
     expect(json).not.toContain('AIzaSECRETO');
     expect(e.breadcrumbs[0].data.url).toContain('key=[filtrado]');
   });
+  it('filtra consultas sin "?" (url.query), fragmentos y cualquier atributo', () => {
+    const e = scrubEvent({
+      spans: [{ data: { 'url.query': 'key=AIzaSECRETO&alt=sse', 'url.fragment': 'access_token=TOK', otro: 'x?api_key=K1' } }],
+      contexts: { trace: { data: { 'url.full': 'https://a.b/c?key=AIzaSECRETO' } } },
+      request: { headers: { 'x-goog-api-key': 'AIzaSECRETO' } },
+    });
+    const json = JSON.stringify(e);
+    expect(json).not.toMatch(/AIzaSECRETO|TOK|K1/);
+    expect(e.spans[0].data['url.query']).toBe('key=[filtrado]&alt=sse');
+  });
 });

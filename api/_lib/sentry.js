@@ -16,8 +16,10 @@ const isProd = process.env.VERCEL_ENV === 'production';
 // reciben usuario y contraseña en el cuerpo, y todos llevan el token de Supabase
 // en `Authorization`. Se borra el cuerpo, las cookies, las cabeceras de
 // autenticación y los parámetros de URL con pinta de secreto.
-const SECRET_PARAM = /([?&#](?:code|token|access_token|refresh_token|password|secret|api_key|key)=)[^&#]*/gi;
-const SECRET_HEADERS = ['authorization', 'cookie', 'set-cookie', 'x-api-key', 'proxy-authorization'];
+// `(^|[?&#;\s])`: también una consulta sin `?` inicial (OpenTelemetry guarda
+// `url.query` como "key=…") o dentro de un texto ("POST https://…?key=…").
+const SECRET_PARAM = /((?:^|[?&#;\s])(?:code|token|access_token|refresh_token|id_token|password|passwd|secret|client_secret|api_key|apikey|key|sig|signature)=)[^&#\s]*/gi;
+const SECRET_HEADERS = ['authorization', 'cookie', 'set-cookie', 'x-api-key', 'x-goog-api-key', 'proxy-authorization'];
 
 export function scrubEvent(event) {
   const r = event?.request;
@@ -25,8 +27,8 @@ export function scrubEvent(event) {
     delete r.data;
     delete r.cookies;
     if (r.headers) for (const h of Object.keys(r.headers)) if (SECRET_HEADERS.includes(h.toLowerCase())) delete r.headers[h];
-    if (typeof r.url === 'string') r.url = r.url.replace(SECRET_PARAM, '$1[filtrado]');
-    if (typeof r.query_string === 'string') r.query_string = `?${r.query_string}`.replace(SECRET_PARAM, '$1[filtrado]').slice(1);
+    if (typeof r.url === 'string') r.url = scrubUrl(r.url);
+    if (typeof r.query_string === 'string') r.query_string = scrubUrl(r.query_string);
     else if (r.query_string && typeof r.query_string === 'object') delete r.query_string;
   }
   if (event?.user) event.user = event.user.id ? { id: event.user.id } : undefined;
@@ -35,20 +37,29 @@ export function scrubEvent(event) {
   for (const b of event?.breadcrumbs ?? []) scrubBreadcrumb(b);
   for (const s of event?.spans ?? []) scrubSpan(s);
   if (typeof event?.transaction === 'string') event.transaction = scrubUrl(event.transaction);
+  if (event?.contexts?.trace?.data) scrubData(event.contexts.trace.data);
   return event;
 }
 
 const scrubUrl = (u) => (typeof u === 'string' ? u.replace(SECRET_PARAM, '$1[filtrado]') : u);
-const URL_KEYS = ['url', 'url.full', 'http.url', 'http.query', 'http.target', 'to', 'from'];
+// Todos los valores de texto, no una lista de claves: las convenciones de
+// atributos cambian (http.url → url.full, http.query → url.query, fragmentos…).
+function scrubData(data) {
+  for (const k of Object.keys(data)) {
+    if (typeof data[k] === 'string') data[k] = scrubUrl(data[k]);
+    else if (Array.isArray(data[k])) data[k] = data[k].map(scrubUrl);
+  }
+  return data;
+}
 
 export function scrubBreadcrumb(b) {
-  if (b?.data) for (const k of URL_KEYS) if (b.data[k]) b.data[k] = scrubUrl(b.data[k]);
+  if (b?.data) scrubData(b.data);
   if (typeof b?.message === 'string') b.message = scrubUrl(b.message);
   return b;
 }
 
 export function scrubSpan(s) {
-  if (s?.data) for (const k of URL_KEYS) if (s.data[k]) s.data[k] = scrubUrl(s.data[k]);
+  if (s?.data) scrubData(s.data);
   if (typeof s?.description === 'string') s.description = scrubUrl(s.description);
   return s;
 }
