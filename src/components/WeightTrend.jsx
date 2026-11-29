@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ComposedChart, Line, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts';
 import { ScaleIcon } from '@heroicons/react/24/outline';
-import { fetchWeightHistory } from '../services/garminWorkouts';
+import useWeightHistory from '../hooks/useWeightHistory';
 import {
   withRollingAverage, changeOver, monthlyWeightVsEfficiency, describeCorrelation,
 } from '../lib/weightTrend';
@@ -40,28 +40,20 @@ function Tile({ label, value, unit, sub }) {
 
 export default function WeightTrend({ activities, onOpenConnections }) {
   const [days, setDays] = useState(365);
-  // `days` del último resultado: si no coincide con el rango pedido, está cargando.
-  const [state, setState] = useState({ days: null, error: null, weights: [] });
   const { hrmax } = useHrParams(activities);
 
-  useEffect(() => {
-    const ctrl = new AbortController();
-    fetchWeightHistory({ days, signal: ctrl.signal })
-      .then((d) => setState({ days, error: null, weights: d.weights || [] }))
-      .catch((e) => {
-        if (e.name !== 'AbortError') setState({ days, error: e.message, weights: [] });
-      });
-    return () => ctrl.abort();
-  }, [days]);
+  // Cacheado por rango: volver a un rango ya visto no repite la llamada a Garmin.
+  const { weights: fetched, error, isPending } = useWeightHistory(days);
+  const weights = useMemo(() => fetched ?? [], [fetched]);
 
-  const smoothed = useMemo(() => withRollingAverage(state.weights), [state.weights]);
+  const smoothed = useMemo(() => withRollingAverage(weights), [weights]);
   const corr = useMemo(
-    () => monthlyWeightVsEfficiency(state.weights, activities, { maxObservedHr: hrmax }),
-    [state.weights, activities, hrmax],
+    () => monthlyWeightVsEfficiency(weights, activities, { maxObservedHr: hrmax }),
+    [weights, activities, hrmax],
   );
 
   const last = smoothed[smoothed.length - 1];
-  const lastComp = [...state.weights].reverse().find((w) => w.body_fat_pct != null);
+  const lastComp = [...weights].reverse().find((w) => w.body_fat_pct != null);
 
   const header = (
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -81,16 +73,16 @@ export default function WeightTrend({ activities, onOpenConnections }) {
     </div>
   );
 
-  if (state.days !== days) {
+  if (isPending) {
     return <div className="space-y-4">{header}<div className="h-64 rounded-3xl bg-slate-100 dark:bg-white/[0.04] animate-pulse" /></div>;
   }
 
-  if (state.error) {
+  if (error) {
     return (
       <div className="space-y-4">
         {header}
         <div className="rounded-2xl border border-slate-200 dark:border-white/10 p-6 text-sm text-slate-600 dark:text-white/75">
-          No se pudo leer la báscula de Garmin: {state.error}
+          No se pudo leer la báscula de Garmin: {error.message}
           {onOpenConnections && (
             <button onClick={onOpenConnections} className="ml-2 font-semibold text-teal-700 dark:text-teal-300 hover:underline">
               Revisar conexión

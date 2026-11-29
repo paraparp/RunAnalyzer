@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { fetchForecast } from '@paraparp/open-meteo';
 import { DAILY, HOURLY, homeLocation, shapeForecast } from '../lib/forecast';
 import { fetchPlaceName } from '../lib/placeName';
+import { qk } from '../lib/queryClient';
 
 const TTL_MS = 60 * 60 * 1000;
 const KEY = 'ra:forecast';
@@ -17,6 +19,14 @@ function readCache(locKey) {
   return null;
 }
 
+function readCacheAt(locKey) {
+  try {
+    const c = JSON.parse(sessionStorage.getItem(KEY));
+    if (c && c.loc === locKey) return c.at;
+  } catch { /* sin cache */ }
+  return undefined;
+}
+
 function writeCache(locKey, json) {
   try { sessionStorage.setItem(KEY, JSON.stringify({ loc: locKey, at: Date.now(), json })); } catch { /* lleno o bloqueado */ }
 }
@@ -29,7 +39,6 @@ function writeCache(locKey, json) {
 export default function useForecast(activities) {
   const home = homeLocation(activities);
   const [gps, setGps] = useState(null);
-  const [fetched, setFetched] = useState({ key: null, json: null });
   const geo = typeof navigator !== 'undefined' ? navigator.geolocation : null;
 
   const locate = useCallback(() => {
@@ -52,35 +61,33 @@ export default function useForecast(activities) {
   const loc = gps ?? home;
   const locKey = loc ? `${loc.lat},${loc.lon}` : null;
 
-  // Cache leída en render; el efecto solo pide a la red lo que falta.
-  const cached = useMemo(() => (locKey ? readCache(locKey) : null), [locKey]);
-  const json = cached ?? (fetched.key === locKey ? fetched.json : null);
+  // La copia de sessionStorage hace de dato inicial: recargar la página dentro de
+  // la hora no repite la llamada. Si falla, el tiempo es accesorio: no se pinta.
+  const [lat, lon] = locKey ? locKey.split(',').map(Number) : [];
+  const { data: json } = useQuery({
+    queryKey: qk.forecast(locKey),
+    queryFn: async ({ signal }) => {
+      const j = await fetchForecast({ lat, lon, days: 7, hourly: HOURLY, daily: DAILY, signal });
+      writeCache(locKey, j);
+      return j;
+    },
+    enabled: !!locKey,
+    staleTime: TTL_MS,
+    initialData: () => (locKey ? readCache(locKey) ?? undefined : undefined),
+    initialDataUpdatedAt: () => readCacheAt(locKey),
+  });
 
-  useEffect(() => {
-    if (!locKey || cached) return undefined;
-    const [lat, lon] = locKey.split(',').map(Number);
-    const ctrl = new AbortController();
-    fetchForecast({ lat, lon, days: 7, hourly: HOURLY, daily: DAILY, signal: ctrl.signal })
-      .then((j) => { writeCache(locKey, j); setFetched({ key: locKey, json: j }); })
-      .catch(() => { /* el tiempo es accesorio: si falla no se pinta */ });
-    return () => ctrl.abort();
-  }, [locKey, cached]);
-
-  const [place, setPlace] = useState({ key: null, name: null });
-  useEffect(() => {
-    if (!locKey) return undefined;
-    const [lat, lon] = locKey.split(',').map(Number);
-    const ctrl = new AbortController();
-    fetchPlaceName({ lat, lon, signal: ctrl.signal })
-      .then((name) => setPlace({ key: locKey, name }))
-      .catch(() => { /* sin nombre: se enseñan coordenadas */ });
-    return () => ctrl.abort();
-  }, [locKey]);
+  // Sin nombre: se enseñan coordenadas.
+  const { data: placeName = null } = useQuery({
+    queryKey: qk.placeName(locKey),
+    queryFn: ({ signal }) => fetchPlaceName({ lat, lon, signal }),
+    enabled: !!locKey,
+    staleTime: Infinity,
+  });
 
   const forecast = useMemo(() => (json ? shapeForecast(json) : null), [json]);
   // De dónde sale la previsión, para decirlo en pantalla.
   const kind = gps ? 'gps' : 'activities';
-  const placeName = place.key === locKey ? place.name : null;
   const source = loc ? { kind, lat: loc.lat, lon: loc.lon, provider: 'Open-Meteo', place: placeName } : null;
   return { forecast, source, usingGps: !!gps };
 }

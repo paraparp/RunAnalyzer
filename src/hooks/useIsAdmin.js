@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { supabase } from '../lib/supabase';
+import { qk } from '../lib/queryClient';
 
 // ============================================================================
 // ¿El usuario actual es admin?
@@ -8,19 +9,20 @@ import { supabase } from '../lib/supabase';
 // ni el email ni una lista de admins viajan en el bundle. Y aunque alguien
 // forzase este hook a `true` desde la consola, solo vería el enlace: /api/admin
 // revalida el rol en cada request.
+//
+// El rol no cambia en una sesión: se pregunta una vez y queda en la cache de
+// queries hasta el logout (App hace `queryClient.clear()`).
 // ============================================================================
 export default function useIsAdmin() {
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    supabase.rpc('is_admin')
-      .then(({ data, error }) => {
-        if (active) setIsAdmin(!error && data === true);
-      })
-      .catch(() => { if (active) setIsAdmin(false); });
-    return () => { active = false; };
-  }, []);
-
-  return isAdmin;
+  const { data } = useQuery({
+    queryKey: qk.isAdmin(),
+    queryFn: async () => {
+      const { data: isAdmin, error } = await supabase.rpc('is_admin');
+      if (error) throw error;
+      return isAdmin === true;
+    },
+    staleTime: Infinity,
+    retry: false,
+  });
+  return data === true;
 }

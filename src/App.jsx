@@ -5,6 +5,7 @@ import * as Sentry from '@sentry/react';
 // Rutas parametrizadas en las trazas de Sentry (/:view en vez de cada URL).
 const SentryRoutes = Sentry.wrapReactRouterRouting(Routes);
 import { supabase } from './lib/supabase';
+import { queryClient } from './lib/queryClient';
 import cloudStorage, { hydrate, reset as resetCloudStorage, flush as flushCloudStorage } from './lib/cloudStorage';
 import { forgetPushDevice } from './lib/pushClient';
 import { FIT_IMPORTS_EVENT, mergeFitImports, readFitImports } from './lib/fitImportStore';
@@ -1048,6 +1049,8 @@ function App() {
     await forgetPushDevice().catch(() => {});
     await supabase.auth.signOut();
     resetCloudStorage();
+    // Nada de la cuenta anterior en la cache de queries (rol admin, peso de Garmin…).
+    queryClient.clear();
     // Fotos de perfil/actividades cacheadas por el service worker: no dejarlas en un equipo compartido.
     window.caches?.delete('remote-images').catch(() => {});
     navigate('/');

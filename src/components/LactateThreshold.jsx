@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, Title, Text } from '@tremor/react';
 import {
@@ -15,6 +15,8 @@ import useTimeScope from '../hooks/useTimeScope';
 import { scopeMonths } from '../lib/timeScope';
 import { COLORS, AXIS_TICK } from '../lib/palette';
 import { fetchGarminLactateThreshold } from '../services/garminWorkouts';
+import { useQuery } from '@tanstack/react-query';
+import { qk } from '../lib/queryClient';
 
 // ─── methodology ──────────────────────────────────────────────────────────────
 //
@@ -50,14 +52,12 @@ export default function LactateThreshold({ activities }) {
 
   // Umbral que calcula el reloj, para contrastarlo con el de la app. Sin Garmin
   // conectado (o sin reloj compatible) simplemente no se enseña.
-  const [garminLt, setGarminLt] = useState(null);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    fetchGarminLactateThreshold({ signal: ctrl.signal })
-      .then((d) => setGarminLt(d?.latest?.speed_ms ? d.latest : null))
-      .catch(() => {});
-    return () => ctrl.abort();
-  }, []);
+  const { data: garminLt = null } = useQuery({
+    queryKey: qk.lactate(),
+    queryFn: ({ signal }) => fetchGarminLactateThreshold({ signal })
+      .then((d) => (d?.latest?.speed_ms ? d.latest : null)),
+    retry: false,
+  });
 
   if (!hrmax) {
     return (

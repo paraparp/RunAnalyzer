@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { qk } from '../lib/queryClient';
 import {
   ArrowPathIcon, CheckCircleIcon, ChatBubbleLeftRightIcon, ExclamationTriangleIcon,
   ServerStackIcon, ShieldCheckIcon, TrashIcon, UsersIcon, XCircleIcon,
@@ -315,29 +317,27 @@ const TABS = [
 
 export default function AdminPanel() {
   const [tab, setTab] = useState('users');
-  const [overview, setOverview] = useState(null);
-  const [issuesData, setIssuesData] = useState(null);
-  const [healthData, setHealthData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  const load = useCallback(async () => {
-    setError(null);
-    try {
-      const [o, i, h] = await Promise.all([
+  // Las tres vistas se piden juntas y se cachean: salir y volver al panel pinta lo
+  // último al momento y refresca por detrás. Datos de admin: siempre "viejos".
+  const { data, error: queryError, isFetching: loading, refetch } = useQuery({
+    queryKey: qk.admin(),
+    queryFn: async () => {
+      const [overview, issues, health] = await Promise.all([
         api('?action=overview'),
         api('?action=issues'),
         api('?action=health'),
       ]);
-      setOverview(o); setIssuesData(i); setHealthData(h);
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => { load(); }, [load]);
+      return { overview, issues, health };
+    },
+    staleTime: 0,
+    retry: false,
+  });
+  const overview = data?.overview ?? null;
+  const issuesData = data?.issues ?? null;
+  const healthData = data?.health ?? null;
+  const error = queryError?.message ?? null;
+  // Las pestañas esperan a que termine (`await reload()`) para quitar su "ocupado".
+  const load = useCallback(() => refetch(), [refetch]);
 
   const usersById = useMemo(
     () => new Map((overview?.users ?? []).map(u => [u.id, u])),
@@ -357,7 +357,7 @@ export default function AdminPanel() {
           </div>
         </div>
         <button
-          onClick={() => { setLoading(true); load(); }}
+          onClick={() => { load(); }}
           disabled={loading}
           className="text-xs font-semibold px-3 py-2 rounded-xl ring-1 ring-slate-200 dark:ring-white/10 text-slate-600 dark:text-white/75 hover:bg-slate-100 dark:hover:bg-white/[0.05] inline-flex items-center gap-1.5 disabled:opacity-50"
         >

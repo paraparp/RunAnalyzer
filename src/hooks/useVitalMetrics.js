@@ -4,7 +4,7 @@ import useCalibratedPMC from './useCalibratedPMC';
 import useTimeScope from './useTimeScope';
 import { scopeDays } from '../lib/timeScope';
 import { readCardiac, readSleep, readWeights, SYNC_COMPLETE_EVENT } from '../lib/garminHealthStore';
-import { fetchWeightHistory } from '../services/garminWorkouts';
+import useWeightHistory from './useWeightHistory';
 import {
   buildVitalMetrics, domainOf, xFormatter, GRAN_MIN_DAYS, GRAN_LABEL, AVG_LABEL, MS_DAY,
 } from '../lib/vitalSeries';
@@ -47,15 +47,10 @@ export default function useVitalMetrics(activities, { withWeight = false, loadAc
   }, []);
 
   // Se pinta lo guardado de inmediato y Garmin lo actualiza si responde.
-  const [weights, setWeights] = useState(() => (withWeight ? readWeights() : []));
-  useEffect(() => {
-    if (!withWeight) return undefined;
-    const ctrl = new AbortController();
-    fetchWeightHistory({ days: WEIGHT_DAYS, signal: ctrl.signal })
-      .then((d) => { if (d.weights?.length) setWeights(d.weights); })
-      .catch(() => { /* sin báscula o sin conexión: se queda lo guardado */ });
-    return () => ctrl.abort();
-  }, [withWeight]);
+  // Sin báscula o sin conexión (error o respuesta vacía): se queda lo guardado.
+  const [stored] = useState(() => (withWeight ? readWeights() : []));
+  const { weights: live } = useWeightHistory(WEIGHT_DAYS, { enabled: withWeight });
+  const weights = withWeight && live?.length ? live : stored;
 
   // FCmax / FCreposo: la MISMA calibración que el resto de la app (override
   // manual → detección → fórmula), para que el VO₂max cuadre con su pestaña.

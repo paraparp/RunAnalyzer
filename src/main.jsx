@@ -2,6 +2,8 @@ import { Sentry } from './instrument';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from './lib/queryClient';
 import App from './App.jsx';
 import './index.css';
 import { i18nReady } from './i18n';
@@ -29,9 +31,11 @@ i18nReady.catch(() => {}).finally(() => createRoot(document.getElementById('root
   onRecoverableError: Sentry.reactErrorHandler(),
 }).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-      <PWAPrompts />
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <App />
+        <PWAPrompts />
+      </BrowserRouter>
+    </QueryClientProvider>
   </StrictMode>,
 ));
