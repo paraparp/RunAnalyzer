@@ -126,7 +126,8 @@ const keyOf = (id) => PROVIDERS[id].env.map((k) => process.env[k]).find(Boolean)
 export async function listGeminiModels() {
   const key = keyOf('gemini');
   if (!key) return [];
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${key}`);
+  // La clave en cabecera, no en la URL: las URLs acaban en logs, trazas y Sentry.
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': key } });
   if (!r.ok) return [];
   const j = await r.json();
   const EXCLUDE = /robotics|tts|image|audio|embedding|aqa|vision|nano|gemma|learnlm/i;
