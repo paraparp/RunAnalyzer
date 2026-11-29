@@ -13,7 +13,7 @@ import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprot
 import { applyCors, baseUrl, resourceUrl, verifyAccessToken } from './_lib/mcp-oauth.js';
 import {
   getActivities, filterActivities, activityStats, shapeSummary, shapeFull,
-  estimateHrMax, compareSimilarSessions, getAerobicForm,
+  estimateHrMax, compareSimilarSessions, getAerobicForm, getDurabilityProfile,
   listRunningDynamics, getHrvResting, getSleep, getPersonalBests,
   getPersonalRecords, getBestEffortsProgression,
   getTrainingLoadModel, getHealthAlerts, detectThresholdTests, getTimeInZones,
@@ -252,6 +252,12 @@ const TOOLS = [
       const res = await getAerobicForm(userId, args);
       return res?.error ? toolError(res.error) : text(res);
     },
+  },
+  {
+    name: 'durability_profile',
+    description: 'DURABILIDAD: deriva cardíaca típica (mediana) según lo que dura la salida (30-60 min, 1h-1h30, 1h30-2h, 2h-2h30, +2h30). Es la tool para "¿a partir de cuánto tiempo se me suelta la FC?" y para dosificar tiradas largas de maratón. `breakpoint` = primer tramo cuya mediana llega al 5%. `delta_pct` compara los últimos 84 días con lo anterior (negativo = mejora). Excluye competiciones y sesiones de calidad. Por defecto, último año.',
+    inputSchema: { type: 'object', properties: { from: dateArg, to: dateArg } },
+    run: (userId, args) => getDurabilityProfile(userId, args).then(text),
   },
   {
     name: 'get_personal_bests',
@@ -867,7 +873,7 @@ const TITLES = {
   list_activities: 'Listar actividades', get_activity: 'Detalle de actividad',
   activity_stats: 'Agregados de actividad', list_running_dynamics: 'Running dynamics',
   compare_similar_sessions: 'Comparar sesiones equivalentes',
-  hr_at_fixed_effort: 'Forma aeróbica (FC a esfuerzo fijo)',
+  hr_at_fixed_effort: 'Forma aeróbica (FC a esfuerzo fijo)', durability_profile: 'Durabilidad por duración',
   get_personal_bests: 'Mejores marcas', personal_records: 'Récords por distancia',
   best_efforts_progression: 'Progresión por distancia', list_hrv_resting: 'VFC y FC en reposo',
   list_sleep: 'Sueño semanal', list_sleep_daily: 'Sueño por noche', list_weight: 'Peso y composición', list_vitals: 'Resumen vital',

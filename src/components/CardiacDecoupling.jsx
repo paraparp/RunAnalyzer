@@ -12,6 +12,7 @@ import {
 } from 'recharts';
 import { COLORS, AXIS_TICK } from '../lib/palette';
 import ExpandableChart from './ExpandableChart';
+import DurabilityByDuration from './DurabilityByDuration';
 
 // Escala de niveles: la de lib/decoupling, compartida con la vista de sesión.
 const getDecouplingLevelKey = decouplingLevel;
@@ -139,6 +140,13 @@ export default function CardiacDecoupling({ activities }) {
     };
   }, [activities, scope, minDuration]);
 
+  // El perfil por duración usa el período, pero no el filtro "+N min": repartir
+  // por duración es justo su gracia.
+  const scopedActivities = useMemo(() => {
+    const inWindow = activityWithinMonths(scopeMonths(scope));
+    return (activities || []).filter(inWindow);
+  }, [activities, scope]);
+
   if (!decouplingData.length) {
     return (
       <div className="text-center py-12 text-slate-500 dark:text-white/55">
@@ -184,6 +192,8 @@ export default function CardiacDecoupling({ activities }) {
           </div>
         )}
       </div>
+
+      <DurabilityByDuration activities={scopedActivities} />
 
       {/* Controls */}
       <div className="flex gap-3">

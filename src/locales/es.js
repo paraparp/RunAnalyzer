@@ -1302,6 +1302,21 @@ export default {
       good_threshold: "5% bueno",
       high_threshold: "10% alto"
     },
+    durability: {
+      title: "Durabilidad por duración",
+      subtitle: "Deriva típica (mediana) según lo que dura la salida. Un tramo necesita al menos {{n}} salidas.",
+      classes: { lt60: "30–60 min", "60_90": "1 h–1 h 30", "90_120": "1 h 30–2 h", "120_150": "2 h–2 h 30", gte150: "+2 h 30" },
+      n_one: "{{count}} salida",
+      n_other: "{{count}} salidas",
+      few_one: "{{count}} salida, pocas",
+      few_other: "{{count}} salidas, pocas",
+      none: "sin salidas",
+      vs_before: "vs antes",
+      delta_title: "Mediana de los últimos {{days}} días ({{recent}}%) frente a la de antes ({{before}}%)",
+      breakpoint: "Tu deriva típica pasa del {{pct}}% en salidas de {{label}}: ahí deja de ser aeróbicamente estable.",
+      no_breakpoint: "Tu deriva típica no llega al {{pct}}% en ningún tramo con datos, hasta {{label}}.",
+      method: "Primera mitad contra segunda, sin competiciones ni sesiones de calidad: en una carrera la FC sube a propósito y en series las mitades no son comparables."
+    },
     exporter: {
       title: "Exportador de Datos",
       subtitle: "Copia tus actividades para usarlas en otras herramientas o análisis.",

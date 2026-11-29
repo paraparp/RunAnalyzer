@@ -14,6 +14,7 @@ import { DISTANCE_M, RACE_KEYS, RACE_DISTANCES } from '../../src/lib/raceDistanc
 import { buildMeanMaxCurve, fitCriticalSpeed, predictTime } from '../../src/lib/criticalSpeed.js';
 import { predictRaces, DEFAULT_WINDOW_MONTHS } from '../../src/lib/racePrediction.js';
 import { computeSplitDecoupling } from '../../src/lib/decoupling.js';
+import { durabilityProfile, MIN_PER_CLASS, RECENT_DAYS, BREAKPOINT_PCT } from '../../src/lib/durabilityProfile.js';
 import { gapFactor } from '../../src/lib/gap.js';
 import { hasStreamGap } from '../../src/lib/streamGap.js';
 import { FLAT_EFFORTS_VERSION } from '../../src/lib/flatEfforts.js';
@@ -1051,6 +1052,42 @@ export async function compareSimilarSessions(userId, {
 // `min` por debajo: como el orden es por TIEMPO REAL sin reescalar, admitir un
 // 4900 m o un parcial de 930 m fabricaba un PR que nadie ha corrido. Por arriba
 // sí se admite: ahí el tiempo es una cota superior honesta (`distance_delta_m`).
+/**
+ * Durabilidad por duración: mediana de la deriva (1ª vs 2ª mitad) por tramo de
+ * duración de la salida. Mismo cálculo que la pestaña Desacople.
+ */
+export async function getDurabilityProfile(userId, { from, to } = {}) {
+  const all = await getActivities(userId);
+  const fromMs = from ? Date.parse(from) : Date.now() - 365 * 86400000;
+  const toMs = to ? Date.parse(to) + 86400000 : Infinity;
+  const runs = all.filter((a) => {
+    if (!isRunning(a)) return false;
+    const t = Date.parse(a.start_date);
+    return t >= fromMs && t < toMs;
+  });
+  const p = durabilityProfile(runs);
+  const r1 = (v) => (v == null ? null : round(v, 1));
+  return {
+    range: { from: new Date(fromMs).toISOString().slice(0, 10), to: to ?? null },
+    n_outings: p.n_outings,
+    classes: p.classes.map((c) => ({
+      ...c,
+      median_pct: r1(c.median_pct),
+      recent_median_pct: r1(c.recent_median_pct),
+      before_median_pct: r1(c.before_median_pct),
+      delta_pct: r1(c.delta_pct),
+    })),
+    breakpoint: p.breakpoint ? { ...p.breakpoint, median_pct: r1(p.breakpoint.median_pct) } : null,
+    interpretation:
+      `Mediana de la deriva cardíaca (FC/velocidad, 1ª mitad vs 2ª) por tramo de duración, sin competiciones `
+      + `ni sesiones de calidad. Un tramo con menos de ${MIN_PER_CLASS} salidas sale con median_pct null. `
+      + `\`breakpoint\` es el primer tramo cuya mediana llega al ${BREAKPOINT_PCT}%: a partir de ahí la salida deja `
+      + `de ser aeróbicamente estable, y es el dato para dosificar tiradas largas y ritmo de maratón. `
+      + `\`delta_pct\` compara los últimos ${RECENT_DAYS} días con lo anterior (negativo = mejora). `
+      + 'No corrige calor ni desnivel: antes de atribuir un cambio a la forma, mira el tiempo de esas sesiones.',
+  };
+}
+
 /**
  * FC a esfuerzo fijo por periodo: la comparación de FORMA entre meses.
  *

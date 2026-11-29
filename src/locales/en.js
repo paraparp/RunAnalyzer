@@ -1548,6 +1548,21 @@ export default {
       good_threshold: "5% good",
       high_threshold: "10% high"
     },
+    durability: {
+      title: "Durability by duration",
+      subtitle: "Typical (median) drift by how long the run lasts. A bracket needs at least {{n}} runs.",
+      classes: { lt60: "30–60 min", "60_90": "1 h–1 h 30", "90_120": "1 h 30–2 h", "120_150": "2 h–2 h 30", gte150: "2 h 30+" },
+      n_one: "{{count}} run",
+      n_other: "{{count}} runs",
+      few_one: "{{count}} run, too few",
+      few_other: "{{count}} runs, too few",
+      none: "no runs",
+      vs_before: "vs before",
+      delta_title: "Median of the last {{days}} days ({{recent}}%) against the one before ({{before}}%)",
+      breakpoint: "Your typical drift passes {{pct}}% in runs of {{label}}: that is where it stops being aerobically stable.",
+      no_breakpoint: "Your typical drift stays under {{pct}}% in every bracket with data, up to {{label}}.",
+      method: "First half against second, without races or quality sessions: in a race HR rises on purpose, and in intervals the halves are not comparable."
+    },
     exporter: {
       title: "Data Exporter",
       subtitle: "Copy your activities to use in other tools or analyses.",
