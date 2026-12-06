@@ -294,8 +294,6 @@ export default function Connections({ stravaData, onConnectStrava }) {
               </div>
 
               {error && <ErrorNote message={error} />}
-              {loading && progress && <Progress progress={progress} />}
-
               <button
                 type="submit"
                 disabled={loading}
@@ -307,6 +305,8 @@ export default function Connections({ stravaData, onConnectStrava }) {
                   <><HeartIcon className="w-4 h-4" /> Conectar con Garmin y descargar datos</>
                 )}
               </button>
+              {/* Debajo del botón: si aparece encima, empuja el botón recién pulsado. */}
+              {loading && progress && <Progress progress={progress} />}
             </form>
 
             <p className="text-xs text-slate-500 dark:text-white/55 text-center">
@@ -353,7 +353,10 @@ export default function Connections({ stravaData, onConnectStrava }) {
                   className="h-8 px-2.5 rounded-r-lg bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-blue-600 flex items-center gap-1 text-xs font-medium transition-colors disabled:opacity-50"
                 >
                   <ArrowPathIcon className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-blue-500' : ''}`} />
-                  {loading ? 'Sync…' : 'Sincronizar'}
+                  <span className="inline-grid">
+                    <span className={`[grid-area:1/1] ${loading ? 'invisible' : ''}`}>Sincronizar</span>
+                    <span className={`[grid-area:1/1] ${loading ? '' : 'invisible'}`} aria-hidden={!loading}>Sync…</span>
+                  </span>
                 </button>
               </div>
 

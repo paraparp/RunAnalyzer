@@ -36,7 +36,7 @@ export default function CoachReading({ ai, readiness, hrvDeltaPct, tsb, phase, a
   return (
     <Panel
       title="Lectura del coach"
-      sub={ai.cacheTs ? `Análisis ${formatTs(ai.cacheTs)}` : undefined}
+      sub={ai.loading && ai.providerLabel ? `${ai.providerLabel}…` : ai.cacheTs ? `Análisis ${formatTs(ai.cacheTs)}` : undefined}
       link={<AskChatBtn onAsk={askCoach} focus={active.focus} />}
     >
       <CoachBanners ai={ai} />

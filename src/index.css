@@ -428,6 +428,10 @@ html, body {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
+/* Reserva el hueco del scrollbar: el contenido no salta al cambiar entre vistas cortas y largas. */
+html {
+  scrollbar-gutter: stable;
+}
 button, a, [role="button"], nav, header, aside {
   -webkit-user-select: none;
   user-select: none;

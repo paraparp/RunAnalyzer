@@ -100,6 +100,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
     aiRun(true);
   }, [aiForcePending, recalcBusy, aiRun]);
 
+  const recalcLabel = busy ? 'Recalculando…' : ai.loading ? 'Analizando…' : 'Recalcular';
   const recalculate = async () => {
     if (busy) return;
     setRecalcBusy(true);
@@ -224,7 +225,12 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-700 dark:bg-white dark:text-slate-950 dark:hover:bg-teal-100 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 text-xs font-semibold text-white cursor-pointer focus-visible:outline-blue-500 ${PRESS}`}
         >
           <ArrowPathIcon className={`w-3.5 h-3.5 ${busy || ai.loading ? 'animate-spin' : ''}`} />
-          <span>{busy ? 'Recalculando…' : ai.loading ? 'Analizando…' : 'Recalcular'}</span>
+          {/* Las tres etiquetas apiladas en la misma celda: el botón toma el ancho de la más larga y no salta. */}
+          <span className="inline-grid">
+            {['Recalcular', 'Recalculando…', 'Analizando…'].map((l) => (
+              <span key={l} className={`[grid-area:1/1] ${l === recalcLabel ? '' : 'invisible'}`} aria-hidden={l !== recalcLabel}>{l}</span>
+            ))}
+          </span>
         </button>
       </div>
 

@@ -7,7 +7,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowPathIcon,
   Cog6ToothIcon,
   ShieldExclamationIcon,
   ClipboardDocumentIcon,
@@ -184,19 +183,10 @@ export function CoachSettings({ ai }) {
 
 /** Estado de la petición: proveedor en curso, restauración y avisos de coherencia. */
 export function CoachBanners({ ai }) {
-  const { loading, providerLabel, isFallback, restoreWarning, dismissRestoreWarning, warnings } = ai;
+  const { loading, restoreWarning, dismissRestoreWarning, warnings } = ai;
   return (
     <>
-      {loading && providerLabel && (
-        <div className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold ${isFallback
-          ? 'bg-amber-50 border-amber-200/50 text-amber-800 dark:bg-amber-950/20 dark:border-amber-900/50 dark:text-amber-400'
-          : 'bg-blue-50 border-blue-200/50 text-blue-800 dark:bg-blue-950/20 dark:border-blue-900/50 dark:text-blue-400'
-          }`}>
-          <ArrowPathIcon className="w-3.5 h-3.5 animate-spin shrink-0" />
-          <span>{providerLabel}</span>
-        </div>
-      )}
-
+      {/* El proveedor en curso va en el subtítulo del panel: un banner aquí empujaría el contenido. */}
       {restoreWarning && (
         <div className="flex items-center gap-2 px-4 py-2 bg-amber-50 border border-amber-200/50 rounded-xl text-xs text-amber-800 font-semibold dark:bg-amber-950/20 dark:border-amber-900/50 dark:text-amber-400">
           <span className="shrink-0 text-sm">⚠️</span>
