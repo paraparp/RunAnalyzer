@@ -1015,16 +1015,30 @@ function App() {
   // solo (antes hacía falta un setState síncrono dentro del efecto para bajarlo).
   const [hydratedFor, setHydratedFor] = useState(null);
   const navigate = useNavigate();
+  const loggingOut = useRef(false);
 
   // Sesión de Supabase Auth (Google).
   useEffect(() => {
     let active = true;
-    supabase.auth.getSession().then(({ data }) => {
+    // Diagnóstico: en móvil a veces se pierde la sesión sin pulsar "salir".
+    // Si al arrancar no hay sesión, dejar constancia en Sentry de si había algo guardado.
+    supabase.auth.getSession().then(({ data, error }) => {
       if (!active) return;
+      if (!data.session) {
+        let stored = 'none';
+        try { stored = Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')) ? 'present' : 'none'; } catch { stored = 'unavailable'; }
+        Sentry.captureMessage('auth: arranque sin sesión', {
+          level: 'info',
+          extra: { stored, error: error?.message, standalone: window.matchMedia?.('(display-mode: standalone)').matches },
+        });
+      }
       setSession(data.session);
       setAuthReady(true);
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, s) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === 'SIGNED_OUT' && !loggingOut.current) {
+        Sentry.captureMessage('auth: SIGNED_OUT inesperado', { level: 'warning' });
+      }
       setSession(s);
       setAuthReady(true);
     });
@@ -1046,6 +1060,7 @@ function App() {
   const handleLogout = async () => {
     // Antes del signOut (aún hay sesión para escribir): este dispositivo deja de
     // recibir los avisos de esta cuenta.
+    loggingOut.current = true;
     await forgetPushDevice().catch(() => {});
     await supabase.auth.signOut();
     resetCloudStorage();
