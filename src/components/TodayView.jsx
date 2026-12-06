@@ -242,6 +242,8 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
         todayISO={todayISO}
         onNavigate={onNavigate}
         askCoach={askCoach}
+        onSync={onSync ? recalculate : null}
+        syncing={recalcBusy}
       />
 
       <LoadPanel

@@ -1,6 +1,6 @@
 // Estado ahora: el anillo de readiness, su histórico de 7 días y las cuatro
 // señales del wearable que forman la nota.
-import { ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline';
+import { ArrowPathIcon, ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline';
 import { fmt1 } from '../../lib/statusStats';
 import { formatMinutesHm } from '../../lib/timeFormat';
 import { Ring, DetailLink } from '../TodayVisuals';
@@ -48,12 +48,12 @@ function HistoryBars({ history, lang }) {
   );
 }
 
-export default function ReadinessHero({ state, acwr, hasPmc, lang, todayISO, onNavigate, askCoach }) {
+export default function ReadinessHero({ state, acwr, hasPmc, lang, todayISO, onNavigate, askCoach, onSync, syncing }) {
   const { readiness, history, wearables, tones, hrvDeltaPct, rhrNow, garminStats } = state;
   const color = TONE[readinessToneOf(readiness?.score)].stroke;
   const partOf = (k) => readiness?.breakdown?.find(b => b.key === k) ?? null;
   const tone = (k) => tones[k] ?? 'slate';
-  const [head, tail] = (readiness?.label ?? 'Sin datos suficientes').split(' · ');
+  const [head, tail] = (readiness?.label ?? 'Sin datos de hoy · sincroniza el reloj').split(' · ');
   const sources = [
     wearables.hrv ? 'VFC' : null,
     wearables.rhr ? 'FC reposo' : null,
@@ -87,7 +87,17 @@ export default function ReadinessHero({ state, acwr, hasPmc, lang, todayISO, onN
               {tail && <span className="text-sm font-semibold text-white/70 leading-none">{tail}</span>}
             </div>
             <div className="flex items-center gap-1 -ml-2 mt-0.5">
-              {askCoach && (
+              {!readiness && onSync && (
+                <button
+                  type="button"
+                  onClick={onSync}
+                  disabled={syncing}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold bg-white/10 text-white hover:bg-white/20 disabled:opacity-60 disabled:cursor-wait cursor-pointer focus-visible:outline-white ${PRESS}`}
+                >
+                  <ArrowPathIcon className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} /> {syncing ? 'Sincronizando…' : 'Sincronizar'}
+                </button>
+              )}
+              {askCoach && readiness && (
                 <button
                   type="button"
                   onClick={() => askCoach('readiness')}

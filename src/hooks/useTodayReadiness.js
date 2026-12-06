@@ -35,16 +35,21 @@ export default function useTodayReadiness({ pmc, nowMs }) {
   // Desviación de la VFC frente a su propia baseline de 60 días.
   const hrvDeltaPct = garminStats?.hrvDeviation ?? null;
 
+  // Sin ninguna lectura del wearable fechada hoy, el "readiness de hoy" sería
+  // el de ayer disfrazado: mejor no mostrar nota.
+  const hasTodayData = [wearables.hrv?.date, wearables.rhr?.date, wearables.bb?.date, wearables.sleep?.date]
+    .some(d => d === todayISO);
+
   const readiness = useMemo(
-    () => computeReadiness({
+    () => (!hasTodayData ? null : computeReadiness({
       hrv: wearables.hrv,
       rhr: wearables.rhr,
       bb: wearables.bb,
       sleep: wearables.sleep,
       resp: wearables.resp,
       pmc: tsb != null ? { tsb, acwr } : null,
-    }),
-    [wearables, tsb, acwr],
+    })),
+    [wearables, tsb, acwr, hasTodayData],
   );
 
   const history = useMemo(

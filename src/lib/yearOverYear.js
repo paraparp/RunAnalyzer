@@ -11,19 +11,17 @@
 // compara "a estas alturas del bloque" con el año anterior en las mismas fechas.
 // Puro: recibe las carreras y la serie del PMC.
 // ============================================================================
+import { format, subDays, subYears } from 'date-fns';
 import { activityDayKey } from './trainingLoad.js';
 import { classifyHR } from './hrZones.js';
 import { efficiencyMPerBeat } from './efficiencyFactor.js';
 
-const DAY = 86400000;
 const RUN_TYPES = ['Run', 'TrailRun', 'VirtualRun'];
 const isRun = (a) => RUN_TYPES.includes(a?.sport_type) || RUN_TYPES.includes(a?.type);
 const round1 = (x) => Math.round(x * 10) / 10;
 
-const iso = (ms) => {
-  const d = new Date(ms);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
+// Día en hora LOCAL (no toISOString, que pasa a UTC y en España adelanta un día).
+const iso = (d) => format(d, 'yyyy-MM-dd');
 
 const median = (xs) => {
   if (!xs.length) return null;
@@ -46,8 +44,9 @@ export function windowStats(runs, pmcByDate, fromISO, toISO, weeks, bounds = nul
   const easyPace = median(easy.map((a) => 1000 / a.average_speed));
   // CTL del último día de la ventana que tenga dato (el PMC puede no llegar a hoy).
   let ctl = null;
-  for (let t = Date.parse(`${toISO}T12:00:00`), n = 0; n < 7 && ctl == null; n++, t -= DAY) {
-    const p = pmcByDate.get(iso(t));
+  const end = new Date(`${toISO}T12:00:00`);
+  for (let n = 0; n < 7 && ctl == null; n++) {
+    const p = pmcByDate.get(iso(subDays(end, n)));
     if (p?.ctl != null) ctl = Math.round(p.ctl);
   }
   return {
@@ -72,12 +71,16 @@ export function windowStats(runs, pmcByDate, fromISO, toISO, weeks, bounds = nul
 export function yearOverYear(activities, pmcSeries, { now = Date.now(), weeks = 8, bounds = null } = {}) {
   const runs = (activities ?? []).filter(isRun);
   const pmcByDate = new Map((pmcSeries ?? []).map((d) => [d.date, d]));
-  const toNow = iso(now);
-  const fromNow = iso(now - (weeks * 7 - 1) * DAY);
-  const yearAgo = new Date(now);
-  yearAgo.setFullYear(yearAgo.getFullYear() - 1);
-  const toBefore = iso(yearAgo.getTime());
-  const fromBefore = iso(yearAgo.getTime() - (weeks * 7 - 1) * DAY);
+  // Aritmética de CALENDARIO, no de milisegundos: restar 86400000 por día se
+  // descuadra al cruzar un cambio de hora, y setFullYear(-1) convierte el 29 de
+  // febrero en 1 de marzo (subYears lo deja en el 28).
+  const today = new Date(now);
+  const yearAgo = subYears(today, 1);
+  const span = weeks * 7 - 1;
+  const toNow = iso(today);
+  const fromNow = iso(subDays(today, span));
+  const toBefore = iso(yearAgo);
+  const fromBefore = iso(subDays(yearAgo, span));
 
   const cur = windowStats(runs, pmcByDate, fromNow, toNow, weeks, bounds);
   const before = windowStats(runs, pmcByDate, fromBefore, toBefore, weeks, bounds);

@@ -8,6 +8,8 @@
 //
 // ISO-8601: la semana empieza en lunes y la semana 1 es la que contiene el 4 de
 // enero. Todo se calcula en hora LOCAL, que es el calendario que ve el atleta.
+// El cálculo lo hace date-fns (getISOWeek, startOfISOWeek…), también en local.
+import { format, getISOWeek, getISOWeekYear, setISOWeek, startOfISOWeek } from 'date-fns';
 
 /**
  * Parseo LOCAL de la entrada. Un string "YYYY-MM-DD" —la forma que devuelven
@@ -23,23 +25,13 @@ function toLocalDate(value) {
 
 /** Lunes 00:00 (hora local) de la semana que contiene `date`. */
 export function weekStartDate(date) {
-  const d = toLocalDate(date);
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-  return d;
+  return startOfISOWeek(toLocalDate(date));
 }
 
 /** { year, week } ISO de una fecha. */
 export function isoWeek(date) {
-  // Al jueves de esa semana: es el día que decide a qué año ISO pertenece.
   const d = toLocalDate(date);
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
-  const week1 = new Date(d.getFullYear(), 0, 4);
-  return {
-    year: d.getFullYear(),
-    week: 1 + Math.round(((d - week1) / 86400000 - 3 + ((week1.getDay() + 6) % 7)) / 7),
-  };
+  return { year: getISOWeekYear(d), week: getISOWeek(d) };
 }
 
 /** Clave ordenable "YYYY-Www" (p. ej. "2026-W12"). */
@@ -50,12 +42,8 @@ export function isoWeekKey(date) {
 
 /** Lunes de una semana ISO dada, a partir de { year, week }. */
 export function weekStartFromIso(year, week) {
-  const jan4 = new Date(year, 0, 4);
-  const firstMonday = new Date(jan4);
-  firstMonday.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7));
-  const start = new Date(firstMonday);
-  start.setDate(firstMonday.getDate() + (week - 1) * 7);
-  return start;
+  // El 4 de enero siempre cae en la semana 1 de su año ISO.
+  return startOfISOWeek(setISOWeek(new Date(year, 0, 4), week));
 }
 
 /**
@@ -66,8 +54,5 @@ export function weekStartFromIso(year, week) {
  * UTC, así que la clave salía fechada un día antes.
  */
 export function weekStartKey(date) {
-  const d = weekStartDate(date);
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const dd = String(d.getDate()).padStart(2, '0');
-  return `${d.getFullYear()}-${mm}-${dd}`;
+  return format(weekStartDate(date), 'yyyy-MM-dd');
 }

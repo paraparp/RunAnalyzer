@@ -4,12 +4,12 @@ Dependencias candidatas para mejorar RunAnalyzer, ordenadas por impacto.
 
 ## Prioridad alta (infraestructura)
 
-### 1. Sentry — monitorización de errores
+### 1. ✅ Sentry — monitorización de errores (hecho)
 - Paquetes: `@sentry/react` (frontend) y `@sentry/node` (funciones de `api/`).
 - Por qué: ahora no hay nada que capture errores en producción. Con sync de Garmin/Strava, push y llamadas a IA, los fallos de los usuarios no se ven.
 - Nota: respetar el límite de 12 funciones de Vercel Hobby (no crear funciones nuevas en `api/`).
 
-### 2. TanStack Query — cache y estado de servidor
+### 2. ✅ TanStack Query — cache y estado de servidor (hecho, solo llamadas en vivo)
 - Paquetes: `@tanstack/react-query`, `@tanstack/query-sync-storage-persister` / `@tanstack/react-query-persist-client`.
 - Por qué: cache, reintentos, refetch al volver a la app, estados de carga/error y soporte offline de forma estándar.
 - Encaja con el arranque incremental con IndexedDB: `persistQueryClient` + `idb-keyval` (ya instalado) puede sustituir la lógica propia.
@@ -41,14 +41,13 @@ Dependencias candidatas para mejorar RunAnalyzer, ordenadas por impacto.
 
 ## Limpieza
 
-- **`maplibre-gl` y `react-map-gl`**: sin uso en `src/` (los mapas usan Leaflet). Comprobar `api/` y `server.js` y eliminar si tampoco se usan ahí.
+- ~~**`maplibre-gl` / `react-map-gl`**~~: ya se usan en `Route3DMap.jsx`; se quedan.
 - **`@tremor/react`**: se usa en ~25 archivos, pero Tremor v3 está prácticamente sin mantenimiento. A medio plazo, plantear migrar esos componentes a Recharts directo (ya instalado) o a componentes propios.
 
 ## Orden sugerido
 
 1. Sentry
 2. TanStack Query
-3. Limpieza de `maplibre-gl` / `react-map-gl`
 4. date-fns (migración gradual)
 5. Analytics
 6. Resto según necesidad de producto
