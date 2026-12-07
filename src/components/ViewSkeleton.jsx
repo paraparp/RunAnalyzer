@@ -40,7 +40,7 @@ export function AppSplash({ label }) {
       <div className="flex flex-col items-center">
         <Logo className="w-11 h-11 rounded-lg shadow-sm" />
         <div className="mt-6 h-[3px] w-40 overflow-hidden rounded-full bg-slate-900/[0.08] dark:bg-white/[0.08]">
-          <div className="splash-bar h-full w-2/5 rounded-full bg-blue-500" />
+          <div className="splash-bar h-full w-2/5 rounded-full bg-accent" />
         </div>
         {label && (
           <span className="mt-4 text-xs font-medium text-slate-500 dark:text-white/50">{label}</span>
