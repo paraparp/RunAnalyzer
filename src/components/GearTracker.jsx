@@ -262,7 +262,7 @@ export default function GearTracker({ activities, stravaData, setStravaData }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-[#0f1011] rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-xl">
+      <div className="card rounded-lg p-6">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 mb-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -326,7 +326,7 @@ export default function GearTracker({ activities, stravaData, setStravaData }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                className="group bg-white dark:bg-[#0f1011] rounded-2xl border border-slate-100 dark:border-white/10 p-5 hover:border-slate-200 hover:shadow-lg transition-all"
+                className="group bg-white dark:bg-[#0f1011] rounded-2xl border border-slate-100 dark:border-white/10 p-5 hover:border-slate-300 transition-colors"
               >
                 <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
                   {/* Shoe Thumbnail & Info */}
@@ -335,7 +335,7 @@ export default function GearTracker({ activities, stravaData, setStravaData }) {
                       type="button"
                       onClick={() => setPhotoModalGear(gear)}
                       title={photoData ? t('gear.photos.change') : t('gear.photos.add')}
-                      className="group/thumb relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] overflow-hidden cursor-pointer shadow-xs hover:border-slate-400 hover:shadow-md transition-all flex items-center justify-center text-left"
+                      className="group/thumb relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] overflow-hidden cursor-pointer shadow-xs hover:border-slate-400 hover:shadow-md transition-colors flex items-center justify-center text-left"
                     >
                       {photoData ? (
                         <div className="w-full h-full overflow-hidden flex items-center justify-center pointer-events-none">

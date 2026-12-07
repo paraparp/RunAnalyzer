@@ -24,7 +24,7 @@ export default function OfflineBanner() {
       aria-live="polite"
       className="fixed top-0 inset-x-0 z-[9999] flex items-center justify-center gap-2 bg-amber-500 px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] text-center text-sm font-medium text-white shadow-md"
     >
-      <span aria-hidden="true">⚠️</span>
+      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-amber-500" />
       <span>{msg}</span>
     </div>
   );

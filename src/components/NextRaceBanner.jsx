@@ -30,7 +30,7 @@ const NextRaceBanner = ({ onManage, onOpenPlan }) => {
                     type="button"
                     onClick={onManage}
                     aria-label={t('targets.next_race')}
-                    className="absolute inset-0 rounded-2xl cursor-pointer hover:shadow-md transition-all"
+                    className="absolute inset-0 rounded-2xl cursor-pointer hover:shadow-md transition-colors"
                 />
             )}
             <div className="relative p-3 bg-white/15 rounded-2xl shrink-0 pointer-events-none">

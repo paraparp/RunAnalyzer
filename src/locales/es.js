@@ -1552,7 +1552,7 @@ export default {
     },
     planner: {
       title: "Entrenador AI",
-      subtitle: "Planes de entrenamiento de élite potenciados por IA.",
+      subtitle: "Un plan semana a semana para tu carrera objetivo.",
       goal_dist: "Distancia Objetivo",
       target_race: "Carrera Objetivo",
       no_target_title: "Sin carrera objetivo",
@@ -1568,8 +1568,8 @@ export default {
       analysis_title: "Análisis Estratégico",
       vol: "Volumen",
       time: "Tiempo",
-      empty_state_title: "Entrenamiento AI de Élite",
-      empty_state_desc: "Configura tu próximo gran objetivo y deja que nuestra IA diseñe tu camino al éxito.",
+      empty_state_title: "Aún no hay plan",
+      empty_state_desc: "Elige tu carrera objetivo y los días que puedes entrenar para generar un plan.",
       structure: "Estructura de la Sesión",
       garmin: {
         push_week: "Programar semana en Garmin",

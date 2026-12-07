@@ -150,7 +150,7 @@ export default function WellnessDiary({ activities }) {
             className="w-full text-sm border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2"
           />
           <div className="flex items-center gap-3">
-            <button type="button" onClick={save} className="px-4 py-2 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white/90">
+            <button type="button" onClick={save} className="btn-primary">
               Guardar {date === todayISO ? 'hoy' : date}
             </button>
             {saved && <span className="flex items-center gap-1 text-sm font-semibold text-emerald-600 dark:text-emerald-300"><CheckIcon className="w-4 h-4" /> Guardado</span>}

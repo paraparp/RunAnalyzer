@@ -26,7 +26,7 @@ function RaceRow({ race: r, isMain, lang, t, onNavigate }) {
       <span className="min-w-0 flex-1 flex flex-col gap-0.5">
         <span className="flex items-center gap-1.5 min-w-0">
           <span className="text-[13px] font-medium text-[#1b1c1f] dark:text-[#f7f8f8] leading-tight truncate">{r.name}</span>
-          {isMain && <span className="shrink-0 inline-flex items-center gap-1 h-[18px] px-1.5 rounded-full border border-[#e0e1e5] dark:border-[#2a2c31] text-[11px] font-medium text-[#62666d] dark:text-[#d0d6e0] leading-none"><span className="w-1.5 h-1.5 rounded-full bg-brand-600" />Principal</span>}
+          {isMain && <span className="shrink-0 hidden sm:inline-flex items-center gap-1 h-[18px] px-1.5 rounded-full border border-[#e0e1e5] dark:border-[#2a2c31] text-[11px] font-medium text-[#62666d] dark:text-[#d0d6e0] leading-none"><span className="w-1.5 h-1.5 rounded-full bg-brand-600" />Principal</span>}
         </span>
         <span className="text-xs text-[#8a8f98] tabular-nums leading-tight truncate">
           {[
@@ -45,7 +45,7 @@ function RaceRow({ race: r, isMain, lang, t, onNavigate }) {
           {pace && <span className="text-xs leading-tight text-[#62666d] dark:text-[#8a8f98]">{pace}/km</span>}
         </span>
       ) : null}
-      <ArrowRightIcon className="w-3.5 h-3.5 shrink-0 text-[#8a8f98] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+      <ArrowRightIcon className="w-3.5 h-3.5 shrink-0 text-[#8a8f98] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-colors" />
     </button>
   );
 }

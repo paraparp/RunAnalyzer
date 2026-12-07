@@ -198,8 +198,8 @@ export default function RaceDetector({ activities }) {
   const header = (
     <div className="card rounded-lg p-6 sm:p-8">
       <div className="flex items-center gap-4">
-        <div className="p-3 bg-amber-100 dark:bg-amber-400/10 text-amber-600 dark:text-amber-300 rounded-2xl">
-          <TrophyIcon className="w-8 h-8" />
+        <div className="p-2 bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] rounded-md">
+          <TrophyIcon className="w-5 h-5" />
         </div>
         <div>
           <h2 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none mb-1.5 ">{t('races.title')}</h2>
@@ -273,7 +273,7 @@ export default function RaceDetector({ activities }) {
       {Object.entries(progressionData).filter(([, data]) => data.length >= 2).map(([catId, data]) => {
         const cat = DISTANCE_CATEGORIES.find(c => c.id === catId);
         return (
-          <Card key={catId} className="shadow-lg border-slate-200 dark:border-white/10">
+          <Card key={catId}>
             <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('races.progression', { cat: cat?.label })}</Title>
             <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">{t('races.pace_evolution', { cat: cat?.label })}</Text>
             <div className="h-[240px] w-full">
@@ -301,7 +301,7 @@ export default function RaceDetector({ activities }) {
       })}
 
       {/* Race history table */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <div className="flex items-center justify-between mb-4">
           <div>
             <Title className="text-slate-800 dark:text-white font-semibold">{t('races.all_races')}</Title>

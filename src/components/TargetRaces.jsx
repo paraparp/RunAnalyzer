@@ -525,7 +525,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
     const expandedRace = expandedId ? races.find((r) => r.id === expandedId) : null;
     const expandedFormat = expandedRace ? detectPlanFormat(expandedRace.plan) : 'empty';
     const formFormat = useMemo(() => detectPlanFormat(form.plan), [form.plan]);
-    const inputClass = "w-full px-3 py-2 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-blue-300 focus:bg-white transition-all placeholder:text-slate-400";
+    const inputClass = "w-full px-3 py-2 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-blue-300 focus:bg-white transition-colors placeholder:text-slate-400";
 
     const renderCard = (r) => (
         <RaceCard
@@ -548,7 +548,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
         />
     );
 
-    const tabClass = (name) => `px-4 py-2 rounded-xl text-xs font-semibold   transition-all ${tab === name ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`;
+    const tabClass = (name) => `px-4 py-2 rounded-xl text-xs font-semibold   transition-colors ${tab === name ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`;
 
     return (
         <div className="space-y-6 max-w-5xl mx-auto fade-in">
@@ -556,8 +556,8 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
             <div className="card rounded-lg p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                        <div className="p-3 bg-blue-100 text-teal-700 dark:text-teal-300 rounded-2xl">
-                            <FlagIcon className="w-8 h-8" />
+                        <div className="p-2 bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] rounded-md">
+                            <FlagIcon className="w-5 h-5" />
                         </div>
                         <div>
                             <h2 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none mb-1.5 ">{t('targets.title')}</h2>
@@ -567,7 +567,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                     {tab === 'list' && (
                         <button
                             onClick={startNew}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
+                            className="btn-primary inline-flex items-center gap-2"
                         >
                             <PlusIcon className="w-4 h-4" />
                             {t('targets.add')}
@@ -695,14 +695,14 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                         <div className="flex items-center gap-3 pt-5 border-t border-slate-100 dark:border-white/10">
                             <button
                                 type="submit"
-                                className="px-6 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
+                                className="btn-primary"
                             >
                                 {editingId ? t('targets.save') : t('targets.add')}
                             </button>
                             <button
                                 type="button"
                                 onClick={() => { resetForm(); setTab('list'); }}
-                                className="px-6 py-2.5 bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-white/75 rounded-xl text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/[0.05] transition-all"
+                                className="px-6 py-2.5 bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-white/75 rounded-xl text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/[0.05] transition-colors"
                             >
                                 {t('targets.cancel')}
                             </button>
@@ -715,14 +715,14 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
             {tab === 'list' && (
                 races.length === 0 ? (
                     <div className="card rounded-lg p-16 text-center">
-                        <div className="w-20 h-20 bg-teal-50 dark:bg-teal-400/10 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                            <FlagIcon className="w-10 h-10" />
+                        <div className="w-12 h-12 bg-[#f4f5f8] dark:bg-white/[0.05] text-[#8a8f98] rounded-full flex items-center justify-center mx-auto mb-4">
+                            <FlagIcon className="w-6 h-6" />
                         </div>
                         <h3 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight mb-2">{t('targets.empty_title')}</h3>
                         <p className="text-slate-500 dark:text-white/55 font-medium max-w-sm mx-auto mb-6">{t('targets.empty_desc')}</p>
                         <button
                             onClick={startNew}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
+                            className="btn-primary inline-flex items-center gap-2"
                         >
                             <PlusIcon className="w-4 h-4" />
                             {t('targets.add')}

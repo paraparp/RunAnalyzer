@@ -176,7 +176,7 @@ const MonthlyChart = ({ activities, selectedMetric = 'distance', groupBy = 'mont
                   />
                   {/* Bar */}
                   <div
-                    className="w-full relative transition-all duration-300"
+                    className="w-full relative transition-colors"
                     style={{
                       height: `${pct}%`,
                       background: isHover ? cfg.hover : cfg.bar,

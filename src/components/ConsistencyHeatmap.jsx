@@ -5,7 +5,6 @@ import {
   FireIcon,
   TrophyIcon,
   CheckBadgeIcon,
-  SparklesIcon
 } from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
 import { dayKey, activityDayKey } from '../lib/trainingLoad';
@@ -198,30 +197,22 @@ export default function ConsistencyHeatmap({ activities }) {
           { label: t('consistency.stats.best_streak'), value: consistencyStats.longestStreak, unit: t('dashboard.days', 'días'), color: "text-teal-700 dark:text-teal-300", icon: TrophyIcon },
           { label: t('consistency.stats.consistency'), value: `${consistencyStats.weeksWith3}/${consistencyStats.totalWeeks}`, unit: t('dashboard.weeks_min', 'semanas ≥3'), color: "text-amber-600 dark:text-amber-300", icon: CheckBadgeIcon }
         ].map((card, i) => (
-          <div key={i} className="card rounded-lg p-6 transition-colors group">
-            <div className="flex justify-between items-start mb-3">
-              <div className="p-2 bg-slate-50 dark:bg-white/[0.04] rounded-xl text-slate-500 dark:text-white/55 group-hover:text-slate-600 transition-colors">
-                <card.icon className="w-5 h-5" />
-              </div>
-              <div className="text-xs font-medium text-slate-500 dark:text-white/55 text-right">{card.label}</div>
-            </div>
+          <div key={i} className="card rounded-lg p-5">
+            <div className="text-[13px] text-[#62666d] dark:text-[#8a8f98] mb-2">{card.label}</div>
             <div className="flex items-baseline gap-1.5">
-              <p className={`text-3xl font-semibold tabular-nums transition-transform group-hover:translate-x-1 ${card.color}`}>{card.value}</p>
-              <p className="text-label font-semibold text-slate-500 dark:text-white/55 tracking-tighter">{card.unit}</p>
+              <p className="text-[28px] font-medium tracking-[-0.02em] leading-none tabular-nums text-[#1b1c1f] dark:text-[#f7f8f8]">{card.value}</p>
+              <p className="text-xs text-[#8a8f98]">{card.unit}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Heatmap */}
-      <div className="bg-white dark:bg-[#0f1011] rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-xl">
+      <div className="card rounded-lg p-6">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <div className="bg-emerald-600 text-white p-1 rounded-lg">
-                <SparklesIcon className="w-4 h-4" />
-              </div>
-              <h3 className="text-slate-900 dark:text-white font-semibold text-xl tracking-tight">{t('consistency.title')}</h3>
+              <h3 className="text-slate-900 dark:text-white font-medium text-[15px]">{t('consistency.title')}</h3>
             </div>
             <p className="text-slate-500 dark:text-white/55 text-sm font-medium leading-relaxed max-w-2xl">
               {t('consistency.subtitle')}
@@ -234,7 +225,7 @@ export default function ConsistencyHeatmap({ activities }) {
                 <button
                   key={y}
                   onClick={() => setSelectedYear(y)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedYear === y ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white'}`}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${selectedYear === y ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white'}`}
                 >
                   {y}
                 </button>
@@ -250,7 +241,7 @@ export default function ConsistencyHeatmap({ activities }) {
                 <button
                   key={m.id}
                   onClick={() => setMetric(m.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${metric === m.id ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white'}`}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${metric === m.id ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white'}`}
                 >
                   {m.label}
                 </button>

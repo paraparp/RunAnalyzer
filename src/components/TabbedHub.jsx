@@ -36,7 +36,7 @@ const TabbedHub = ({ tabs, initial, storageKey }) => {
     <div className="space-y-4">
       <div
         role="tablist"
-        className="card rounded-lg flex gap-1 p-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-0.5 p-0.5 rounded-md border border-[#e6e7ea] dark:border-[#23252a] bg-[#f7f8f8] dark:bg-[#0f1011] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {tabs.map(({ id, labelKey, label, icon: Icon }) => {
           const on = tab === id;
@@ -46,11 +46,11 @@ const TabbedHub = ({ tabs, initial, storageKey }) => {
               role="tab"
               aria-selected={on}
               onClick={() => select(id)}
-              className={`flex-1 min-w-max flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg whitespace-nowrap transition-all ${
-                on ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-sm' : 'text-slate-500 dark:text-white/55 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-700 dark:hover:text-white'
+              className={`flex-1 min-w-max flex items-center justify-center gap-1.5 h-7 px-3 text-[13px] font-medium rounded-[5px] whitespace-nowrap transition-colors ${
+                on ? 'bg-white text-[#1b1c1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#232427] dark:text-[#f7f8f8] dark:shadow-none' : 'text-[#8a8f98] hover:text-[#1b1c1f] dark:hover:text-[#f7f8f8]'
               }`}
             >
-              {Icon && <Icon className={`w-4 h-4 shrink-0 ${on ? 'text-white' : 'text-slate-400 dark:text-white/40'}`} />}
+              {Icon && <Icon className={`w-4 h-4 shrink-0 ${on ? 'text-[#62666d] dark:text-[#8a8f98]' : 'text-[#8a8f98]'}`} />}
               {t(labelKey, label)}
             </button>
           );

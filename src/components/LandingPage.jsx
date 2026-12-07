@@ -169,7 +169,7 @@ const LandingPage = () => {
                 initial={{ y: -40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 ${scrolled ? 'bg-[#08090a]/70 backdrop-blur-xl border-b border-white/10' : 'bg-transparent border-b border-transparent'}`}
+                className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-colors ${scrolled ? 'bg-[#08090a]/70 backdrop-blur-xl border-b border-white/10' : 'bg-transparent border-b border-transparent'}`}
             >
                 <div className="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
                     <div className="flex items-center gap-3">
@@ -274,7 +274,7 @@ const LandingPage = () => {
                     >
                         <button
                             onClick={handleGoogleLogin}
-                            className="group flex items-center justify-center gap-3 px-7 py-4 rounded-sm bg-white text-slate-950 font-semibold text-sm shadow-[0_10px_40px_-10px_rgba(94,234,212,0.6)] hover:shadow-[0_10px_50px_-5px_rgba(94,234,212,0.8)] transition-all"
+                            className="group flex items-center justify-center gap-3 px-7 py-4 rounded-sm bg-white text-slate-950 font-semibold text-sm shadow-[0_10px_40px_-10px_rgba(94,234,212,0.6)] hover:shadow-[0_10px_50px_-5px_rgba(94,234,212,0.8)] transition-colors"
                         >
                             <GoogleIcon />
                             {t('landing.continue_with_google', 'Continuar con Google')}
@@ -565,7 +565,7 @@ const LandingPage = () => {
                         </p>
                         <button
                             onClick={handleGoogleLogin}
-                            className="group inline-flex items-center gap-3 px-8 py-4 rounded-sm bg-white text-slate-950 font-semibold text-sm shadow-[0_10px_50px_-10px_rgba(251,146,60,0.7)] hover:shadow-[0_10px_60px_-5px_rgba(251,146,60,0.9)] transition-all"
+                            className="group inline-flex items-center gap-3 px-8 py-4 rounded-sm bg-white text-slate-950 font-semibold text-sm shadow-[0_10px_50px_-10px_rgba(251,146,60,0.7)] hover:shadow-[0_10px_60px_-5px_rgba(251,146,60,0.9)] transition-colors"
                         >
                             <GoogleIcon />
                             {tx(lang, 'Begin your journey', 'Empieza ahora')}

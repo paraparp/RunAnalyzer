@@ -500,8 +500,8 @@ export default function GarminCardiac({ onOpenConnections }) {
     return (
       <div className="max-w-lg space-y-5">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-rose-50 dark:bg-rose-400/10 rounded-xl flex items-center justify-center">
-            <HeartIcon className="w-4 h-4 text-rose-500" />
+          <div className="bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] w-8 h-8 rounded-md flex items-center justify-center">
+            <HeartIcon className="w-4 h-4" />
           </div>
           <div>
             <h2 className="text-base font-semibold text-slate-900 dark:text-white leading-tight">Monitor Cardíaco · Garmin</h2>
@@ -518,7 +518,7 @@ export default function GarminCardiac({ onOpenConnections }) {
           {onOpenConnections && (
             <button
               onClick={onOpenConnections}
-              className="w-full bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-white/90 text-white font-semibold rounded-xl px-4 py-3 text-sm transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
+              className="btn-primary w-full flex items-center justify-center gap-2"
             >
               <HeartIcon className="w-4 h-4" />
               Ir a Ajustes › Conexiones
@@ -548,7 +548,7 @@ export default function GarminCardiac({ onOpenConnections }) {
         <button
           key={g}
           onClick={() => setChartGranularity(g)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
             chartGranularity === g
               ? 'bg-white dark:bg-white/[0.03] text-slate-800 dark:text-white shadow-sm'
               : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'
@@ -565,7 +565,7 @@ export default function GarminCardiac({ onOpenConnections }) {
       {latestReadiness != null && (
         <button
           onClick={() => setShowReadiness(v => !v)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
             showReadiness
               ? 'bg-amber-50 dark:bg-amber-400/10 text-amber-700 dark:text-amber-300 border-amber-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
               : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -578,7 +578,7 @@ export default function GarminCardiac({ onOpenConnections }) {
       {stats?.hasHRV && (
         <button
           onClick={() => setShowHRV(v => !v)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
             showHRV
               ? 'bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300 border-blue-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
               : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -591,7 +591,7 @@ export default function GarminCardiac({ onOpenConnections }) {
       {stats?.hasHR && (
         <button
           onClick={() => setShowHR(v => !v)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
             showHR
               ? 'bg-orange-50 dark:bg-orange-400/10 text-orange-700 dark:text-orange-300 border-orange-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
               : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -605,7 +605,7 @@ export default function GarminCardiac({ onOpenConnections }) {
         <>
           <button
             onClick={() => setShowBBHigh(v => !v)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
               showBBHigh
                 ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-300 border-emerald-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
                 : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -616,7 +616,7 @@ export default function GarminCardiac({ onOpenConnections }) {
           </button>
           <button
             onClick={() => setShowBBLow(v => !v)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-dashed transition-all duration-150 ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-dashed transition-colors ${
               showBBLow
                 ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-300 border-emerald-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
                 : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -630,7 +630,7 @@ export default function GarminCardiac({ onOpenConnections }) {
       {sleepData?.length > 0 && (
         <button
           onClick={() => setShowSleep(v => !v)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
             showSleep
               ? 'bg-indigo-50 dark:bg-indigo-400/10 text-indigo-700 dark:text-indigo-300 border-indigo-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
               : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -643,7 +643,7 @@ export default function GarminCardiac({ onOpenConnections }) {
       {hasStress && (
         <button
           onClick={() => setShowStress(v => !v)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
             showStress
               ? 'bg-pink-50 dark:bg-pink-400/10 text-pink-700 dark:text-pink-300 border-pink-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
               : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -656,7 +656,7 @@ export default function GarminCardiac({ onOpenConnections }) {
       {hasRespiration && (
         <button
           onClick={() => setShowRespiration(v => !v)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
             showRespiration
               ? 'bg-cyan-50 dark:bg-cyan-400/10 text-cyan-700 dark:text-cyan-300 border-cyan-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
               : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -673,7 +673,7 @@ export default function GarminCardiac({ onOpenConnections }) {
         <button
           onClick={() => setNormalizeChart(v => !v)}
           title="Ver como % del mínimo y máximo histórico de todos los datos"
-          className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+          className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
             normalizeChart
               ? 'bg-slate-800 text-white border-slate-800 shadow-sm'
               : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-400 hover:text-slate-700 dark:hover:text-white'
@@ -684,7 +684,7 @@ export default function GarminCardiac({ onOpenConnections }) {
       )}
       <button
         onClick={() => setShowBaseline(v => !v)}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
+        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
           showBaseline
             ? 'bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-white/75 border-slate-300 dark:border-white/10 shadow-[inset_0_1px_2px_rgba(0,0,0,0.04)]'
             : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-300 hover:text-slate-600 dark:hover:text-white'
@@ -702,8 +702,8 @@ export default function GarminCardiac({ onOpenConnections }) {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-rose-50 dark:bg-rose-400/10 rounded-xl flex items-center justify-center">
-            <HeartIcon className="w-4 h-4 text-rose-500" />
+          <div className="bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] w-8 h-8 rounded-md flex items-center justify-center">
+            <HeartIcon className="w-4 h-4" />
           </div>
           <div>
             <h2 className="text-base font-semibold text-slate-900 dark:text-white leading-tight">Monitor Cardíaco · Garmin</h2>
@@ -895,7 +895,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                 {/* factor 4: Sueño */}
                 {sleepData?.length > 0 ? (
                   <div className="flex items-center gap-2.5 bg-slate-50/60 dark:bg-white/[0.04] p-2.5 rounded-2xl border border-slate-100/50 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
-                    <div className="p-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-400/10 text-indigo-600 dark:text-indigo-300 shrink-0">
+                    <div className="bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] p-1.5 rounded-md shrink-0">
                       <MoonIcon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -929,9 +929,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                     ? 'bg-teal-50 dark:bg-teal-400/10 border-teal-200 dark:border-teal-300/25 text-blue-800' 
                     : 'bg-rose-50/40 dark:bg-rose-400/10 border-rose-100/60 dark:border-rose-300/25 text-rose-800 dark:text-rose-200'
               }`}>
-                <span className="text-base leading-none">
-                  {latestReadiness >= 80 ? '🟢' : latestReadiness >= 60 ? '🔵' : '⚠️'}
-                </span>
+                <span aria-hidden="true" className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${latestReadiness >= 80 ? 'bg-emerald-500' : latestReadiness >= 60 ? 'bg-sky-500' : 'bg-amber-500'}`} />
                 <span className="leading-relaxed">
                   {latestReadiness >= 80 
                     ? 'Excelente recuperación. Tu cuerpo está perfectamente adaptado para un entrenamiento de alta intensidad o rodaje exigente.' 
@@ -1010,7 +1008,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                       {/* Floating glowing cursor indicators */}
                       {hrv && hrv >= min && hrv <= max && (
                         <div 
-                          className="absolute -top-[1.5px] w-[17px] h-[17px] bg-white dark:bg-[#0f1011] border-[3px] border-slate-800 shadow-md rounded-full flex items-center justify-center transition-all duration-500" 
+                          className="absolute -top-[1.5px] w-[17px] h-[17px] bg-white dark:bg-[#0f1011] border-[3px] border-slate-800 shadow-md rounded-full flex items-center justify-center transition-colors" 
                           style={{ left: `calc(${toX(hrv)} - 8.5px)` }}
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-slate-800" />
@@ -1116,7 +1114,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                     {/* Floating glowing cursor indicators */}
                     {hr && hr >= min && hr <= max && (
                       <div 
-                        className="absolute -top-[1.5px] w-[17px] h-[17px] bg-white dark:bg-[#0f1011] border-[3px] border-slate-800 shadow-md rounded-full flex items-center justify-center transition-all duration-500" 
+                        className="absolute -top-[1.5px] w-[17px] h-[17px] bg-white dark:bg-[#0f1011] border-[3px] border-slate-800 shadow-md rounded-full flex items-center justify-center transition-colors" 
                         style={{ left: `calc(${toX(hr)} - 8.5px)` }}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-slate-800" />
@@ -1191,7 +1189,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                 <div className="relative w-full h-[18px] bg-slate-100 dark:bg-white/[0.04] rounded-lg border border-slate-200/60 dark:border-white/10 p-0.5 overflow-hidden flex items-center shadow-inner">
                   {/* Filled battery capacity */}
                   <div 
-                    className={`h-full rounded-md transition-all duration-700 bg-gradient-to-r ${
+                    className={`h-full rounded-md transition-colors bg-gradient-to-r ${
                       stats.latestBBHigh >= 75 ? 'from-emerald-400 to-teal-400' : stats.latestBBHigh >= 45 ? 'from-blue-400 to-cyan-400' : 'from-amber-400 to-orange-400'
                     }`}
                     style={{ width: `${stats.latestBBHigh}%` }}
@@ -1246,8 +1244,8 @@ export default function GarminCardiac({ onOpenConnections }) {
               </div>
               <p className="text-xs text-slate-500 dark:text-white/55 leading-snug mt-0.5">
                 {+stats.trendHRV > 0 
-                  ? '📈 Tendencia alcista: Tu capacidad cardiovascular y adaptativa está mejorando.' 
-                  : '📉 Tendencia bajista: Recomienda mayor descanso o reducción de cargas crónicas.'
+                  ? 'Tendencia alcista: Tu capacidad cardiovascular y adaptativa está mejorando.' 
+                  : 'Tendencia bajista: Recomienda mayor descanso o reducción de cargas crónicas.'
                 }
               </p>
             </div>
@@ -1263,8 +1261,8 @@ export default function GarminCardiac({ onOpenConnections }) {
               </div>
               <p className="text-xs text-slate-500 dark:text-white/55 leading-snug mt-0.5">
                 {+stats.trendHR > 0 
-                  ? '⚠️ Frecuencia subiendo: Posible fatiga residual o sobrecarga crónica.' 
-                  : '📉 Frecuencia bajando: Adaptación aeróbica positiva y mayor eficiencia cardíaca.'
+                  ? 'Frecuencia subiendo: Posible fatiga residual o sobrecarga crónica.' 
+                  : 'Frecuencia bajando: Adaptación aeróbica positiva y mayor eficiencia cardíaca.'
                 }
               </p>
             </div>
@@ -1277,8 +1275,8 @@ export default function GarminCardiac({ onOpenConnections }) {
               </div>
               <p className="text-xs text-slate-500 dark:text-white/55 leading-snug mt-0.5">
                 {+stats.corr < -0.6 
-                  ? '✓ Relación inversa fuerte: Signo muy saludable de reactividad nerviosa parasimpática.' 
-                  : '⚠️ Relación débil: Pulso e HRV desacoplados temporalmente.'
+                  ? 'Relación inversa fuerte: Signo muy saludable de reactividad nerviosa parasimpática.' 
+                  : 'Relación débil: Pulso e HRV desacoplados temporalmente.'
                 }
               </p>
             </div>

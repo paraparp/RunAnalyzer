@@ -1,10 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  ClockIcon,
-  FireIcon,
-  FlagIcon,
-  SparklesIcon,
   ArrowTrendingUpIcon,
   ArrowTrendingDownIcon,
 } from '@heroicons/react/24/outline';
@@ -95,12 +91,9 @@ export default function GlobalKpiGrid({ activities }) {
   return (
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {/* Card 1: Distancia */}
-        <div className="card rounded-lg flex flex-col justify-between p-4 transition-shadow">
+        <div className="card rounded-lg flex flex-col justify-between p-4">
           <div className="flex items-center justify-between gap-1">
             <span className="text-xs font-medium text-slate-500 dark:text-white/45">{t('dashboard.distance')}</span>
-            <div className="w-7 h-7 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center dark:bg-blue-950/60 dark:text-blue-400">
-              <span className="material-symbols-outlined text-[16px]">straighten</span>
-            </div>
           </div>
           <div className="mt-2">
             <div className="flex items-baseline gap-1">
@@ -125,12 +118,9 @@ export default function GlobalKpiGrid({ activities }) {
         </div>
 
         {/* Card 2: Sesiones */}
-        <div className="card rounded-lg flex flex-col justify-between p-4 transition-shadow">
+        <div className="card rounded-lg flex flex-col justify-between p-4">
           <div className="flex items-center justify-between gap-1">
             <span className="text-xs font-medium text-slate-500 dark:text-white/45">{t('dashboard.activities')}</span>
-            <div className="w-7 h-7 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center dark:bg-cyan-950/60 dark:text-cyan-400">
-              <ClockIcon className="w-4 h-4" />
-            </div>
           </div>
           <div className="mt-2">
             <div className="flex items-baseline gap-1">
@@ -148,12 +138,9 @@ export default function GlobalKpiGrid({ activities }) {
         </div>
 
         {/* Card 3: Tiempo Activo */}
-        <div className="card rounded-lg flex flex-col justify-between p-4 transition-shadow">
+        <div className="card rounded-lg flex flex-col justify-between p-4">
           <div className="flex items-center justify-between gap-1">
             <span className="text-xs font-medium text-slate-500 dark:text-white/45">{t('dashboard.time')}</span>
-            <div className="w-7 h-7 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center dark:bg-white/[0.06] dark:text-white/75">
-              <ClockIcon className="w-4 h-4" />
-            </div>
           </div>
           <div className="mt-2">
             <div className="flex items-baseline gap-1">
@@ -169,12 +156,9 @@ export default function GlobalKpiGrid({ activities }) {
         </div>
 
         {/* Card 4: Ritmo Medio */}
-        <div className="card rounded-lg flex flex-col justify-between p-4 transition-shadow">
+        <div className="card rounded-lg flex flex-col justify-between p-4">
           <div className="flex items-center justify-between gap-1">
             <span className="text-xs font-medium text-slate-500 dark:text-white/45">{t('dashboard.avg_pace')}</span>
-            <div className="w-7 h-7 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center dark:bg-emerald-950/60 dark:text-emerald-400">
-              <FireIcon className="w-4 h-4" />
-            </div>
           </div>
           <div className="mt-2">
             <div className="flex items-baseline gap-1">
@@ -192,12 +176,9 @@ export default function GlobalKpiGrid({ activities }) {
         </div>
 
         {/* Card 5: Ritmo Ajustado (GAP) */}
-        <div className="card rounded-lg flex flex-col justify-between p-4 transition-shadow">
+        <div className="card rounded-lg flex flex-col justify-between p-4">
           <div className="flex items-center justify-between gap-1">
             <span className="text-xs font-medium text-slate-500 dark:text-white/45">{t('dashboard.gap')}</span>
-            <div className="w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center dark:bg-indigo-950/60 dark:text-indigo-400">
-              <SparklesIcon className="w-4 h-4" />
-            </div>
           </div>
           <div className="mt-2">
             <div className="flex items-baseline gap-1">
@@ -213,12 +194,9 @@ export default function GlobalKpiGrid({ activities }) {
         </div>
 
         {/* Card 6: Elevación Acumulada */}
-        <div className="card rounded-lg flex flex-col justify-between p-4 transition-shadow">
+        <div className="card rounded-lg flex flex-col justify-between p-4">
           <div className="flex items-center justify-between gap-1">
             <span className="text-xs font-medium text-slate-500 dark:text-white/45">{t('dashboard.elevation')}</span>
-            <div className="w-7 h-7 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center dark:bg-amber-950/60 dark:text-amber-400">
-              <FlagIcon className="w-4 h-4" />
-            </div>
           </div>
           <div className="mt-2">
             <div className="flex items-baseline gap-1">

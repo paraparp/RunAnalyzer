@@ -34,7 +34,7 @@ function CustomTooltip({ active, payload }) {
       ) : d.change !== 0 && (
         <p className={d.exceeds10 ? 'text-rose-600 dark:text-rose-300 font-semibold' : 'text-slate-500 dark:text-white/55'}>
           Cambio: {d.change > 0 ? '+' : ''}{d.change}% ({d.absDeltaKm > 0 ? '+' : ''}{d.absDeltaKm.toFixed(1)} km)
-          {d.exceeds10 && ' ⚠️ salto excesivo'}
+          {d.exceeds10 && ' · salto excesivo'}
         </p>
       )}
     </div>
@@ -244,7 +244,7 @@ export default function WeeklyProgression({ activities }) {
       </div>
 
       {/* Main chart */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <div className="flex items-center justify-between mb-1">
           <div>
             <Title className="text-slate-800 dark:text-white font-semibold">Progresión de Volumen Semanal</Title>
@@ -288,7 +288,7 @@ export default function WeeklyProgression({ activities }) {
       {/* Carga semanal — venía del PMC. El volumen y la carga agregados tienen
           UN dueño (esta vista); el PMC se queda con CTL/ATL/TSB. */}
       {loadAvg > 0 && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold">Carga semanal</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm">Suma de la carga diaria del PMC (calibrada con tu FC). Rojo: &gt;130 % de la media del período · gris: &lt;50 %</Text>
           <div className="h-56 w-full mt-4">
@@ -314,7 +314,7 @@ export default function WeeklyProgression({ activities }) {
       )}
 
       {/* Legend */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <Title className="text-slate-800 dark:text-white font-semibold mb-3">Regla del 10%</Title>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-600 dark:text-white/75">
           <div className="flex items-start gap-2">

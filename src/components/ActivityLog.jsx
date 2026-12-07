@@ -99,7 +99,7 @@ const RangeInput = ({ value, onChange, placeholder, ring, type = 'number', step 
     onChange={(e) => onChange(e.target.value)}
     step={step}
     min={type === 'number' ? '0' : undefined}
-    className={`w-full px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-md focus:outline-none focus:ring-2 ${ring} focus:bg-white transition-all placeholder:text-slate-400 tabular-nums`}
+    className={`w-full px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-md focus:outline-none focus:ring-2 ${ring} focus:bg-white transition-colors placeholder:text-slate-400 tabular-nums`}
   />
 );
 
@@ -279,7 +279,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
     </TableHeaderCell>
   );
 
-  const pillClass = (on) => `px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${on ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`;
+  const pillClass = (on) => `px-2.5 py-1 text-xs font-semibold rounded-md transition-colors ${on ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`;
 
   return (
     <div className="fade-in space-y-6">
@@ -308,7 +308,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
             </Select>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-200
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors
                 ${showFilters || activeFilterCount > 0
                   ? 'bg-indigo-600 text-white shadow-sm hover:bg-indigo-700'
                   : 'bg-white dark:bg-white/[0.03] text-slate-600 dark:text-white/75 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-slate-800 dark:hover:text-white hover:border-slate-300 hover:shadow-sm'
@@ -324,7 +324,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
                 placeholder={t('activity_log.search')}
                 value={searchQuery}
                 onChange={(e) => update({ q: e.target.value })}
-                className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-indigo-300 transition-all placeholder:text-slate-400"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-indigo-300 transition-colors placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -350,9 +350,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
             {availableSports.length > 1 && (
               <div className="px-5 py-4 border-b border-slate-100 dark:border-white/10 space-y-2.5">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-violet-50 dark:bg-violet-400/10 flex items-center justify-center shrink-0">
-                    <span className="text-xs">🏅</span>
-                  </div>
+                  <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-semibold text-slate-700 dark:text-white/75 leading-none">{t('activity_log.sports')}</p>
                     <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">
@@ -374,7 +372,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
                     return (
                       <label
                         key={type}
-                        className={`inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer transition-all select-none
+                        className={`inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer transition-colors select-none
                           ${checked
                             ? 'bg-violet-50 dark:bg-violet-400/10 border-violet-300 text-violet-700 dark:text-violet-300'
                             : 'bg-white dark:bg-white/[0.03] border-slate-200 dark:border-white/10 text-slate-500 dark:text-white/55 hover:border-slate-300 hover:text-slate-700 dark:hover:text-white'

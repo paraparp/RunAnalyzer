@@ -85,7 +85,7 @@ const AIInsights = ({ activities, ai, onOpenChat }) => {
         {onOpenChat && (cur || trend || nextWork) && (
           <button
             onClick={() => openInChat()}
-            className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border border-blue-100/50 dark:border-blue-900/50 hover:bg-slate-50/80 hover:text-teal-800 dark:hover:text-teal-200 transition-all"
+            className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border border-blue-100/50 dark:border-blue-900/50 hover:bg-slate-50/80 hover:text-teal-800 dark:hover:text-teal-200 transition-colors"
           >
             <ChatBubbleLeftRightIcon className="w-3.5 h-3.5" />
             <span>Consultar Coach Virtual</span>

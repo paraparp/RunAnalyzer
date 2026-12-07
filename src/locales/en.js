@@ -989,7 +989,7 @@ export default {
     },
     planner: {
       title: "AI Trainer",
-      subtitle: "Elite training plans powered by AI.",
+      subtitle: "A week-by-week plan for your goal race.",
       goal_dist: "Goal Distance",
       target_race: "Target Race",
       no_target_title: "No target race",
@@ -1005,8 +1005,8 @@ export default {
       analysis_title: "Strategic Analysis",
       vol: "Volume",
       time: "Time",
-      empty_state_title: "Elite AI Training",
-      empty_state_desc: "Set your next big goal and let our AI design your path to success.",
+      empty_state_title: "No plan yet",
+      empty_state_desc: "Pick your goal race and the days you can train to generate a plan.",
       structure: "Session Structure",
       garmin: {
         push_week: "Schedule week on Garmin",

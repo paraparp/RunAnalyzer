@@ -28,8 +28,7 @@ import {
   CalendarIcon,
   ClockIcon,
   PlayCircleIcon,
-  CpuChipIcon,
-  SparklesIcon
+  CpuChipIcon
 } from '@heroicons/react/24/outline';
 import { COLORS, AXIS_TICK } from '../lib/palette';
 
@@ -613,37 +612,34 @@ export default function VO2MaxTracker({ activities }) {
       {/* Main VO2max display */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Big VO2max card */}
-        <div className="bg-slate-900 rounded-3xl p-8 text-center shadow-2xl flex flex-col justify-center relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-8 opacity-10">
-            <SparklesIcon className="w-24 h-24 text-white" />
-          </div>
-          <p className="text-blue-400 text-xs font-medium mb-3 relative z-10">
+        <div className="card rounded-lg p-6 text-center flex flex-col justify-center">
+          <p className="text-[#62666d] dark:text-[#8a8f98] text-[13px] mb-3">
             {stats.currentSource === 'vdot' ? t('vo2.anchored') : t('vo2.estimated')}
           </p>
-          <div className="relative z-10">
-            <p className="text-7xl font-semibold text-white tabular-nums tracking-tighter leading-none">{stats.current}</p>
-            <p className="text-blue-300 text-xs font-semibold mt-2">{t('vo2.ml_kg_min')}</p>
+          <div>
+            <p className="text-[56px] font-medium text-[#1b1c1f] dark:text-[#f7f8f8] tabular-nums tracking-[-0.03em] leading-none">{stats.current}</p>
+            <p className="text-[#8a8f98] text-xs mt-2">{t('vo2.ml_kg_min')}</p>
           </div>
 
           {/* Procedencia: qué rendimiento sostiene la cifra, o por qué no hay ancla */}
-          <p className="text-blue-300/70 text-xs font-semibold mt-3 relative z-10 px-4 leading-snug">
+          <p className="text-[#8a8f98] text-xs mt-3 px-4 leading-snug">
             {stats.anchor
               ? `${t('vo2.anchor_from')} ${stats.anchor.label} ${stats.anchor.timeLabel} · ${stats.anchor.paceLabel}/km · ${stats.anchor.date}`
               : t('vo2.anchor_missing')}
           </p>
 
-          <div className="mt-8 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm relative z-10">
+          <div className="mt-6 inline-flex self-center items-center justify-center gap-2 px-3 h-7 rounded-md border border-[#e6e7ea] dark:border-[#23252a]">
             <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: stats.category.color }} />
-            <span className="text-white text-xs font-semibold">{t(`vo2.categories.${stats.category.label}`, stats.category.label)}</span>
-            <span className="text-blue-300 text-xs font-semibold">(P{stats.category.percentile})</span>
+            <span className="text-[#1b1c1f] dark:text-[#f7f8f8] text-xs font-medium">{t(`vo2.categories.${stats.category.label}`, stats.category.label)}</span>
+            <span className="text-[#8a8f98] text-xs">(P{stats.category.percentile})</span>
           </div>
 
-          <div className="mt-6 flex flex-col gap-2 relative z-10">
-            <div className="flex items-center justify-between px-2 pt-4 border-t border-white/5">
-              <p className={`text-xs font-medium ${stats.trendDir > 0 ? 'text-emerald-400' : stats.trendDir < -1 ? 'text-rose-400' : 'text-blue-400'}`}>
+          <div className="mt-6 flex flex-col gap-2">
+            <div className="flex items-center justify-between px-2 pt-4 border-t border-[#e6e7ea] dark:border-[#23252a]">
+              <p className={`text-xs font-medium ${stats.trendDir > 0 ? 'text-emerald-400' : stats.trendDir < -1 ? 'text-rose-400' : 'text-[#8a8f98]'}`}>
                 {stats.trendDir > 0 ? t('vo2.tendency') : stats.trendDir < -1 ? t('vo2.drop') : t('vo2.stable')}
               </p>
-              <p className="text-white font-semibold text-xs">
+              <p className="text-[#1b1c1f] dark:text-[#f7f8f8] font-medium text-xs tabular-nums">
                 {stats.trendDir > 0 ? '+' : ''}{stats.trendDir}
               </p>
             </div>
@@ -688,16 +684,11 @@ export default function VO2MaxTracker({ activities }) {
             },
             { label: t('vo2.sessions'), value: stats.totalSessions, unit: t('vo2.analyzed'), color: "text-slate-900 dark:text-white", icon: PlayCircleIcon },
           ].map((card, idx) => (
-            <div key={idx} className="card rounded-lg p-6 transition-colors group">
-              <div className="flex justify-between items-start mb-3">
-                <div className="p-2 bg-slate-50 dark:bg-white/[0.04] rounded-xl text-slate-500 dark:text-white/55 group-hover:text-slate-600 transition-colors">
-                  {card.icon && <card.icon className="w-5 h-5" />}
-                </div>
-                <div className="text-xs font-medium text-slate-500 dark:text-white/55 text-right">{card.label}</div>
-              </div>
+            <div key={idx} className="card rounded-lg p-5">
+              <div className="text-[13px] text-[#62666d] dark:text-[#8a8f98] mb-2">{card.label}</div>
               <div className="flex items-baseline gap-1.5">
-                <p className={`text-2xl font-semibold tabular-nums transition-transform group-hover:translate-x-1 ${card.color}`}>{card.value}</p>
-                <p className="text-label font-semibold text-slate-500 dark:text-white/55 tracking-tighter">{card.unit}</p>
+                <p className="text-2xl font-medium tracking-[-0.02em] leading-none tabular-nums text-[#1b1c1f] dark:text-[#f7f8f8]">{card.value}</p>
+                <p className="text-xs text-[#8a8f98]">{card.unit}</p>
               </div>
               {card.sub && (
                 <div className="mt-2 text-xs font-semibold text-slate-500 dark:text-white/55 flex items-center gap-1">
@@ -719,7 +710,7 @@ export default function VO2MaxTracker({ activities }) {
           { key: '%HRmax', label: 'Swain Fallback', desc: 'Basado en %FCmax 1994', color: 'bg-slate-400' },
         ].map(m => (
           <div key={m.key} className="card rounded-lg p-5 flex items-center gap-4 transition-colors">
-            <div className={`w-12 h-12 ${m.color} rounded-2xl flex items-center justify-center text-white shrink-0 shadow-lg`}>
+            <div className={`w-12 h-12 ${m.color} rounded-md flex items-center justify-center text-white shrink-0`}>
               <span className="font-semibold text-lg leading-none">{stats.methodCounts[m.key] || 0}</span>
             </div>
             <div>
@@ -732,7 +723,7 @@ export default function VO2MaxTracker({ activities }) {
       )}
 
       {/* Estado de datos fisiológicos (proviene del sync global de Garmin) */}
-      <div className={`rounded-2xl border-l-[12px] p-8 transition-all bg-white dark:bg-white/[0.03] border border-slate-100 dark:border-white/10 ${garminRestHR ? 'border-l-emerald-500 shadow-xl' : 'border-l-slate-300 shadow-sm'}`}>
+      <div className={`rounded-2xl border-l-[12px] p-8 transition-colors bg-white dark:bg-white/[0.03] border border-slate-100 dark:border-white/10 ${garminRestHR ? 'border-l-emerald-500 shadow-xl' : 'border-l-slate-300 shadow-sm'}`}>
         <div className="flex flex-col xl:flex-row gap-6 items-start xl:items-center justify-between">
           <div className="flex-1">
             <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full mb-4 ${garminRestHR ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300' : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 dark:text-white/55'}`}>
@@ -771,7 +762,7 @@ export default function VO2MaxTracker({ activities }) {
 
       {/* Main evolution chart — serie SUBMÁXIMA, no la cifra de cabecera */}
       {trendData.length > 0 && (
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <Title className="text-slate-800 dark:text-white font-semibold mb-1">VO2max submáximo (proxy de eficiencia)</Title>
         <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">
           Multi-método por FC: HRR (70–88 % HRR) + regresión Firstbeat + %FCmax. Mide el punto de
@@ -823,7 +814,7 @@ export default function VO2MaxTracker({ activities }) {
 
       {/* Weekly breakdown */}
       {weeklyData.length > 2 && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold mb-1">VO2max Semanal</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">Media ponderada por confianza y mejor estimación por semana</Text>
           <div className="h-[280px] w-full min-h-[280px]">
@@ -860,7 +851,7 @@ export default function VO2MaxTracker({ activities }) {
       )}
 
       {/* VO2max classification */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <Title className="text-slate-800 dark:text-white font-semibold mb-3">Clasificación VO2max (ACSM)</Title>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
           {[
@@ -875,7 +866,7 @@ export default function VO2MaxTracker({ activities }) {
             return (
               <div
                 key={tier.label}
-                className={`text-center p-3 rounded-xl border-2 transition-all ${isActive ? '' : 'opacity-60'}`}
+                className={`text-center p-3 rounded-xl border-2 transition-colors ${isActive ? '' : 'opacity-60'}`}
                 style={{
                   borderColor: isActive ? tier.color : COLORS.hairline,
                   backgroundColor: isActive ? tier.color + '15' : 'white',
@@ -892,7 +883,7 @@ export default function VO2MaxTracker({ activities }) {
       </Card>
 
       {/* Methodology */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <Title className="text-slate-800 dark:text-white font-semibold mb-3">Motor de Estimación (3 métodos)</Title>
         <div className="space-y-4 text-sm text-slate-600 dark:text-white/75">
           <div>

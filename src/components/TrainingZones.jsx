@@ -208,7 +208,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
           mueven el PMC, los umbrales, las zonas de cada lap y el prompt del
           coach, no un ajuste de esta vista. Aquí se muestra con qué está
           calibrado lo que se pinta debajo. ─────────────────────────────────── */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <Title className="text-slate-800 dark:text-white font-semibold">{t('zones.title')}</Title>
@@ -271,7 +271,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
       </Card>
 
       {/* ── 2. Zone table ──────────────────────────────────── */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div className="flex-1 min-w-0">
             <Title className="text-slate-800 dark:text-white font-semibold">{model.name}</Title>
@@ -305,7 +305,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
       </Card>
 
       {/* ── 3. Time in zones ────────────────────────────────────────────────── */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <div className="mb-5">
           <Title className="text-slate-800 dark:text-white font-semibold">{t('zones.time_in_zones')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm">
@@ -357,7 +357,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
                       />
                     )}
                     <div
-                      className="absolute inset-y-0 left-0 rounded-lg flex items-center px-2.5 transition-all duration-500"
+                      className="absolute inset-y-0 left-0 rounded-lg flex items-center px-2.5 transition-colors"
                       style={{ width: `${Math.max(z.pct, 1)}%`, background: z.color }}
                     >
                       {z.pct > 7 && (
@@ -373,7 +373,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
       </Card>
 
       {/* ── 4. Evolution chart ──────────────────────────────────────────────── */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <Title className="text-slate-800 dark:text-white font-semibold">{t('zones.evolution')}</Title>
@@ -384,7 +384,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
               <button
                 key={g}
                 onClick={() => setGroupBy(g)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
                   groupBy === g
                     ? 'bg-slate-700 text-white border-slate-700'
                     : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-400'
@@ -398,7 +398,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
               <button
                 key={m}
                 onClick={() => setEvoMode(m)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
                   evoMode === m
                     ? 'bg-slate-700 text-white border-slate-700'
                     : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-400'
@@ -422,7 +422,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
                     key={z.name}
                     onClick={() => toggleZone(z.name)}
                     aria-pressed={on}
-                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg border transition-all ${
+                    className={`flex items-center gap-1.5 px-2 py-1 rounded-lg border transition-colors ${
                       on ? 'bg-white dark:bg-white/[0.03] border-slate-200 dark:border-white/10 hover:border-slate-400' : 'bg-slate-50 dark:bg-white/[0.04] border-slate-100 dark:border-white/10'
                     }`}
                   >
@@ -459,7 +459,7 @@ export default function TrainingZones({ activities, hrParams, onOpenCalibration 
 
       {/* ── 5. Lectura polarizada (Z1+Z2 / Z3 / Z4+Z5) ───────────────────────────────────────────── */}
       {polarization && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold mb-5">{t('zones.polarization_title')}</Title>
 
           <div className="grid grid-cols-3 gap-3 mb-5">

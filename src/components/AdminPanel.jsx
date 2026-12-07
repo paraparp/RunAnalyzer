@@ -348,7 +348,7 @@ export default function AdminPanel() {
     <div className="space-y-5">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-teal-50 dark:bg-teal-400/10 ring-1 ring-blue-100 flex items-center justify-center">
+          <div className="bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] w-10 h-10 rounded-md flex items-center justify-center">
             <ShieldCheckIcon className="w-5 h-5 text-teal-700 dark:text-teal-300" />
           </div>
           <div>

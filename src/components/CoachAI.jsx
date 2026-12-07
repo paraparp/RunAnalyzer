@@ -190,7 +190,7 @@ export function CoachBanners({ ai }) {
       {/* El proveedor en curso va en el subtítulo del panel: un banner aquí empujaría el contenido. */}
       {restoreWarning && (
         <div className="flex items-center gap-2 px-4 py-2 bg-amber-50 border border-amber-200/50 rounded-xl text-xs text-amber-800 font-semibold dark:bg-amber-950/20 dark:border-amber-900/50 dark:text-amber-400">
-          <span className="shrink-0 text-sm">⚠️</span>
+          <span aria-hidden="true" className="shrink-0 w-1.5 h-1.5 rounded-full bg-amber-500" />
           <span>Falló la actualización — mostrando la recomendación anterior guardada.</span>
           <button
             type="button"

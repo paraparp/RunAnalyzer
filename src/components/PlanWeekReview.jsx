@@ -102,7 +102,7 @@ export default function PlanWeekReview({ plan, activities, onApplied }) {
             ))}
           </ul>
           {schedule && (
-            <button type="button" onClick={apply} className="mt-2 px-4 py-2 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white/90">
+            <button type="button" onClick={apply} className="btn-primary mt-2">
               Aplicar a mi plan
             </button>
           )}

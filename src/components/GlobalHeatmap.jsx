@@ -88,7 +88,7 @@ export default function GlobalHeatmap({ activities }) {
 
   return (
     <div className="space-y-6 animate-fade-in-up">
-      <Card className="shadow-xl border-slate-200 dark:border-white/10 ring-1 ring-slate-100 dark:ring-white/10 rounded-3xl overflow-visible">
+      <Card className="overflow-visible">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 mb-8 px-2">
           <div className="max-w-xl">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white mb-2">{t('maps.title')}</h2>

@@ -345,8 +345,8 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
             {/* ── Filters card ── */}
             <Card className="p-6 ring-1 ring-slate-200 dark:ring-white/10 shadow-sm bg-white dark:bg-white/[0.03]">
                 <div className="flex items-center gap-3 mb-5">
-                    <div className="p-2 bg-emerald-100 dark:bg-emerald-400/10 rounded-xl">
-                        <ClipboardDocumentListIcon className="w-6 h-6 text-emerald-600 dark:text-emerald-300" />
+                    <div className="p-2 bg-[#f4f5f8] dark:bg-white/[0.05] rounded-md">
+                        <ClipboardDocumentListIcon className="w-5 h-5 text-[#62666d] dark:text-[#8a8f98]" />
                     </div>
                     <div>
                         <Title className="text-xl font-semibold text-slate-900 dark:text-white">{t('exporter.title')}</Title>
@@ -364,7 +364,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                             key={opt.value}
                             onClick={() => setSource(opt.value)}
                             className={`flex-1 px-4 py-2 font-semibold transition-colors ${
-                                source === opt.value ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-white/[0.03] text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
+                                source === opt.value ? 'bg-white text-[#1b1c1f] dark:bg-[#232427] dark:text-[#f7f8f8]' : 'bg-white dark:bg-white/[0.03] text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                             }`}
                         >
                             {opt.label}
@@ -373,19 +373,19 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                 </div>
 
                 {/* Export all toggle */}
-                <div className="flex items-center gap-2 mb-3 p-3 bg-emerald-50 dark:bg-emerald-400/10 border border-emerald-200 dark:border-emerald-300/25 rounded-xl">
+                <div className="flex items-center gap-2 mb-3 p-3 border border-[#e6e7ea] dark:border-[#23252a] rounded-md">
                     <input
                         id="export-all-check"
                         type="checkbox"
                         checked={exportAll}
                         onChange={e => setExportAll(e.target.checked)}
-                        className="w-4 h-4 accent-emerald-600 cursor-pointer"
+                        className="w-4 h-4 accent-[rgb(var(--accent))] cursor-pointer"
                     />
-                    <label htmlFor="export-all-check" className="text-sm font-semibold text-emerald-800 dark:text-emerald-200 cursor-pointer select-none">
+                    <label htmlFor="export-all-check" className="text-sm font-medium text-[#1b1c1f] dark:text-[#f7f8f8] cursor-pointer select-none">
                         {isGarmin ? 'Exportar todos los registros (sin filtro de fecha)' : 'Exportar todas las actividades (sin ningún filtro)'}
                     </label>
                     {exportAll && (
-                        <span className="ml-auto text-xs text-emerald-600 dark:text-emerald-300 font-medium">
+                        <span className="ml-auto text-xs text-[#8a8f98]">
                             {isGarmin ? `${garminData?.length || 0} días` : `${activities?.length || 0} actividades`}
                         </span>
                     )}
@@ -469,7 +469,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                             <AdjustmentsHorizontalIcon className="w-4 h-4" />
                             Filtros avanzados
                             {(Number(minDist) > 0 || Number(minElev) > 0 || Number(minHR) > 0 || Number(maxHR) > 0) && (
-                                <span className="px-1.5 py-0.5 bg-blue-100 text-teal-700 dark:text-teal-300 rounded-full text-xs font-semibold">activos</span>
+                                <span className="px-1.5 py-0.5 bg-[#f4f5f8] dark:bg-white/[0.06] text-[#62666d] dark:text-[#8a8f98] rounded-full text-xs font-semibold">activos</span>
                             )}
                             <ChevronDownIcon className={`w-4 h-4 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
                         </button>
@@ -508,7 +508,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                             {filteredActivities.length} / {activities?.length || 0} actividades
                         </span>
                         {Object.entries(typeCounts).map(([type, count]) => (
-                            <span key={type} className="px-2.5 py-1 bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300 text-xs rounded-lg font-medium">
+                            <span key={type} className="px-2.5 py-1 bg-[#f4f5f8] dark:bg-white/[0.06] text-[#62666d] dark:text-[#8a8f98] text-xs rounded-md font-medium">
                                 {type}: {count}
                             </span>
                         ))}
@@ -525,7 +525,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                         {isGarmin ? (
                             <div className="flex flex-wrap gap-2">
                                 {GARMIN_FIELDS.map(f => (
-                                    <span key={f.key} className="px-3 py-1 rounded-full text-xs font-medium border bg-emerald-600 text-white border-emerald-600">
+                                    <span key={f.key} className="px-3 py-1 rounded-full text-xs font-medium  border bg-[#1b1c1f] text-white border-[#1b1c1f] dark:bg-[#f7f8f8] dark:text-[#08090a] dark:border-[#f7f8f8]">
                                         {f.label}
                                     </span>
                                 ))}
@@ -538,8 +538,8 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                                         onClick={() => toggleField(f.key)}
                                         className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
                                             selectedFields.has(f.key)
-                                                ? 'bg-emerald-600 text-white border-emerald-600'
-                                                : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-300 dark:border-white/10 hover:border-emerald-400'
+                                                ? 'bg-[#1b1c1f] text-white border-[#1b1c1f] dark:bg-[#f7f8f8] dark:text-[#08090a] dark:border-[#f7f8f8]'
+                                                : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-300 dark:border-white/10 hover:border-slate-400'
                                         }`}
                                     >
                                         {f.label}
@@ -712,7 +712,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                         </div>
                     )}
                     <textarea
-                        className="w-full h-96 p-4 font-mono text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none resize-none"
+                        className="w-full h-96 p-4 font-mono text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-accent/40 focus:border-transparent outline-none resize-none"
                         value={exportedData}
                         readOnly
                     />

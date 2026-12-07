@@ -310,17 +310,17 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
             {selectedDay.acts.map((a, i) => (
               <a key={i} href={`https://www.strava.com/activities/${a.id}`}
                 target="_blank" rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-orange-50 border border-transparent hover:border-orange-200 transition-all group"
+                className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] hover:bg-orange-50 border border-transparent hover:border-orange-200 transition-colors group"
               >
                 <div className="min-w-0">
                   <p className="font-semibold text-slate-800 dark:text-white text-xs group-hover:text-orange-600 transition-colors truncate">{a.name}</p>
                   <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1 text-xs text-slate-500 dark:text-white/55">
                     {a.moving_time > 0 && <span>⏱ {timeStr(a.moving_time)}</span>}
                     {isRun(a)
-                      ? (a.average_speed > 0 && <span>⚡ {paceStr(a.average_speed)}/km</span>)
-                      : (a.average_speed > 0 && <span>⚡ {(a.average_speed * 3.6).toFixed(1)} km/h</span>)}
-                    {a.average_heartrate > 0 && <span>❤️ {Math.round(a.average_heartrate)} bpm</span>}
-                    {a.suffer_score > 0 && <span>🔥 SS: {Math.round(a.suffer_score)}</span>}
+                      ? (a.average_speed > 0 && <span>{paceStr(a.average_speed)}/km</span>)
+                      : (a.average_speed > 0 && <span>{(a.average_speed * 3.6).toFixed(1)} km/h</span>)}
+                    {a.average_heartrate > 0 && <span>{Math.round(a.average_heartrate)} bpm</span>}
+                    {a.suffer_score > 0 && <span>SS {Math.round(a.suffer_score)}</span>}
                   </div>
                 </div>
                 <div className="flex items-center gap-3 shrink-0 ml-3">
@@ -520,7 +520,7 @@ export default function FitnessFatigue({ activities }) {
   // ── No data ──────────────────────────────────────────────────────────────────
   if (!current) {
     return (
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <Title className="text-slate-800 dark:text-white font-semibold">{t('fitness.title')}</Title>
         <Text className="text-slate-500 dark:text-white/55 mt-2">{t('fitness.no_data')}</Text>
       </Card>
@@ -572,7 +572,7 @@ export default function FitnessFatigue({ activities }) {
 
       {/* ── Scatter: forma vs rendimiento ────────────────────────────────────── */}
       {topEfforts.length > 0 && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('fitness.performance_vs_fitness')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-xs mb-4">
             {es ? 'Rodajes llanos de 3 km o más: ritmo frente a fitness, coloreados por la forma de ese día.'

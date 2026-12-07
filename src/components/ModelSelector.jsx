@@ -191,7 +191,7 @@ const ModelSelector = ({
           type="button"
           disabled={disabled}
           onClick={() => setIsExpanded((prev) => !prev)}
-          className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all ${currentMeta.theme.badge} hover:shadow-sm focus:outline-none`}
+          className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${currentMeta.theme.badge} hover:shadow-sm focus:outline-none`}
         >
           <CurrentIcon className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate max-w-[120px]">{currentParsed.title}</span>
@@ -258,7 +258,7 @@ const ModelSelector = ({
                         key={opt.value}
                         type="button"
                         onClick={() => handleChoose(opt.value)}
-                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-all group ${
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-colors group ${
                           isSelected
                             ? 'bg-blue-50/90 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-100 shadow-xs'
                             : 'bg-slate-50/60 dark:bg-white/[0.06] hover:bg-slate-100/90 dark:hover:bg-white/[0.08] border border-slate-200/60 dark:border-white/10 text-slate-700 dark:text-white'
@@ -330,7 +330,7 @@ const ModelSelector = ({
         type="button"
         disabled={disabled}
         onClick={() => setIsExpanded((prev) => !prev)}
-        className={`w-full flex items-center justify-between gap-3 p-2.5 rounded-xl border transition-all text-left group ${
+        className={`w-full flex items-center justify-between gap-3 p-2.5 rounded-xl border transition-colors text-left group ${
           isExpanded
             ? 'border-accent bg-blue-50/50 dark:bg-blue-950/30 ring-2 ring-accent/20'
             : 'border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.06] hover:bg-slate-100/80 dark:hover:bg-white/[0.08] hover:border-slate-300'

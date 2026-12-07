@@ -40,7 +40,7 @@ export function TimeScopeSelector({ className = '' }) {
           type="button"
           onClick={() => setScope(s.id)}
           aria-pressed={scope === s.id}
-          className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${scope === s.id
+          className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors ${scope === s.id
             ? 'bg-white text-teal-700 dark:text-slate-950 shadow-sm'
             : 'text-slate-500 hover:text-slate-700 dark:text-white/55 dark:hover:text-white'}`}
         >

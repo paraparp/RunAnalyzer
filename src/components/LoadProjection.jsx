@@ -71,7 +71,7 @@ export default function LoadProjection({ pmc, activities }) {
   const estimated = methods.category + methods.none;
 
   return (
-    <Card className="shadow-lg border-slate-200 dark:border-white/10">
+    <Card>
       <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('projection.title')}</Title>
       <Text className="text-slate-500 dark:text-white/55 text-xs mb-4">
         {rd

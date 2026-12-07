@@ -706,13 +706,7 @@ const Dashboard = ({ user, handleLogout }) => {
                 {/* Breadcrumb: área › vista, a 13px como la cabecera de Linear */}
                 <h2 className="flex items-center gap-1.5 min-w-0 text-[13px] font-medium md:shrink-0">
                   {activeCat && (() => { const CatIcon = activeCat.icon; return <CatIcon className="w-4 h-4 shrink-0 text-[#8a8f98]" />; })()}
-                  <span className={`truncate ${hasTabs ? 'text-[#62666d] dark:text-[#8a8f98]' : 'text-[#1b1c1f] dark:text-[#f7f8f8]'}`}>{activeCat ? t(`nav.categories.${activeCat.id}`) : pageTitle}</span>
-                  {hasTabs && currentNavItem && (
-                    <>
-                      <ChevronRightIcon className="w-3 h-3 shrink-0 text-[#8a8f98] md:hidden" />
-                      <span className="truncate text-[#1b1c1f] dark:text-[#f7f8f8] md:hidden">{t(`nav.${currentNavItem.id}`)}</span>
-                    </>
-                  )}
+                  <span className={`truncate text-[#1b1c1f] dark:text-[#f7f8f8] ${hasTabs ? 'md:text-[#62666d] md:dark:text-[#8a8f98]' : ''}`}>{activeCat ? t(`nav.categories.${activeCat.id}`) : pageTitle}</span>
                 </h2>
 
                 {/* Vistas del área como pestañas-píldora — con un solo ítem no hay nada que elegir */}

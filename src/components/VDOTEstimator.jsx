@@ -186,7 +186,7 @@ export default function VDOTEstimator({ activities }) {
 
   if (!activities || activities.length === 0) {
     return (
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <Title className="text-slate-800 dark:text-white font-semibold">Estimador VDOT</Title>
         <Text className="text-slate-500 dark:text-white/55 mt-2">No hay actividades disponibles para analizar.</Text>
       </Card>
@@ -196,7 +196,7 @@ export default function VDOTEstimator({ activities }) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>
             <Title className="text-slate-800 dark:text-white font-semibold mb-1">Estimador VDOT (Daniels)</Title>
@@ -210,7 +210,7 @@ export default function VDOTEstimator({ activities }) {
         {bestVDOT ? (
           <div className="flex flex-col sm:flex-row items-center gap-6">
             {/* Big VDOT number */}
-            <div className="bg-slate-950 text-white dark:bg-white/[0.06] dark:ring-1 dark:ring-white/10 rounded-2xl p-8 text-center min-w-[160px] shadow-lg flex flex-col justify-center">
+            <div className="bg-slate-950 text-white dark:bg-white/[0.06] dark:ring-1 dark:ring-white/10 rounded-2xl p-8 text-center min-w-[160px] flex flex-col justify-center">
               <p className="text-white/60 text-xs font-medium mb-1">Tu VDOT</p>
               <p className="text-5xl font-semibold text-white tabular-nums">{bestVDOT.vdot}</p>
               <div className="mt-3 space-y-1.5 flex flex-col items-center">
@@ -254,7 +254,7 @@ export default function VDOTEstimator({ activities }) {
 
       {/* VDOT Evolution Timeline */}
       {vdotTimeline.length > 1 && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold mb-1">Evolución del VDOT</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">
             Tu progresión de VDOT a lo largo del tiempo. 
@@ -337,7 +337,7 @@ export default function VDOTEstimator({ activities }) {
       {/* Ni ritmos ni predicciones viven aquí: los ritmos son de Umbrales (LT1/LT2)
           y las predicciones de Competición › Predicciones (`predictRaces`). */}
       {bestVDOT && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Text className="text-slate-600 dark:text-white/75 text-sm">
             ¿Buscas tus ritmos de entrenamiento? Están en la pestaña <span className="font-semibold">Umbrales</span>:
             se prescriben desde tus umbrales LT1/LT2 y tu velocidad crítica, que es el modelo con más respaldo actual.
@@ -346,7 +346,7 @@ export default function VDOTEstimator({ activities }) {
       )}
 
       {/* Formula info */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <div className="space-y-2">
           <Text className="text-slate-500 dark:text-white/55 text-xs font-semibold">¿Qué muestra esta página?</Text>
           <Text className="text-slate-500 dark:text-white/55 text-xs leading-relaxed">

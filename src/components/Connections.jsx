@@ -76,7 +76,7 @@ const PeriodSelector = ({ value, onChange, label }) => {
               key={p.days}
               type="button"
               onClick={() => { setCustomDays(''); onChange(p.days); }}
-              className={`flex-1 min-w-[40px] px-3 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap ${
+              className={`flex-1 min-w-[40px] px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 value === p.days
                   ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none'
                   : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.05]'
@@ -142,7 +142,7 @@ const Progress = ({ progress }) => (
     </div>
     <div className="w-full bg-blue-100 rounded-full h-1.5 overflow-hidden">
       <div
-        className="bg-blue-500 h-1.5 rounded-full transition-all duration-500"
+        className="bg-blue-500 h-1.5 rounded-full transition-colors"
         style={{ width: `${Math.round(progress.value * 100)}%` }}
       />
     </div>
@@ -264,7 +264,7 @@ export default function Connections({ stravaData, onConnectStrava }) {
                       value={username}
                       onChange={e => setUsername(e.target.value)}
                       placeholder="tu@email.com"
-                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-blue-100 transition-all"
+                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-blue-100 transition-colors"
                       required
                     />
                   </div>
@@ -282,7 +282,7 @@ export default function Connections({ stravaData, onConnectStrava }) {
                       value={password}
                       onChange={e => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-blue-100 transition-all"
+                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-blue-100 transition-colors"
                       required
                     />
                   </div>
@@ -297,7 +297,7 @@ export default function Connections({ stravaData, onConnectStrava }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-white/90 disabled:bg-slate-200 disabled:text-slate-400 text-white font-semibold rounded-xl px-4 py-3 text-sm transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg disabled:shadow-none"
+                className="btn-primary w-full disabled:bg-slate-200 disabled:text-slate-400 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <><ArrowPathIcon className="w-4 h-4 animate-spin" /> Descargando…</>

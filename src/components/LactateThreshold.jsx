@@ -62,8 +62,7 @@ export default function LactateThreshold({ activities }) {
   if (!hrmax) {
     return (
       <div className="text-center py-16 text-slate-500 dark:text-white/55">
-        <div className="text-5xl mb-4">💓</div>
-        <p className="text-base font-semibold text-slate-600 dark:text-white/75 mb-1">{t('lactate.no_hr')}</p>
+                <p className="text-base font-semibold text-slate-600 dark:text-white/75 mb-1">{t('lactate.no_hr')}</p>
         <p className="text-sm">{t('lactate.no_hr_hint')}</p>
       </div>
     );
@@ -72,8 +71,7 @@ export default function LactateThreshold({ activities }) {
   if (!hasData) {
     return (
       <div className="text-center py-16 text-slate-500 dark:text-white/55">
-        <div className="text-5xl mb-4">📊</div>
-        <p className="text-base font-semibold text-slate-600 dark:text-white/75 mb-1">{t('lactate.not_enough')}</p>
+                <p className="text-base font-semibold text-slate-600 dark:text-white/75 mb-1">{t('lactate.not_enough')}</p>
         <p className="text-sm">{t('lactate.not_enough_hint', { bpm: lt2Hr ?? Math.round(hrmax * 0.875), hrmax })}</p>
         <p className="text-xs mt-2">{t('lactate.extend_hint')}</p>
       </div>
@@ -170,7 +168,7 @@ export default function LactateThreshold({ activities }) {
 
       {/* ── Actionable recommendation ── */}
       <div className="rounded-xl border border-teal-200 dark:border-teal-300/25 bg-teal-50 dark:bg-teal-400/10 p-4">
-        <p className="text-sm font-semibold text-teal-700 dark:text-teal-300 mb-1">🎯 {t('lactate.reco_title')}</p>
+        <p className="text-sm font-semibold text-teal-700 dark:text-teal-300 mb-1">{t('lactate.reco_title')}</p>
         {csValid && easyPace && tempoPace ? (
           <p className="text-sm text-slate-700 dark:text-white/75">
             {t('lactate.reco_body', { lt2: formatPace(cs.csPace), easy: formatPace(easyPace.slow), tempo: `${formatPace(tempoPace.slow)}–${formatPace(tempoPace.fast)}` })}
@@ -220,7 +218,7 @@ export default function LactateThreshold({ activities }) {
 
       {/* ── Training paces (decisions) ── */}
       {csValid && paces && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('lactate.paces_title')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">{t('lactate.paces_subtitle')}</Text>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -240,7 +238,7 @@ export default function LactateThreshold({ activities }) {
 
       {/* ── HR cross-check: monthly LT2 trend ── */}
       {monthlyData.length > 0 && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('lactate.chart_title')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-1">{t('lactate.chart_subtitle')} {t('lactate.chart_ewma')}</Text>
           <Text className="text-slate-500 dark:text-white/55 text-xs mb-4">{t('lactate.chart_yaxis')}</Text>
@@ -273,7 +271,7 @@ export default function LactateThreshold({ activities }) {
 
       {/* ── Confidence bars ── */}
       {monthlyData.length > 0 && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('lactate.confidence_bars_title')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">{t('lactate.confidence_bars_subtitle')}</Text>
           <div className="h-[180px] w-full">
@@ -321,7 +319,7 @@ export default function LactateThreshold({ activities }) {
       )}
 
       {/* ── Methodology ── */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <Title className="text-slate-800 dark:text-white font-semibold mb-3">{t('lactate.methodology_title')}</Title>
         <div className="space-y-2 text-sm text-slate-600 dark:text-white/75">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

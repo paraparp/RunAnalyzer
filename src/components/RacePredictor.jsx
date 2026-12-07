@@ -179,8 +179,7 @@ Devuelve las mismas ${model.items.length} distancias con:
             {predictions.length === 0 && (
                 <Card className="p-8 ring-1 ring-slate-200 dark:ring-white/10 shadow-sm bg-white dark:bg-white/[0.03]">
                     <div className="text-center py-8 border-2 border-dashed border-slate-200 dark:border-white/10 rounded-xl">
-                        <span className="text-4xl block mb-3">🎯</span>
-                        <Text className="text-slate-500 dark:text-white/55 mb-2">
+                                                <Text className="text-slate-500 dark:text-white/55 mb-2">
                             Aún no se puede predecir: {model.reason || 'faltan esfuerzos máximos en el histórico'}.
                         </Text>
                         <Text className="text-xs text-slate-500 dark:text-white/45">
@@ -248,7 +247,7 @@ Devuelve las mismas ${model.items.length} distancias con:
                                     <span className="w-28 shrink-0 text-sm font-medium text-slate-600 dark:text-white/75">{p.label}</span>
                                     <div className="flex-1 h-6 rounded-md bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
                                         <div
-                                            className="h-full rounded-md bg-teal-600 dark:bg-teal-300 transition-all duration-500"
+                                            className="h-full rounded-md bg-teal-600 dark:bg-teal-300 transition-colors"
                                             style={{ width: `${(p.paceSec / maxPace) * 100}%` }}
                                         />
                                     </div>

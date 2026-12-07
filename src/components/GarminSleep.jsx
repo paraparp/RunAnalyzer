@@ -104,7 +104,7 @@ function SleepSection({ sleepData }) {
         <button
           key={v}
           onClick={() => setView(v)}
-          className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${
+          className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
             view === v ? 'bg-white dark:bg-white/[0.03] text-slate-800 dark:text-white shadow-sm' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'
           }`}
         >
@@ -118,8 +118,8 @@ function SleepSection({ sleepData }) {
     <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 bg-indigo-50 dark:bg-indigo-400/10 rounded-xl flex items-center justify-center">
-          <MoonIcon className="w-4 h-4 text-indigo-500" />
+        <div className="bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] w-8 h-8 rounded-md flex items-center justify-center">
+          <MoonIcon className="w-4 h-4" />
         </div>
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white leading-tight">Sueño · Garmin</h2>

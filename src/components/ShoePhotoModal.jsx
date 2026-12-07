@@ -329,7 +329,7 @@ export default function ShoePhotoModal({
                       type="button"
                       onClick={() => setFlipH((f) => !f)}
                       title={t('gear.photos.flip')}
-                      className={`p-1 px-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${flipH
+                      className={`p-1 px-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors ${flipH
                           ? 'bg-slate-900 text-white shadow-xs'
                           : 'text-slate-500 dark:text-white/55 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.05]'
                         }`}
@@ -377,7 +377,7 @@ export default function ShoePhotoModal({
               <button
                 type="button"
                 onClick={() => { setActiveTab('upload'); setErrorMsg(null); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-all ${activeTab === 'upload'
+                className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-colors ${activeTab === 'upload'
                     ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none'
                     : 'text-slate-500 dark:text-white/55 hover:text-slate-800 dark:hover:text-white'
                   }`}
@@ -389,7 +389,7 @@ export default function ShoePhotoModal({
               <button
                 type="button"
                 onClick={() => { setActiveTab('url'); setErrorMsg(null); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-all ${activeTab === 'url'
+                className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-colors ${activeTab === 'url'
                     ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none'
                     : 'text-slate-500 dark:text-white/55 hover:text-slate-800 dark:hover:text-white'
                   }`}
@@ -406,7 +406,7 @@ export default function ShoePhotoModal({
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all ${isDragging
+                className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-colors ${isDragging
                     ? 'border-accent bg-indigo-50/50 dark:bg-indigo-400/10'
                     : 'border-slate-200 dark:border-white/10 hover:border-slate-300 hover:bg-slate-50/70 dark:hover:bg-white/[0.05] bg-white dark:bg-white/[0.03]'
                   }`}
@@ -485,7 +485,7 @@ export default function ShoePhotoModal({
                 type="button"
                 onClick={handleSave}
                 disabled={!preview || isUnchanged}
-                className="px-5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:hover:bg-emerald-600 rounded-xl shadow-sm transition-all"
+                className="px-5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:hover:bg-emerald-600 rounded-xl shadow-sm transition-colors"
               >
                 {t('gear.photos.save')}
               </button>

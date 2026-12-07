@@ -5,10 +5,9 @@ import { SparklesIcon } from '@heroicons/react/24/outline';
 // tile azul con icono y controles alineados a la derecha.
 const AIToolHeader = ({ icon: Icon = SparklesIcon, title, subtitle, children }) => (
   <div className="card rounded-lg relative overflow-hidden shrink-0">
-    <div className="absolute inset-x-0 top-0 h-[3px] kinetic-gradient" />
-    <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 shrink-0">
+        <div className="bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] flex items-center justify-center w-9 h-9 rounded-md shrink-0">
           <Icon className="w-5 h-5" />
         </div>
         <div className="min-w-0">

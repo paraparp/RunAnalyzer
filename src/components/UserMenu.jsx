@@ -174,7 +174,7 @@ export default function UserMenu({
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className={`relative group rounded-full p-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 dark:ring-offset-[#08090a] ${
+          className={`relative group rounded-full p-0.5 transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 dark:ring-offset-[#08090a] ${
             isOpen ? 'ring-2 ring-accent ring-offset-2' : ''
           }`}
           aria-expanded={isOpen}
@@ -183,7 +183,7 @@ export default function UserMenu({
           <img
             src={user?.picture}
             alt={user?.name || 'Usuario'}
-            className="w-8 h-8 rounded-full ring-2 ring-accent/20 group-hover:ring-accent/60 object-cover shadow-sm transition-all"
+            className="w-8 h-8 rounded-full ring-2 ring-accent/20 group-hover:ring-accent/60 object-cover shadow-sm transition-colors"
           />
           {stravaConnected && (
             <span

@@ -276,7 +276,7 @@ export default function InjuryRisk({ activities }) {
     <div className="space-y-6">
       {/* Main risk gauge */}
       {/* Main risk gauge */}
-      <div className={`bg-white dark:bg-[#0f1011] rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-xl relative overflow-hidden group`}>
+      <div className={`card rounded-lg p-6 relative overflow-hidden group`}>
         <div className="absolute top-0 right-0 p-8 opacity-5">
            <ShieldExclamationIcon className="w-32 h-32 text-slate-900 dark:text-white" />
         </div>
@@ -292,7 +292,7 @@ export default function InjuryRisk({ activities }) {
                 strokeWidth="16"
                 strokeLinecap="round"
                 strokeDasharray={`${(riskScore / 100) * 282} 282`}
-                className="transition-all duration-1000 ease-out"
+                className="transition-colors ease-out"
               />
             </svg>
             <div className="absolute bottom-2 text-center">
@@ -361,7 +361,7 @@ export default function InjuryRisk({ activities }) {
                 </div>
                 <div className="h-2 bg-slate-50 dark:bg-white/[0.04] rounded-full overflow-hidden border border-slate-100/50 dark:border-white/10">
                   <div
-                    className="h-full rounded-full transition-all duration-700 group-hover:brightness-110"
+                    className="h-full rounded-full transition-colors group-hover:brightness-110"
                     style={{ width: `${f.risk}%`, backgroundColor: fLevel.color }}
                   />
                 </div>
@@ -398,7 +398,7 @@ export default function InjuryRisk({ activities }) {
 
       {/* Risk history */}
       {historyData.length > 2 && (
-        <Card className="shadow-lg border-slate-200 dark:border-white/10">
+        <Card>
           <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('injury.history')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">Rampa de CTL y cambio de volumen por semana (lo reconstruible a posteriori). Las franjas rojas son semanas con alguna lesión del histórico.</Text>
           <div className="h-[260px] w-full">
@@ -430,7 +430,7 @@ export default function InjuryRisk({ activities }) {
 
       {/* Recommendations */}
       {recommendations.length > 0 && (
-        <div className={`rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-xl ${riskScore < 35 ? 'bg-white dark:bg-white/[0.03] border-l-[12px] border-l-emerald-500' : 'bg-white dark:bg-white/[0.03] border-l-[12px] border-l-amber-500'}`}>
+        <div className={`rounded-lg border border-slate-100 dark:border-white/10 p-6 ${riskScore < 35 ? 'bg-white dark:bg-white/[0.03] border-l-[12px] border-l-emerald-500' : 'bg-white dark:bg-white/[0.03] border-l-[12px] border-l-amber-500'}`}>
            <div className="flex gap-6 items-start">
              <div className={`p-4 rounded-2xl shrink-0 ${riskScore < 35 ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-400/10 text-amber-600 dark:text-amber-300'}`}>
                 {riskScore < 35 ? <ShieldCheckIcon className="w-8 h-8" /> : <ExclamationCircleIcon className="w-8 h-8" />}
@@ -451,7 +451,7 @@ export default function InjuryRisk({ activities }) {
       )}
 
       {/* Guide */}
-      <Card className="shadow-lg border-slate-200 dark:border-white/10">
+      <Card>
         <Title className="text-slate-800 dark:text-white font-semibold mb-3">{t('injury.methodology')}</Title>
         <div className="text-sm text-slate-600 dark:text-white/75 space-y-2">
           <p>{t('injury.methodology_desc')}</p>

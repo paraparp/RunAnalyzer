@@ -30,7 +30,7 @@ const Field = ({ label, badge, badgeColor, value, caption, inputValue, placehold
       className={`mt-3 w-full px-2.5 py-1.5 text-xs bg-white dark:bg-white/[0.03] border rounded-lg focus:outline-none focus:ring-2 tabular-nums text-center font-semibold ${
         invalid
           ? 'border-rose-300 focus:ring-rose-500/20 focus:border-rose-400'
-          : 'border-slate-200 dark:border-white/10 focus:ring-accent/20 focus:border-indigo-300'
+          : 'border-slate-200 dark:border-white/10 focus:ring-accent/20 focus:border-accent'
       }`}
     />
     {invalid && <p className="text-xs text-rose-500 mt-1">{invalidText}</p>}
@@ -60,7 +60,7 @@ export default function HrCalibration({ hrParams }) {
   const activitiesWithHR = recentActivities?.filter(a => a.average_heartrate)?.length ?? 0;
 
   return (
-    <Card className="shadow-lg border-slate-200 dark:border-white/10">
+    <Card>
       <div className="mb-5">
         <Title className="text-slate-800 dark:text-white font-semibold">{t('zones.title')}</Title>
         <Text className="text-slate-500 dark:text-white/55 text-sm mt-0.5">
@@ -72,7 +72,7 @@ export default function HrCalibration({ hrParams }) {
         <Field
           label={t('zones.fc_max')}
           badge={maxOv ? t('zones.manual') : t('zones.auto')}
-          badgeColor={maxOv ? 'violet' : 'sky'}
+          badgeColor={maxOv ? 'slate' : 'sky'}
           value={hrmax}
           caption={`${t('zones.bpm')} · ${maxOv ? t('zones.manual').toLowerCase() : t('zones.detected').toLowerCase()}`}
           inputValue={userMax}
@@ -86,7 +86,7 @@ export default function HrCalibration({ hrParams }) {
         <Field
           label={t('zones.fc_rest')}
           badge={restOv ? t('zones.manual') : autoRest.source === 'garmin' ? 'Garmin' : t('zones.default_val')}
-          badgeColor={restOv ? 'violet' : autoRest.source === 'garmin' ? 'sky' : 'slate'}
+          badgeColor={restOv ? 'slate' : autoRest.source === 'garmin' ? 'sky' : 'slate'}
           value={hrrest}
           caption={`${t('zones.bpm')} · ${restOv ? t('zones.manual').toLowerCase() : autoRest.source === 'garmin' ? t('zones.detected').toLowerCase() : t('zones.default_val').toLowerCase()}`}
           inputValue={userRest}
@@ -100,7 +100,7 @@ export default function HrCalibration({ hrParams }) {
         <Field
           label={t('zones.lthr')}
           badge={lthrOv ? t('zones.manual') : `${lthrResult.confidence}% ${t('zones.conf')}`}
-          badgeColor={lthrOv ? 'violet' : confColor}
+          badgeColor={lthrOv ? 'slate' : confColor}
           value={lthr}
           caption={lthrOv ? t('zones.manual') : methodText}
           inputValue={userLTHR}
@@ -114,18 +114,18 @@ export default function HrCalibration({ hrParams }) {
 
       {/* Derivados: lo que se calcula a partir de los tres de arriba */}
       <div className="mt-4 flex gap-2.5 flex-wrap">
-        <div className="flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-400/10 border border-indigo-100 dark:border-indigo-300/25 rounded-lg px-3 py-1.5">
-          <span className="text-label font-semibold text-indigo-400 ">HRR</span>
-          <span className="text-sm font-semibold text-indigo-700 dark:text-indigo-300 tabular-nums">{hrr} {t('zones.bpm')}</span>
-          <span className="text-xs text-indigo-400">({hrmax} − {hrrest})</span>
+        <div className="flex items-center gap-1.5 border border-[#e6e7ea] dark:border-[#23252a] rounded-md px-3 py-1.5">
+          <span className="text-xs text-[#62666d] dark:text-[#8a8f98]">HRR</span>
+          <span className="text-sm font-medium text-[#1b1c1f] dark:text-[#f7f8f8] tabular-nums">{hrr} {t('zones.bpm')}</span>
+          <span className="text-xs text-[#8a8f98]">({hrmax} − {hrrest})</span>
         </div>
-        <div className="flex items-center gap-1.5 bg-violet-50 dark:bg-violet-400/10 border border-violet-100 dark:border-violet-300/25 rounded-lg px-3 py-1.5">
-          <span className="text-label font-semibold text-violet-400 ">LTHR / FCmax</span>
-          <span className="text-sm font-semibold text-violet-700 dark:text-violet-300 tabular-nums">{((lthr / hrmax) * 100).toFixed(1)}%</span>
+        <div className="flex items-center gap-1.5 border border-[#e6e7ea] dark:border-[#23252a] rounded-md px-3 py-1.5">
+          <span className="text-xs text-[#62666d] dark:text-[#8a8f98]">LTHR / FCmax</span>
+          <span className="text-sm font-medium text-[#1b1c1f] dark:text-[#f7f8f8] tabular-nums">{((lthr / hrmax) * 100).toFixed(1)}%</span>
         </div>
-        <div className="flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-400/10 border border-emerald-100 dark:border-emerald-300/25 rounded-lg px-3 py-1.5">
-          <span className="text-label font-semibold text-emerald-400 ">LTHR / HRR</span>
-          <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums">
+        <div className="flex items-center gap-1.5 border border-[#e6e7ea] dark:border-[#23252a] rounded-md px-3 py-1.5">
+          <span className="text-xs text-[#62666d] dark:text-[#8a8f98]">LTHR / HRR</span>
+          <span className="text-sm font-medium text-[#1b1c1f] dark:text-[#f7f8f8] tabular-nums">
             {hrr > 0 ? (((lthr - hrrest) / hrr) * 100).toFixed(1) : '–'}%
           </span>
         </div>

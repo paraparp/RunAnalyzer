@@ -172,12 +172,12 @@ export default function RouteGallery({ activities }) {
 
   return (
     <div className="space-y-6 animate-fade-in-up">
-      <Card className="shadow-xl border-slate-200 dark:border-white/10 ring-1 ring-slate-100 dark:ring-white/10 rounded-3xl pb-10 overflow-hidden bg-slate-50/50 dark:bg-white/[0.04]">
+      <Card className="pb-10 overflow-hidden bg-slate-50/50 dark:bg-white/[0.04]">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10 px-2 mt-2">
           <div>
             <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg">
-                    <RectangleGroupIcon className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 rounded-md bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] flex items-center justify-center">
+                    <RectangleGroupIcon className="w-5 h-5" />
                 </div>
                 <h2 className="text-3xl font-semibold tracking-tighter text-slate-900 dark:text-white">{t('gallery.title', 'Galería de Rutas')}</h2>
             </div>

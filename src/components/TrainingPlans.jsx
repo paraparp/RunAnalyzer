@@ -87,7 +87,7 @@ const Chip = ({ className = '', children }) => (
     </span>
 );
 
-const inputClass = "w-full px-3 py-2 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-blue-300 focus:bg-white transition-all placeholder:text-slate-400";
+const inputClass = "w-full px-3 py-2 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-blue-300 focus:bg-white transition-colors placeholder:text-slate-400";
 const iconBtn = "p-1.5 rounded-lg text-slate-500 dark:text-white/55 transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
 
 const WorkoutForm = ({ initial, onSave, onCancel, t }) => {
@@ -159,10 +159,10 @@ const WorkoutForm = ({ initial, onSave, onCancel, t }) => {
             </div>
             {error && <p className="text-sm font-medium text-rose-600 dark:text-rose-300">{error}</p>}
             <div className="flex items-center gap-2">
-                <button type="submit" className="px-4 py-2 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-lg text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 transition-all">
+                <button type="submit" className="btn-primary">
                     {t('trainingplans.save')}
                 </button>
-                <button type="button" onClick={onCancel} className="px-4 py-2 bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-white/75 rounded-lg text-xs font-semibold hover:bg-slate-300 transition-all">
+                <button type="button" onClick={onCancel} className="px-4 py-2 bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-white/75 rounded-lg text-xs font-semibold hover:bg-slate-300 transition-colors">
                     {t('trainingplans.cancel')}
                 </button>
             </div>
@@ -755,7 +755,7 @@ const WeekHeader = ({ index, weekStart, meta, phase, load, sendable, sending, on
     return (
         <div className={`relative flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-100 dark:border-white/10 ${meta?.is_current ? 'bg-teal-50 dark:bg-teal-400/10' : 'bg-slate-50/60 dark:bg-white/[0.04]'}`}>
             {progress != null && (
-                <div className="absolute left-0 bottom-0 h-0.5 bg-teal-600 dark:bg-teal-300 transition-all" style={{ width: `${progress}%` }} aria-hidden />
+                <div className="absolute left-0 bottom-0 h-0.5 bg-teal-600 dark:bg-teal-300 transition-[width]" style={{ width: `${progress}%` }} aria-hidden />
             )}
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <h4 className={`text-sm font-semibold ${meta?.is_current ? 'text-teal-700 dark:text-teal-300' : 'text-slate-900 dark:text-white'}`}>
@@ -1276,7 +1276,7 @@ const TrainingPlans = ({ activities = [], onOpenActivity, raceId = null }) => {
                     {!addingPlan ? (
                         <button
                             onClick={() => setAddingPlan(true)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-dashed border-slate-300 dark:border-white/10 text-slate-500 dark:text-white/55 hover:border-slate-300 hover:text-accent transition-all"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-dashed border-slate-300 dark:border-white/10 text-slate-500 dark:text-white/55 hover:border-slate-300 hover:text-accent transition-colors"
                         >
                             <PlusIcon className="w-3.5 h-3.5" />
                             {t('trainingplans.new_plan')}
@@ -1291,7 +1291,7 @@ const TrainingPlans = ({ activities = [], onOpenActivity, raceId = null }) => {
                                 placeholder={t('trainingplans.new_plan_ph')}
                                 className="px-3 py-1.5 text-sm bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20"
                             />
-                            <button type="submit" className="px-3 py-1.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-lg text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90">
+                            <button type="submit" className="btn-primary">
                                 {t('trainingplans.add')}
                             </button>
                             <button type="button" onClick={() => { setAddingPlan(false); setNewPlanName(''); }} className="p-1.5 text-slate-400 dark:text-white/40 hover:text-slate-600 dark:hover:text-white">
@@ -1342,7 +1342,7 @@ const TrainingPlans = ({ activities = [], onOpenActivity, raceId = null }) => {
                                 {editingWorkout === null && (
                                     <button
                                         onClick={() => setEditingWorkout('new')}
-                                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-white/[0.03] text-slate-900 dark:text-white rounded-xl text-xs font-semibold hover:bg-slate-50 shadow-sm transition-all"
+                                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-white/[0.03] text-slate-900 dark:text-white rounded-xl text-xs font-semibold hover:bg-slate-50 shadow-sm transition-colors"
                                         title={t('trainingplans.shortcuts_hint')}
                                     >
                                         <PlusIcon className="w-4 h-4" />

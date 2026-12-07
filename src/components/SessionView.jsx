@@ -951,8 +951,8 @@ export default function SessionView({
       {/* ── Cabecera: identidad, veredicto y cifras de la sesión ────────────── */}
       <section className={`flex flex-col lg:flex-row overflow-hidden ${SHEET}`}>
         <div className="flex-1 min-w-0 flex flex-col">
-          <div className="flex items-start justify-between gap-4 px-5 pt-5">
-            <div className="min-w-0">
+          <div className="flex flex-col-reverse sm:flex-row items-start justify-between gap-3 sm:gap-4 px-5 pt-5">
+            <div className="min-w-0 w-full">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-white/55">
                 <span className="first-letter:uppercase">{dateLabel}</span>
                 <span className="text-slate-400 dark:text-white/40" aria-hidden="true">·</span>
@@ -961,8 +961,7 @@ export default function SessionView({
                   <>
                     <span className="text-slate-400 dark:text-white/40" aria-hidden="true">·</span>
                     <span className="inline-flex items-center gap-1 px-1.5 py-px rounded bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-white/80" title={t('session.shoe', 'Calzado')}>
-                      <span aria-hidden="true">👟</span>
-                      <span className="font-semibold">{shoe.name}</span>
+                                            <span className="font-semibold">{shoe.name}</span>
                       {shoe.distance > 0 && <span className="tabular-nums text-slate-500 dark:text-white/55">· {Math.round(shoe.distance / 1000)} km</span>}
                     </span>
                   </>
@@ -973,7 +972,7 @@ export default function SessionView({
                   </span>
                 )}
               </div>
-              <h1 className="mt-1 text-2xl font-semibold tracking-tight leading-tight text-slate-900 dark:text-white text-balance break-words">{activity.name}</h1>
+              <h1 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight leading-tight text-slate-900 dark:text-white text-balance break-words">{activity.name}</h1>
             </div>
             <div className="flex items-center gap-2 shrink-0">
             <ShareCardButton activity={activity} polyline={polyline} dateLabel={dateLabel} verdict={verdict.join(' ') || null} />

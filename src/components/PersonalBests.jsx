@@ -238,7 +238,7 @@ function DistanceRecord({ record, t }) {
                 <div key={a.id} className="flex items-center gap-3 px-4 py-2.5">
                   {/* Position badge */}
                   <span className={`text-xs font-semibold w-5 text-center ${MEDAL_COLORS[i] ?? 'text-slate-500 dark:text-white/40'}`}>
-                    {i === 0 ? '🥈' : i === 1 ? '🥉' : `#${i + 2}`}
+                    {`#${i + 2}`}
                   </span>
                   <div className="flex-1 min-w-0">
                     <a

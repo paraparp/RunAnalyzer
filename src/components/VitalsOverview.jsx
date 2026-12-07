@@ -256,7 +256,7 @@ export default function VitalsOverview({ activities = [], allActivities }) {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-teal-50 dark:bg-teal-400/10 rounded-xl flex items-center justify-center">
+          <div className="bg-[#f4f5f8] dark:bg-white/[0.05] text-[#62666d] dark:text-[#8a8f98] w-8 h-8 rounded-md flex items-center justify-center">
             <ArrowTrendingUpIcon className="w-4 h-4 text-blue-500" />
           </div>
           <div>

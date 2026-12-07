@@ -106,7 +106,7 @@ export function ExpandButton({ onClick, className = '' }) {
     <button
       type="button"
       onClick={(e) => { e.stopPropagation(); onClick(); }}
-      className={`p-1.5 rounded-lg bg-white/80 dark:bg-white/[0.06] text-slate-400 dark:text-white/40 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-white/[0.05] dark:hover:text-white border border-slate-200/70 dark:border-white/10 transition-all ${className}`}
+      className={`p-1.5 rounded-lg bg-white/80 dark:bg-white/[0.06] text-slate-400 dark:text-white/40 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-white/[0.05] dark:hover:text-white border border-slate-200/70 dark:border-white/10 transition-colors ${className}`}
       aria-label="Ampliar gráfico"
       title="Ampliar gráfico (doble clic)"
     >

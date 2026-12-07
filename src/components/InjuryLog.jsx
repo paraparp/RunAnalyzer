@@ -167,7 +167,7 @@ export default function InjuryLog() {
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">Histórico de lesiones</h3>
         </div>
         {!form && (
-          <button type="button" onClick={() => open(blank(todayISO))} className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white/90">
+          <button type="button" onClick={() => open(blank(todayISO))} className="btn-primary">
             <PlusIcon className="w-4 h-4" /> Añadir lesión
           </button>
         )}
@@ -208,7 +208,7 @@ export default function InjuryLog() {
           </div>
           {error && <p role="alert" className="sm:col-span-2 text-sm font-semibold text-rose-600 dark:text-rose-300">{error}</p>}
           <div className="sm:col-span-2 flex items-center gap-3">
-            <button type="submit" className="px-4 py-2 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white/90">Guardar</button>
+            <button type="submit" className="btn-primary">Guardar</button>
             <button type="button" onClick={() => setForm(null)} className={LINK}>Cancelar</button>
           </div>
         </form>

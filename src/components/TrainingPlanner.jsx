@@ -321,7 +321,7 @@ const TrainingPlanner = ({ activities }) => {
                     <button
                         disabled={loading || targetRaces.length === 0 || racePassed}
                         type="submit"
-                        className={`w-full py-4 rounded-2xl font-semibold   text-sm transition-all shadow-xl ${loading || racePassed || targetRaces.length === 0 ? 'bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-white/40 cursor-not-allowed' : 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-white/90 active:scale-[0.98]'}`}
+                        className="btn-primary w-full h-9 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                         {loading ? t('planner.analyzing') : t('planner.generate_btn')}
                     </button>
@@ -372,13 +372,13 @@ const TrainingPlanner = ({ activities }) => {
                                         onClick={() => sendToGarmin(sendableIndexes, 'week')}
                                         disabled={pushingKey !== null}
                                         title={t('planner.garmin.hint')}
-                                        className="inline-flex items-center gap-2 px-6 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                                        className="btn-primary disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
                                         <PaperAirplaneIcon className="w-4 h-4" />
                                         {pushingKey === 'week' ? t('planner.garmin.pushing') : t('planner.garmin.push_week')}
                                     </button>
                                 )}
-                                <button onClick={() => exportToPDF(plan)} className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-all">
+                                <button onClick={() => exportToPDF(plan)} className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors">
                                     {t('planner.export_pdf')}
                                 </button>
                             </div>
@@ -414,7 +414,7 @@ const TrainingPlanner = ({ activities }) => {
                             else if (type.includes('descanso')) color = "text-slate-500 dark:text-white/55 bg-slate-100 dark:bg-white/[0.04]";
 
                             return (
-                                <div key={idx} className={`bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-100 dark:border-white/10 p-6 shadow-sm transition-all hover:shadow-md ${type.includes('descanso') ? 'opacity-60' : ''}`}>
+                                <div key={idx} className={`bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-100 dark:border-white/10 p-6 shadow-sm transition-colors hover:shadow-md ${type.includes('descanso') ? 'opacity-60' : ''}`}>
                                     <div className="flex justify-between items-center mb-4">
                                         <div className="flex items-center gap-4">
                                             <div className="bg-slate-900 text-white px-3 py-1 rounded-lg text-xs font-semibold">{day.day}</div>
@@ -482,7 +482,7 @@ const TrainingPlanner = ({ activities }) => {
                                                 onClick={() => sendToGarmin([idx], idx)}
                                                 disabled={pushingKey !== null}
                                                 title={t('planner.garmin.hint')}
-                                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium border-2 border-slate-100 dark:border-white/10 text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium border-2 border-slate-100 dark:border-white/10 text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                                             >
                                                 <PaperAirplaneIcon className="w-3.5 h-3.5" />
                                                 {pushingKey === idx ? t('planner.garmin.pushing') : t('planner.garmin.push_day')}
