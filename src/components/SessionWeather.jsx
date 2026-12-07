@@ -24,13 +24,13 @@ export default function SessionWeather({ days, date, todayISO, onMove, source = 
   return (
     <div className="mt-3 rounded-xl border border-slate-100 dark:border-white/10 bg-slate-50/60 dark:bg-white/[0.03] p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <p className="text-xs font-bold text-slate-700 dark:text-white/80">
+        <p className="text-xs font-semibold text-slate-700 dark:text-white/80">
           {COND_ICON[day.cond]} {COND_LABEL[day.cond]} · {day.lo}–{day.hi}°
           {day.p >= 30 && <span className="font-semibold text-slate-500 dark:text-white/55"> · {day.p} % lluvia</span>}
         </p>
         {w && (
           <p className="text-xs text-slate-500 dark:text-white/55">
-            Mejor franja <span className="font-bold text-teal-700 dark:text-teal-300">{windowText(w)}</span>
+            Mejor franja <span className="font-semibold text-teal-700 dark:text-teal-300">{windowText(w)}</span>
             {w.penaltyPct >= 2 && <span className="text-amber-600 dark:text-amber-400"> · +{Math.round(w.penaltyPct)} % a ritmo exigente</span>}
           </p>
         )}
@@ -66,7 +66,7 @@ export default function SessionWeather({ days, date, todayISO, onMove, source = 
             </span>
           ))}
           {better && onMove && (
-            <button type="button" onClick={() => onMove(better.date)} className="font-bold text-teal-700 dark:text-teal-300 underline decoration-dotted">
+            <button type="button" onClick={() => onMove(better.date)} className="font-semibold text-teal-700 dark:text-teal-300 underline decoration-dotted">
               Mover al {weekday(better.date)}
             </button>
           )}

@@ -196,13 +196,13 @@ export default function RaceDetector({ activities }) {
   const pagedRaces = filteredRaces.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const header = (
-    <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-6 sm:p-8 border border-slate-100 dark:border-white/10 shadow-sm">
+    <div className="card rounded-lg p-6 sm:p-8">
       <div className="flex items-center gap-4">
         <div className="p-3 bg-amber-100 dark:bg-amber-400/10 text-amber-600 dark:text-amber-300 rounded-2xl">
           <TrophyIcon className="w-8 h-8" />
         </div>
         <div>
-          <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-none mb-1.5 uppercase">{t('races.title')}</h2>
+          <h2 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none mb-1.5 ">{t('races.title')}</h2>
           <p className="text-slate-500 dark:text-white/55 text-sm font-medium">{t('races.subtitle')}</p>
         </div>
       </div>
@@ -212,10 +212,10 @@ export default function RaceDetector({ activities }) {
   // Las marcas personales salen de cualquier sesión, no solo de las carreras
   // detectadas, así que se enseñan también cuando no hay ninguna carrera.
   const personalBests = (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
+    <div className="card rounded-lg p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('dashboard.personal_bests')}</h3>
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{t('dashboard.personal_bests')}</h3>
           <p className="text-xs text-slate-500 dark:text-white/55">
             {t('dashboard.records.5k')} · {t('dashboard.records.10k')} · {t('dashboard.records.hm')} · {t('dashboard.records.fm')}
           </p>
@@ -231,7 +231,7 @@ export default function RaceDetector({ activities }) {
       <div className="space-y-6 max-w-6xl mx-auto fade-in">
         {header}
         {personalBests}
-        <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-16 border border-slate-100 dark:border-white/10 shadow-sm text-center text-slate-500 dark:text-white/55">
+        <div className="card rounded-lg p-16 text-center text-slate-500 dark:text-white/55">
           <p className="text-sm">{t('races.no_data')}</p>
           <p className="text-xs mt-2">{t('races.no_data_hint')}</p>
         </div>
@@ -245,25 +245,25 @@ export default function RaceDetector({ activities }) {
       {personalBests}
       {/* Stat cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{t('races.total_races')}</p>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">{stats.totalRaces}</p>
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{t('races.total_races')}</p>
+          <p className="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">{stats.totalRaces}</p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{t('races.detected')}</p>
         </div>
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{t('races.this_year')}</p>
-          <p className="text-2xl font-black text-teal-700 dark:text-teal-300 tabular-nums">{stats.thisYear}</p>
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{t('races.this_year')}</p>
+          <p className="text-2xl font-semibold text-teal-700 dark:text-teal-300 tabular-nums">{stats.thisYear}</p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{new Date().getFullYear()}</p>
         </div>
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{t('races.distances_with_pr')}</p>
-          <p className="text-2xl font-black text-emerald-600 dark:text-emerald-300 tabular-nums">{stats.prCount}</p>
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{t('races.distances_with_pr')}</p>
+          <p className="text-2xl font-semibold text-emerald-600 dark:text-emerald-300 tabular-nums">{stats.prCount}</p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">categorías</p>
         </div>
         {stats.lastRace && (
-          <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-            <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{t('races.last_race')}</p>
-            <p className="text-lg font-black text-slate-900 dark:text-white tabular-nums truncate">{stats.lastRace.timeLabel}</p>
+          <div className="card rounded-lg p-4">
+            <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{t('races.last_race')}</p>
+            <p className="text-lg font-semibold text-slate-900 dark:text-white tabular-nums truncate">{stats.lastRace.timeLabel}</p>
             <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{stats.lastRace.dateLabel}</p>
           </div>
         )}
@@ -274,7 +274,7 @@ export default function RaceDetector({ activities }) {
         const cat = DISTANCE_CATEGORIES.find(c => c.id === catId);
         return (
           <Card key={catId} className="shadow-lg border-slate-200 dark:border-white/10">
-            <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('races.progression', { cat: cat?.label })}</Title>
+            <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('races.progression', { cat: cat?.label })}</Title>
             <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">{t('races.pace_evolution', { cat: cat?.label })}</Text>
             <div className="h-[240px] w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -304,7 +304,7 @@ export default function RaceDetector({ activities }) {
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <Title className="text-slate-800 dark:text-white font-bold">{t('races.all_races')}</Title>
+            <Title className="text-slate-800 dark:text-white font-semibold">{t('races.all_races')}</Title>
             <Text className="text-slate-500 dark:text-white/55 text-sm">{t('races.all_races_subtitle')}</Text>
             <Text className="text-slate-500 dark:text-white/55 text-xs mt-0.5">{t('races.detection_note')}</Text>
           </div>
@@ -319,14 +319,14 @@ export default function RaceDetector({ activities }) {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-slate-200 dark:border-white/10">
-              <th className="text-left py-2 px-2 text-label font-bold text-slate-500 dark:text-white/55 uppercase">Fecha</th>
-              <th className="text-left py-2 px-2 text-label font-bold text-slate-500 dark:text-white/55 uppercase">Nombre</th>
-              <th className="text-right py-2 px-2 text-label font-bold text-slate-500 dark:text-white/55 uppercase">Dist.</th>
-              <th className="text-right py-2 px-2 text-label font-bold text-slate-500 dark:text-white/55 uppercase">Tiempo</th>
-              <th className="text-right py-2 px-2 text-label font-bold text-slate-500 dark:text-white/55 uppercase">{t('races.pace_label')}</th>
-              <th className="text-right py-2 px-2 text-label font-bold text-slate-500 dark:text-white/55 uppercase">D+</th>
-              <th className="text-right py-2 px-2 text-label font-bold text-slate-500 dark:text-white/55 uppercase">FC</th>
-              <th className="text-center py-2 px-2 text-label font-bold text-slate-500 dark:text-white/55 uppercase">Cat.</th>
+              <th className="text-left py-2 px-2 text-label font-semibold text-slate-500 dark:text-white/55 ">Fecha</th>
+              <th className="text-left py-2 px-2 text-label font-semibold text-slate-500 dark:text-white/55 ">Nombre</th>
+              <th className="text-right py-2 px-2 text-label font-semibold text-slate-500 dark:text-white/55 ">Dist.</th>
+              <th className="text-right py-2 px-2 text-label font-semibold text-slate-500 dark:text-white/55 ">Tiempo</th>
+              <th className="text-right py-2 px-2 text-label font-semibold text-slate-500 dark:text-white/55 ">{t('races.pace_label')}</th>
+              <th className="text-right py-2 px-2 text-label font-semibold text-slate-500 dark:text-white/55 ">D+</th>
+              <th className="text-right py-2 px-2 text-label font-semibold text-slate-500 dark:text-white/55 ">FC</th>
+              <th className="text-center py-2 px-2 text-label font-semibold text-slate-500 dark:text-white/55 ">Cat.</th>
             </tr>
           </thead>
           <tbody>
@@ -345,7 +345,7 @@ export default function RaceDetector({ activities }) {
                   <td className="py-2 px-2 text-right text-slate-500 dark:text-white/55 tabular-nums">{r.elevation > 0 ? `${Math.round(r.elevation)}m` : '-'}</td>
                   <td className="py-2 px-2 text-right text-slate-500 dark:text-white/55 tabular-nums">{r.hr > 0 ? Math.round(r.hr) : '-'}</td>
                   <td className="py-2 px-2 text-center">
-                    <span className="inline-block px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-teal-700 dark:text-teal-300">
+                    <span className="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-teal-700 dark:text-teal-300">
                       {r.category.label}
                     </span>
                   </td>

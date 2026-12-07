@@ -53,8 +53,8 @@ function ChartTooltip({ active, payload, axis, t }) {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
-    <div className="bg-white dark:bg-[#0c0e12] border border-slate-200 dark:border-white/10 rounded-lg shadow-lg p-3 text-xs">
-      <p className="font-bold text-slate-700 dark:text-white/75 mb-1">{d.label}</p>
+    <div className="bg-white dark:bg-[#0f1011] border border-slate-200 dark:border-white/10 rounded-lg shadow-lg p-3 text-xs">
+      <p className="font-semibold text-slate-700 dark:text-white/75 mb-1">{d.label}</p>
       <p className="text-slate-900 dark:text-white font-semibold tabular-nums">
         {d.hr_at_ref} ± {d.se} bpm
       </p>
@@ -121,7 +121,7 @@ export default function AerobicForm({ activities }) {
             key={id}
             type="button"
             onClick={() => setAxis(id)}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
               axis === id ? 'bg-slate-900 text-white' : 'text-slate-500 dark:text-white/55 hover:text-slate-800 dark:hover:text-white'
             }`}
           >
@@ -150,8 +150,8 @@ export default function AerobicForm({ activities }) {
           )}
         </div>
         {result.excluded.length > 0 && (
-          <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4 max-w-md mx-auto">
-            <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-2">
+          <div className="card rounded-lg p-4 max-w-md mx-auto">
+            <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-2">
               {t('aerobic_form.excluded', { count: result.excluded.length })}
             </p>
             <ReasonList excluded={result.excluded} t={t} />
@@ -170,23 +170,23 @@ export default function AerobicForm({ activities }) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-sm font-bold text-slate-800 dark:text-white">{t('aerobic_form.title')}</h3>
+        <h3 className="text-sm font-semibold text-slate-800 dark:text-white">{t('aerobic_form.title')}</h3>
         <p className="text-xs text-slate-500 dark:text-white/55 mt-1">{t('aerobic_form.subtitle', { effort: refLabel })}</p>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">
             {t('aerobic_form.current')}
           </p>
-          <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">{last.hr_at_ref}</p>
+          <p className="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">{last.hr_at_ref}</p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">± {last.se} bpm · n={last.n}</p>
         </div>
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">
             {t('aerobic_form.change')}
           </p>
-          <p className={`text-2xl font-black tabular-nums ${
+          <p className={`text-2xl font-semibold tabular-nums ${
             result.change_robust === false ? 'text-slate-500 dark:text-white/55'
               : improving ? 'text-emerald-600 dark:text-emerald-300' : 'text-amber-600 dark:text-amber-300'
           }`}>
@@ -198,18 +198,18 @@ export default function AerobicForm({ activities }) {
               : improving ? t('aerobic_form.improving') : t('aerobic_form.worsening')}
           </p>
         </div>
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">
             {t('aerobic_form.reference')}
           </p>
-          <p className="text-2xl font-black text-slate-700 dark:text-white/75 tabular-nums">{refLabel}</p>
+          <p className="text-2xl font-semibold text-slate-700 dark:text-white/75 tabular-nums">{refLabel}</p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{t('aerobic_form.reference_hint')}</p>
         </div>
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">
             {t('aerobic_form.sessions_used')}
           </p>
-          <p className="text-2xl font-black text-slate-700 dark:text-white/75 tabular-nums">{result.n_sessions}</p>
+          <p className="text-2xl font-semibold text-slate-700 dark:text-white/75 tabular-nums">{result.n_sessions}</p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">
             {t('aerobic_form.residual', { sd: result.residual_sd_bpm })}
           </p>
@@ -240,7 +240,7 @@ export default function AerobicForm({ activities }) {
         )}
       </div>
 
-      <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
+      <div className="card rounded-lg p-4">
         <ExpandableChart className="h-[320px]" title={t('hubs.aerobic_form', 'Forma aeróbica')} footer={<p className="text-xs text-slate-500 dark:text-white/55">{t('aerobic_form.chart_hint')}</p>}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData} margin={{ top: 10, right: 20, left: 8, bottom: 0 }}>
@@ -283,7 +283,7 @@ export default function AerobicForm({ activities }) {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-slate-500 dark:text-white/55 uppercase text-label">
+              <tr className="text-left text-slate-500 dark:text-white/55 text-label">
                 <th className="py-2">{t('aerobic_form.period')}</th>
                 <th className="py-2 text-right">{t('aerobic_form.hr_at_ref')}</th>
                 <th className="py-2 text-right">n</th>
@@ -301,7 +301,7 @@ export default function AerobicForm({ activities }) {
               {result.periods.map((p) => (
                 <tr key={p.period} className="border-t border-slate-100 dark:border-white/10">
                   <td className="py-2 font-semibold text-slate-700 dark:text-white/75">{p.label}</td>
-                  <td className="py-2 text-right text-slate-900 dark:text-white font-bold">{p.hr_at_ref} ± {p.se}</td>
+                  <td className="py-2 text-right text-slate-900 dark:text-white font-semibold">{p.hr_at_ref} ± {p.se}</td>
                   <td className="py-2 text-right text-slate-500 dark:text-white/55">{p.n}</td>
                   <td className="py-2 text-right text-slate-500 dark:text-white/55">
                     {axis === 'power' ? `${p.effort_mean} W` : `${paceFromSpeed(p.effort_mean)}/km`}

@@ -23,13 +23,16 @@ const lazyLocales = {
 };
 
 const saved = localStorage.getItem('app_language');
+// Sin elección guardada, español: buena parte del contenido (análisis, coach,
+// textos de Garmin) solo existe en español. Inglés solo si el navegador lo pide.
+const browserLang = typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es';
 
 /** Se resuelve con el idioma activo ya cargado: main.jsx espera a esto para pintar. */
 export const i18nReady = i18n
   .use(lazyLocales)
   .use(initReactI18next)
   .init({
-    lng: LOADERS[saved] ? saved : 'en', // default language
+    lng: LOADERS[saved] ? saved : browserLang,
     fallbackLng: false,
     interpolation: {
       escapeValue: false // react already safes from xss

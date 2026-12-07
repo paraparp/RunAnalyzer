@@ -51,8 +51,8 @@ const Card = ({ children, className = '' }) => (
 function Kpi({ label, value, sub }) {
   return (
     <Card>
-      <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{label}</p>
-      <p className="text-2xl font-black text-slate-900 dark:text-white tabular-nums">{value}</p>
+      <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{label}</p>
+      <p className="text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">{value}</p>
       {sub && <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{sub}</p>}
     </Card>
   );
@@ -67,7 +67,7 @@ function Segmented({ value, onChange, options }) {
           type="button"
           onClick={() => onChange(o.id)}
           aria-pressed={value === o.id}
-          className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${
+          className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
             value === o.id ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-500 dark:text-white/55 hover:text-slate-800 dark:hover:text-white'
           }`}
         >
@@ -83,8 +83,8 @@ function SessionTooltip({ active, payload, metric, model, t, locale }) {
   const s = payload.find((p) => p.payload?.id != null)?.payload;
   if (!s) return null;
   return (
-    <div className="bg-white dark:bg-[#0c0e12] border border-slate-200 dark:border-white/10 rounded-lg shadow-lg p-3 text-xs max-w-[240px]">
-      <p className="font-bold text-slate-800 dark:text-white truncate">{s.name}</p>
+    <div className="bg-white dark:bg-[#0f1011] border border-slate-200 dark:border-white/10 rounded-lg shadow-lg p-3 text-xs max-w-[240px]">
+      <p className="font-semibold text-slate-800 dark:text-white truncate">{s.name}</p>
       <p className="text-slate-500 dark:text-white/55 mb-1">{fmtDate(s.date, locale)} · {(s.distance_m / 1000).toFixed(1)} km</p>
       <p className="text-slate-900 dark:text-white font-semibold tabular-nums">
         {metric === 'pace'
@@ -215,12 +215,12 @@ function HeadToHead({ picks, colors, model, refPace10k, onRemove, t, locale }) {
               const b = r.better ? best(r.key, r.better === 'low') : null;
               return (
                 <tr key={r.key} className="border-t border-slate-100 dark:border-white/10">
-                  <td className={`py-2 pr-3 ${r.strong ? 'font-bold text-slate-800 dark:text-white' : r.sub ? 'pl-4 text-slate-500 dark:text-white/55' : 'text-slate-600 dark:text-white/70'}`}>{r.label}</td>
+                  <td className={`py-2 pr-3 ${r.strong ? 'font-semibold text-slate-800 dark:text-white' : r.sub ? 'pl-4 text-slate-500 dark:text-white/55' : 'text-slate-600 dark:text-white/70'}`}>{r.label}</td>
                   {picks.map((p) => {
                     const v = p[r.key];
                     const isBest = b != null && v === b;
                     return (
-                      <td key={p.id} className={`py-2 px-2 text-right ${isBest ? 'font-bold text-slate-900 dark:text-white' : 'text-slate-600 dark:text-white/70'}`}>
+                      <td key={p.id} className={`py-2 px-2 text-right ${isBest ? 'font-semibold text-slate-900 dark:text-white' : 'text-slate-600 dark:text-white/70'}`}>
                         {Number.isFinite(v) ? r.fmt(v) : '—'}{isBest && ' ★'}
                       </td>
                     );
@@ -235,11 +235,11 @@ function HeadToHead({ picks, colors, model, refPace10k, onRemove, t, locale }) {
 
       <div className="grid md:grid-cols-2 gap-4">
         <div>
-          <p className="text-xs font-bold text-slate-700 dark:text-white/80 mb-1">{t('eff_cmp.chart_gap_km')}</p>
+          <p className="text-xs font-semibold text-slate-700 dark:text-white/80 mb-1">{t('eff_cmp.chart_gap_km')}</p>
           <OverlayChart picks={picks} colors={colors} field="gap_s" unit="/km" reversed fmt={(v) => pace(v)} t={t} />
         </div>
         <div>
-          <p className="text-xs font-bold text-slate-700 dark:text-white/80 mb-1">{t('eff_cmp.chart_hr_km')}</p>
+          <p className="text-xs font-semibold text-slate-700 dark:text-white/80 mb-1">{t('eff_cmp.chart_hr_km')}</p>
           <OverlayChart picks={picks} colors={colors} field="hr" unit="ppm" fmt={(v) => Math.round(v)} t={t} />
         </div>
       </div>
@@ -252,7 +252,7 @@ function HeadToHead({ picks, colors, model, refPace10k, onRemove, t, locale }) {
 function EpochMini({ data, dataKey, title, fmt, locale }) {
   return (
     <div>
-      <p className="text-xs font-bold text-slate-700 dark:text-white/80 mb-1">{title}</p>
+      <p className="text-xs font-semibold text-slate-700 dark:text-white/80 mb-1">{title}</p>
       <ResponsiveContainer width="100%" height={150}>
         <LineChart data={data} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={COLORS.hairline} vertical={false} />
@@ -283,7 +283,7 @@ function EpochAdjusters({ adjusters, from, t, locale }) {
   const f1 = (v) => v.toFixed(1);
   return (
     <Card>
-      <p className="text-sm font-bold text-slate-800 dark:text-white">{t('eff_cmp.adj_title')}</p>
+      <p className="text-sm font-semibold text-slate-800 dark:text-white">{t('eff_cmp.adj_title')}</p>
       <p className="text-xs text-slate-500 dark:text-white/55 mb-3 max-w-3xl">
         {t('eff_cmp.adj_sub', { pace: pace(adjusters.ref_pace_s) })}
       </p>
@@ -471,7 +471,7 @@ export default function EfficiencyComparator({ activities, onOpenActivity }) {
 
   const header = (
     <div>
-      <h3 className="text-sm font-bold text-slate-800 dark:text-white">{t('eff_cmp.title')}</h3>
+      <h3 className="text-sm font-semibold text-slate-800 dark:text-white">{t('eff_cmp.title')}</h3>
       <p className="text-xs text-slate-500 dark:text-white/55 mt-1 max-w-3xl">{t('eff_cmp.subtitle')}</p>
     </div>
   );
@@ -531,7 +531,7 @@ export default function EfficiencyComparator({ activities, onOpenActivity }) {
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
           <div>
-            <p className="text-sm font-bold text-slate-800 dark:text-white">{t('eff_cmp.evo_title')}</p>
+            <p className="text-sm font-semibold text-slate-800 dark:text-white">{t('eff_cmp.evo_title')}</p>
             <p className="text-xs text-slate-500 dark:text-white/55">
               {metric === 'pace'
                 ? t('eff_cmp.evo_sub_pace', { hr: refHr })
@@ -589,7 +589,7 @@ export default function EfficiencyComparator({ activities, onOpenActivity }) {
 
       {/* Nube ritmo-FC con la recta del grupo: debajo de la recta = más eficiente. */}
       <Card>
-        <p className="text-sm font-bold text-slate-800 dark:text-white">{t('eff_cmp.map_title')}</p>
+        <p className="text-sm font-semibold text-slate-800 dark:text-white">{t('eff_cmp.map_title')}</p>
         <p className="text-xs text-slate-500 dark:text-white/55 mb-3">{t('eff_cmp.map_sub', { slope: model.slope_s_per_bpm.toFixed(1) })}</p>
         <ExpandableChart className="h-[300px]" title={t('eff_cmp.map_title')}>
           <ResponsiveContainer width="100%" height="100%">
@@ -626,7 +626,7 @@ export default function EfficiencyComparator({ activities, onOpenActivity }) {
 
       {/* Cara a cara */}
       <Card>
-        <p className="text-sm font-bold text-slate-800 dark:text-white mb-1">{t('eff_cmp.h2h_title')}</p>
+        <p className="text-sm font-semibold text-slate-800 dark:text-white mb-1">{t('eff_cmp.h2h_title')}</p>
         {picks.length < 2 ? (
           <p className="text-xs text-slate-500 dark:text-white/55">{t('eff_cmp.h2h_empty', { max: MAX_PICK })}</p>
         ) : (
@@ -637,7 +637,7 @@ export default function EfficiencyComparator({ activities, onOpenActivity }) {
       {/* Tabla */}
       <Card className="!p-0 overflow-hidden">
         <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
-          <p className="text-sm font-bold text-slate-800 dark:text-white">{t('eff_cmp.table_title')}</p>
+          <p className="text-sm font-semibold text-slate-800 dark:text-white">{t('eff_cmp.table_title')}</p>
           <Segmented value={sortBy} onChange={setSortBy} options={[
             { id: 'date', label: t('eff_cmp.sort_date') },
             { id: 'eff', label: t('eff_cmp.sort_eff') },
@@ -645,7 +645,7 @@ export default function EfficiencyComparator({ activities, onOpenActivity }) {
         </div>
         <div className="overflow-x-auto max-h-[480px]">
           <table className="w-full text-xs tabular-nums">
-            <thead className="sticky top-0 bg-white dark:bg-[#0c0e12]">
+            <thead className="sticky top-0 bg-white dark:bg-[#0f1011]">
               <tr className="text-left text-slate-500 dark:text-white/55">
                 <th className="py-2 pl-4 pr-2 w-8" />
                 <th className="py-2 px-2">{t('eff_cmp.c_date')}</th>
@@ -688,7 +688,7 @@ export default function EfficiencyComparator({ activities, onOpenActivity }) {
                     <td className="py-1.5 px-2 text-right text-slate-600 dark:text-white/70">{pace(secPerKm(s.effort))}</td>
                     <td className="py-1.5 px-2 text-right text-slate-600 dark:text-white/70">{Math.round(s.hr)}</td>
                     <td className="py-1.5 px-2 text-right text-slate-500 dark:text-white/55">{Number.isFinite(s.wbgt) ? s.wbgt.toFixed(0) : '—'}</td>
-                    <td className="py-1.5 px-2 text-right font-bold text-slate-900 dark:text-white">{mpbFmt(s.mpb_10k)}</td>
+                    <td className="py-1.5 px-2 text-right font-semibold text-slate-900 dark:text-white">{mpbFmt(s.mpb_10k)}</td>
                     <td className="py-1.5 px-2 text-right font-semibold text-slate-700 dark:text-white/80">{pace(s.pace_at_ref_s)}</td>
                     <td className={`py-1.5 px-2 text-right ${notable ? 'font-semibold text-slate-800 dark:text-white' : 'text-slate-500 dark:text-white/55'}`}>
                       {notable && (s.delta_pace_s < 0 ? '▲ ' : '▼ ')}{signed(s.delta_pace_s)} s

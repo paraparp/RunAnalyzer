@@ -69,7 +69,7 @@ const CustomTooltipScatter = ({ active, payload }) => {
         const d = payload[0].payload;
         return (
             <div className="bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-slate-200 text-sm shadow-xl">
-                <div className="font-bold text-white mb-1">{d.name}</div>
+                <div className="font-semibold text-white mb-1">{d.name}</div>
                 <div className="text-slate-400 dark:text-white/40">{d.dateFormatted} · {d.km.toFixed(1)}km</div>
                 <div className="text-rose-400">FC media: {Math.round(d.hr)} bpm</div>
                 <div className="text-emerald-400">GAP: {d.gap}/km</div>
@@ -86,7 +86,7 @@ const CustomTooltipTimeline = ({ active, payload }) => {
         const d = payload[0].payload;
         return (
             <div className="bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-slate-200 text-sm shadow-xl">
-                <div className="font-bold text-white">{d.name} · {d.dateFormatted}</div>
+                <div className="font-semibold text-white">{d.name} · {d.dateFormatted}</div>
                 <div className="text-slate-400 dark:text-white/40">{d.km.toFixed(1)}km · GAP {d.gap}/km · {Math.round(d.elev)}m D+</div>
                 <div className="text-rose-400 font-semibold">FC: {Math.round(d.avgHr)} bpm (max {Math.round(d.maxHr)})</div>
                 <div className="text-blue-400 text-xs mt-1.5 opacity-70">🔗 Click para ver en Strava</div>
@@ -356,7 +356,7 @@ export default function HRAnalysis({ activities }) {
                         <ExclamationTriangleIcon className="w-6 h-6" />
                     </div>
                     <div>
-                        <h4 className="text-slate-900 dark:text-white font-black text-sm uppercase tracking-tight mb-1">{t('hr_analysis.diagnosis.critical_pattern')}</h4>
+                        <h4 className="text-slate-900 dark:text-white font-semibold text-sm tracking-tight mb-1">{t('hr_analysis.diagnosis.critical_pattern')}</h4>
                         <p className="text-slate-500 dark:text-white/55 text-sm leading-relaxed font-medium">
                             {t('hr_analysis.diagnosis.deviation_msg', { bpm: Math.round(diagnosis.hrDeviation) })}
                         </p>
@@ -366,15 +366,15 @@ export default function HRAnalysis({ activities }) {
 
             {/* Filter + Tabs header */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <div className="flex-1 flex gap-1 bg-slate-50 dark:bg-white/[0.04] rounded-2xl p-1.5 border border-slate-100 dark:border-white/10 shrink-0 shadow-sm">
+                <div className="flex-1 flex gap-0.5 p-0.5 rounded-md border border-[#e6e7ea] dark:border-[#23252a] bg-[#f7f8f8] dark:bg-[#0f1011] shrink-0">
                     {tabs.map(t => (
                         <button
                             key={t.id}
                             onClick={() => setActiveTab(t.id)}
-                            className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300
+                            className={`flex-1 h-7 px-3 rounded-[5px] text-xs font-medium transition-colors
                                 ${activeTab === t.id
-                                    ? "bg-slate-900 text-white shadow-lg scale-105"
-                                    : "text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white hover:bg-white dark:hover:bg-white/[0.05]"
+                                    ? "bg-white text-[#1b1c1f] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#232427] dark:text-[#f7f8f8] dark:shadow-none"
+                                    : "text-[#8a8f98] hover:text-[#1b1c1f] dark:hover:text-[#f7f8f8]"
                                 }`}
                         >
                             {t.label}
@@ -384,16 +384,16 @@ export default function HRAnalysis({ activities }) {
 
                 {/* Tope de sesiones. El PERÍODO es el compartido (barra superior); esto
                     solo limita cuántas se dibujan, porque los gráficos van sesión a sesión. */}
-                <div className="flex items-center gap-2 bg-white dark:bg-white/[0.03] border border-slate-100 dark:border-white/10 rounded-2xl px-4 h-[48px] shadow-sm">
+                <div className="card rounded-lg flex items-center gap-2 px-3 h-8">
                     <ClockIcon className="w-4 h-4 text-slate-400 dark:text-white/40" />
-                    <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{t('hr_analysis.filters.last')}</span>
+                    <span className="text-xs font-medium text-slate-500 dark:text-white/55">{t('hr_analysis.filters.last')}</span>
                     <input
                         type="number"
                         value={lastNRuns}
                         onChange={(e) => setLastNRuns(Math.max(1, parseInt(e.target.value) || 0))}
-                        className="w-10 text-sm font-black text-slate-900 dark:text-white bg-transparent border-0 p-0 focus:ring-0 text-center tabular-nums"
+                        className="w-10 text-sm font-semibold text-slate-900 dark:text-white bg-transparent border-0 p-0 focus:ring-0 text-center tabular-nums"
                     />
-                    <span className="text-label text-slate-500 dark:text-white/55 font-bold uppercase tracking-tighter">{t('hr_analysis.filters.runs')}</span>
+                    <span className="text-label text-slate-500 dark:text-white/55 font-semibold tracking-tighter">{t('hr_analysis.filters.runs')}</span>
                 </div>
             </div>
 
@@ -444,23 +444,15 @@ export default function HRAnalysis({ activities }) {
                                 border: "border-amber-100 dark:border-amber-300/25"
                             },
                         ].map((card, i) => (
-                            <div key={i} className={`bg-white dark:bg-white/[0.03] rounded-2xl p-6 border ${card.border} shadow-sm transition-all hover:shadow-md group`}>
-                                <div className="flex justify-between items-start mb-4">
-                                  <div className={`p-2 rounded-xl ${card.bg} ${card.color} transition-transform group-hover:scale-110`}>
-                                      <card.icon className="w-5 h-5" />
-                                  </div>
-                                  <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{card.label}</div>
-                                </div>
+                            <div key={i} className="card rounded-lg p-5">
+                                <div className="text-[13px] text-[#62666d] dark:text-[#8a8f98] mb-2">{card.label}</div>
                                 <div className="flex items-baseline gap-1.5">
-                                    <span className={`text-3xl font-black text-slate-900 dark:text-white tabular-nums leading-none`}>
+                                    <span className="text-[28px] font-medium tracking-[-0.02em] text-[#1b1c1f] dark:text-[#f7f8f8] tabular-nums leading-none">
                                         {card.value}
                                     </span>
-                                    <span className="text-xs font-bold text-slate-500 dark:text-white/55 capitalize">{card.unit}</span>
+                                    <span className="text-xs text-[#8a8f98]">{card.unit}</span>
                                 </div>
-                                <div className="text-xs font-bold text-slate-500 dark:text-white/55 mt-3 flex items-center gap-1.5">
-                                  <div className="w-1 h-1 rounded-full bg-slate-200 dark:bg-white/10" />
-                                  {card.sub}
-                                </div>
+                                <div className="text-xs text-[#8a8f98] mt-2">{card.sub}</div>
                             </div>
                         ))}
                     </div>
@@ -468,23 +460,23 @@ export default function HRAnalysis({ activities }) {
                     {/* Comparative Cards (Anomalies) */}
                     {diagnosis.recentCount >= 2 && Math.abs(diagnosis.hrDeviation) > 2 && (
                         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-                            <div className="bg-white dark:bg-white/[0.03] rounded-xl p-4 border border-slate-200/80 dark:border-white/10 shadow-sm">
-                                <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-2">FC Rodaje Base</div>
-                                <div className="text-2xl font-extrabold text-slate-700 dark:text-white/75 tabular-nums">
+                            <div className="card rounded-lg p-4">
+                                <div className="text-xs font-medium text-slate-500 dark:text-white/55 mb-2">FC Rodaje Base</div>
+                                <div className="text-2xl font-semibold text-slate-700 dark:text-white/75 tabular-nums">
                                     {Math.round(stats.avgHrAll - diagnosis.hrDeviation)} <span className="text-xs font-normal text-slate-500 dark:text-white/55">bpm</span>
                                 </div>
                                 <div className="text-xs text-slate-500 dark:text-white/55 mt-1">Nivel histórico de referencia</div>
                             </div>
-                            <div className="bg-white dark:bg-white/[0.03] rounded-xl p-4 border border-slate-200/80 dark:border-white/10 shadow-sm">
-                                <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-2">FC Rodaje Reciente</div>
-                                <div className="text-2xl font-extrabold text-rose-600 dark:text-rose-300 tabular-nums">
+                            <div className="card rounded-lg p-4">
+                                <div className="text-xs font-medium text-slate-500 dark:text-white/55 mb-2">FC Rodaje Reciente</div>
+                                <div className="text-2xl font-semibold text-rose-600 dark:text-rose-300 tabular-nums">
                                     {Math.round(stats.avgHrAll)} <span className="text-xs font-normal text-slate-500 dark:text-white/55">bpm</span>
                                 </div>
                                 <div className="text-xs text-slate-500 dark:text-white/55 mt-1">Últimas {diagnosis.recentCount} sesiones (GAP similar)</div>
                             </div>
                             <div className={`rounded-xl p-4 border ${diagnosis.hrDeviation > 5 ? 'bg-rose-50 dark:bg-rose-400/10 border-rose-200 dark:border-rose-300/25' : 'bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10'} col-span-2 lg:col-span-1 shadow-sm`}>
-                                <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-2">Desviación detectada</div>
-                                <div className={`text-2xl font-extrabold tabular-nums ${diagnosis.hrDeviation > 5 ? 'text-rose-600 dark:text-rose-300' : 'text-slate-700 dark:text-white/75'}`}>
+                                <div className="text-xs font-medium text-slate-500 dark:text-white/55 mb-2">Desviación detectada</div>
+                                <div className={`text-2xl font-semibold tabular-nums ${diagnosis.hrDeviation > 5 ? 'text-rose-600 dark:text-rose-300' : 'text-slate-700 dark:text-white/75'}`}>
                                     {diagnosis.hrDeviation > 0 ? '+' : ''}{Math.round(diagnosis.hrDeviation)} <span className="text-xs font-normal opacity-70">bpm</span>
                                 </div>
                                 <p className="text-xs text-slate-500 dark:text-white/55 mt-1">
@@ -495,8 +487,8 @@ export default function HRAnalysis({ activities }) {
                     )}
 
                     {/* Timeline Chart */}
-                    <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200/80 dark:border-white/10 p-5">
-                        <h3 className="text-sm font-bold text-slate-800 dark:text-white mb-0.5">FC Media por Sesión</h3>
+                    <div className="card rounded-lg p-5">
+                        <h3 className="text-sm font-semibold text-slate-800 dark:text-white mb-0.5">FC Media por Sesión</h3>
                         <p className="text-xs text-slate-500 dark:text-white/55 mb-4">Color = mes · Tamaño proporcional a distancia</p>
                         <ResponsiveContainer width="100%" height={280}>
                             <ComposedChart data={timeline.map((r, i) => ({ ...r, idx: i }))}>
@@ -565,8 +557,8 @@ export default function HRAnalysis({ activities }) {
             {/* ===================== SCATTER TAB ===================== */}
             {activeTab === "scatter" && (
                 <div className="space-y-5">
-                    <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200/80 dark:border-white/10 p-5">
-                        <h3 className="text-sm font-bold text-slate-800 dark:text-white mb-0.5">FC Media vs GAP (Ritmo Ajustado)</h3>
+                    <div className="card rounded-lg p-5">
+                        <h3 className="text-sm font-semibold text-slate-800 dark:text-white mb-0.5">FC Media vs GAP (Ritmo Ajustado)</h3>
                         <p className="text-xs text-slate-500 dark:text-white/55 mb-4">Todas las carreras &gt;3km · Velocidad ajustada por desnivel (GAP) · Mismo GAP → ¿FC más alta en ciertos meses?</p>
                         {scatterData.length > 0 ? (
                             <>
@@ -640,10 +632,10 @@ export default function HRAnalysis({ activities }) {
             {/* ===================== EFFICIENCY TAB ===================== */}
             {activeTab === "efficiency" && (
                 <div className="space-y-5">
-                    <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200/80 dark:border-white/10 p-5">
+                    <div className="card rounded-lg p-5">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 className="text-sm font-bold text-slate-800 dark:text-white mb-0.5">Eficiencia Cardíaca</h3>
+                                <h3 className="text-sm font-semibold text-slate-800 dark:text-white mb-0.5">Eficiencia Cardíaca</h3>
                                 <p className="text-xs text-slate-500 dark:text-white/55">
                                     Carreras llanas (&lt;2.5% pendiente, &gt;3.5km, GAP &lt;7:00/km).
                                     {effMetric === "hre" ? " Menos latidos/km = más eficiente." : " Más metros por latido = más eficiente."}
@@ -654,7 +646,7 @@ export default function HRAnalysis({ activities }) {
                                     onClick={() => setEffMetric("hre")}
                                     className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150
                                         ${effMetric === "hre"
-                                            ? "bg-white dark:bg-white/[0.03] text-slate-900 dark:text-white shadow-sm"
+                                            ? "bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none"
                                             : "text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white"
                                         }`}
                                 >
@@ -664,7 +656,7 @@ export default function HRAnalysis({ activities }) {
                                     onClick={() => setEffMetric("ef")}
                                     className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150
                                         ${effMetric === "ef"
-                                            ? "bg-white dark:bg-white/[0.03] text-slate-900 dark:text-white shadow-sm"
+                                            ? "bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none"
                                             : "text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white"
                                         }`}
                                 >
@@ -692,7 +684,7 @@ export default function HRAnalysis({ activities }) {
                                                 const d = payload[0].payload;
                                                 return (
                                                     <div className="bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-slate-200 text-sm shadow-xl">
-                                                        <div className="font-bold text-white">{d.name}</div>
+                                                        <div className="font-semibold text-white">{d.name}</div>
                                                         <div className="text-slate-400 dark:text-white/40">{d.dateFormatted} · {d.km.toFixed(1)}km</div>
                                                         <div className="text-rose-400">FC: {Math.round(d.avgHr)} bpm</div>
                                                         <div className="text-emerald-400">GAP: {d.gap}/km (real: {d.rawPace}/km)</div>
@@ -756,8 +748,8 @@ export default function HRAnalysis({ activities }) {
                                         ];
                                     })().map((card, i) => (
                                         <div key={i} className={`${card.bg} rounded-xl p-3.5 border ${card.border}`}>
-                                            <div className="text-label uppercase font-bold text-slate-500 dark:text-white/55 mb-1.5">{card.label}</div>
-                                            <div className={`text-xl font-extrabold tabular-nums ${card.color}`}>{card.value}</div>
+                                            <div className="text-label font-semibold text-slate-500 dark:text-white/55 mb-1.5">{card.label}</div>
+                                            <div className={`text-xl font-semibold tabular-nums ${card.color}`}>{card.value}</div>
                                             <div className="text-xs text-slate-500 dark:text-white/55 mt-1">{card.sub}</div>
                                         </div>
                                     ))}
@@ -770,17 +762,17 @@ export default function HRAnalysis({ activities }) {
 
                     <div className="bg-teal-50 dark:bg-teal-400/10 border border-teal-200 dark:border-teal-300/25 rounded-xl p-4 text-sm leading-relaxed text-blue-950/80">
                         {effMetric === "hre" ? (
-                            <><strong className="text-cyan-600 dark:text-cyan-300">🧠 HRE (Heart Rate Efficiency):</strong> Mide cuántos latidos necesita tu corazón para recorrer 1 km (<code className="text-xs bg-white/60 dark:bg-[#0c0e12]/95 px-1 rounded">FC × ritmo GAP</code>). Respaldado por estudios en <em>ResearchGate</em> y <em>arXiv</em>. Un valor <strong>decreciente</strong> indica mejora cardiovascular. Valores típicos: 600-900 lat/km (élite ~550-650).</>
+                            <><strong className="text-cyan-600 dark:text-cyan-300">🧠 HRE (Heart Rate Efficiency):</strong> Mide cuántos latidos necesita tu corazón para recorrer 1 km (<code className="text-xs bg-white/60 dark:bg-[#0f1011]/95 px-1 rounded">FC × ritmo GAP</code>). Respaldado por estudios en <em>ResearchGate</em> y <em>arXiv</em>. Un valor <strong>decreciente</strong> indica mejora cardiovascular. Valores típicos: 600-900 lat/km (élite ~550-650).</>
                         ) : (
-                            <><strong className="text-teal-700 dark:text-teal-300">🧠 EF (Efficiency Factor):</strong> Los metros que recorres por cada latido (<code className="text-xs bg-white/60 dark:bg-[#0c0e12]/95 px-1 rounded">velocidad GAP × 60 / FC</code>), la convención de TrainingPeaks y la misma cifra que verás en el resumen vital. Un EF <strong>creciente</strong> indica que tu corazón es más eficiente. Si baja, puede indicar fatiga, calor, deshidratación o pérdida de forma. Es el recíproco exacto del HRE: 1.000 / EF = latidos por km.</>
+                            <><strong className="text-teal-700 dark:text-teal-300">🧠 EF (Efficiency Factor):</strong> Los metros que recorres por cada latido (<code className="text-xs bg-white/60 dark:bg-[#0f1011]/95 px-1 rounded">velocidad GAP × 60 / FC</code>), la convención de TrainingPeaks y la misma cifra que verás en el resumen vital. Un EF <strong>creciente</strong> indica que tu corazón es más eficiente. Si baja, puede indicar fatiga, calor, deshidratación o pérdida de forma. Es el recíproco exacto del HRE: 1.000 / EF = latidos por km.</>
                         )}
                     </div>
 
                     {/* Pace at 150 BPM Chart */}
-                    <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200/80 dark:border-white/10 p-5 mt-5">
+                    <div className="card rounded-lg p-5 mt-5">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 className="text-sm font-bold text-slate-800 dark:text-white mb-0.5">Ritmo a 150 BPM (Fase Base)</h3>
+                                <h3 className="text-sm font-semibold text-slate-800 dark:text-white mb-0.5">Ritmo a 150 BPM (Fase Base)</h3>
                                 <p className="text-xs text-slate-500 dark:text-white/55">
                                     En tiradas llanas (&gt;6km). Muestra el rendimiento aeróbico sin deriva cardíaca (km 1-6). Menor tiempo = mejor forma.
                                 </p>
@@ -808,9 +800,9 @@ export default function HRAnalysis({ activities }) {
                                                 const d = payload[0].payload;
                                                 return (
                                                     <div className="bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2.5 text-slate-200 text-sm shadow-xl">
-                                                        <div className="font-bold text-white">{d.name}</div>
+                                                        <div className="font-semibold text-white">{d.name}</div>
                                                         <div className="text-slate-400 dark:text-white/40">{d.dateFormatted} · {d.km.toFixed(1)}km total</div>
-                                                        <div className="text-emerald-400 font-bold mt-1">Ritmo @ 150 bpm: {d.pace150Str}/km</div>
+                                                        <div className="text-emerald-400 font-semibold mt-1">Ritmo @ 150 bpm: {d.pace150Str}/km</div>
                                                         <div className="text-rose-400">Datos reales (km 1-6): {Math.round(d.avgEarlyHr)} bpm @ {formatPaceFromSpeed(d.avgEarlySpeed)}/km</div>
                                                         <div className="text-blue-400 text-xs mt-1.5 opacity-70">🔗 Click para ver en Strava</div>
                                                     </div>
@@ -856,8 +848,8 @@ export default function HRAnalysis({ activities }) {
             {/* ===================== DIAGNOSIS TAB ===================== */}
             {activeTab === "diagnosis" && (
                 <div className="space-y-5">
-                    <div className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6">
-                        <h3 className="text-base font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                    <div className="card rounded-lg p-6">
+                        <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
                             <FunnelIcon className="w-5 h-5 text-blue-500" />
                             Hallazgos detectados en tus datos
                         </h3>
@@ -869,7 +861,7 @@ export default function HRAnalysis({ activities }) {
                                     {diagnosis.hrDeviation > 5 ? "🔴" : "🟢"}
                                 </span>
                                 <div>
-                                    <h4 className="font-bold text-slate-900 dark:text-white text-[15px] mb-1">Frecuencia Cardíaca de Ejercicio</h4>
+                                    <h4 className="font-semibold text-slate-900 dark:text-white text-[15px] mb-1">Frecuencia Cardíaca de Ejercicio</h4>
                                     <p className="text-slate-500 dark:text-white/55 text-sm leading-relaxed">
                                         {diagnosis.hrDeviation > 5
                                             ? `Tus rodajes llanos muestran una subida de ${Math.round(diagnosis.hrDeviation)} bpm para el mismo esfuerzo. Este desplazamiento es una señal clara de que tu cuerpo está trabajando más duro por la misma velocidad.`
@@ -885,7 +877,7 @@ export default function HRAnalysis({ activities }) {
                                     {diagnosis.highDrift ? "🟡" : "🟢"}
                                 </span>
                                 <div>
-                                    <h4 className="font-bold text-slate-900 dark:text-white text-[15px] mb-1">Deriva Cardíaca (Intrasalida)</h4>
+                                    <h4 className="font-semibold text-slate-900 dark:text-white text-[15px] mb-1">Deriva Cardíaca (Intrasalida)</h4>
                                     <p className="text-slate-500 dark:text-white/55 text-sm leading-relaxed">
                                         {diagnosis.avgDrift == null
                                             ? "Aún no hay carreras con parciales en el período para medir la deriva."
@@ -903,7 +895,7 @@ export default function HRAnalysis({ activities }) {
                                     {diagnosis.effTrend === "worsening" ? "📉" : diagnosis.effTrend === "improving" ? "📈" : "⚖️"}
                                 </span>
                                 <div>
-                                    <h4 className="font-bold text-slate-900 dark:text-white text-[15px] mb-1">Tendencia de Eficiencia (m/latido)</h4>
+                                    <h4 className="font-semibold text-slate-900 dark:text-white text-[15px] mb-1">Tendencia de Eficiencia (m/latido)</h4>
                                     <p className="text-slate-500 dark:text-white/55 text-sm leading-relaxed">
                                         {diagnosis.effTrend === "worsening"
                                             ? "Tu eficiencia está empeorando: recorres menos metros por latido que hace un mes."
@@ -919,7 +911,7 @@ export default function HRAnalysis({ activities }) {
 
                     {/* Action Items */}
                     <div className="bg-blue-900 text-white rounded-2xl p-6 shadow-xl">
-                        <h3 className="text-base font-bold mb-5 flex items-center gap-2">
+                        <h3 className="text-base font-semibold mb-5 flex items-center gap-2">
                             <ClockIcon className="w-5 h-5 text-blue-300" />
                             Próximos pasos recomendados
                         </h3>
@@ -927,10 +919,10 @@ export default function HRAnalysis({ activities }) {
                         <div className="space-y-4">
                             {nextSteps(diagnosis).map((item, i) => (
                                 <div key={i} className="flex items-start gap-4 p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-colors">
-                                    <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center font-bold text-xs shrink-0">{item.id}</div>
+                                    <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center font-semibold text-xs shrink-0">{item.id}</div>
                                     <div className="flex-1">
                                         <div className="text-[14px] font-medium leading-tight">{item.task}</div>
-                                        <div className="text-label uppercase font-bold text-blue-300 mt-1.5">Prioridad: {item.prio}</div>
+                                        <div className="text-label font-semibold text-blue-300 mt-1.5">Prioridad: {item.prio}</div>
                                     </div>
                                 </div>
                             ))}

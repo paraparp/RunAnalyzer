@@ -33,7 +33,7 @@ const TITLE = { day: 'Hoy compites', eve: 'Mañana compites', week: 'Semana de c
 function Block({ title, children }) {
   return (
     <div className="space-y-1.5">
-      <p className="text-label font-bold uppercase text-white/50">{title}</p>
+      <p className="text-xs font-medium text-white/50">{title}</p>
       {children}
     </div>
   );
@@ -79,16 +79,16 @@ export default function RaceWeekCard({ race, phase, activities, onNavigate }) {
   const when = new Date(`${race.date}T00:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
-    <section aria-label="Semana de carrera" className="dark rounded border border-orange-300/30 bg-[#07090d] bg-gradient-to-br from-orange-400/[0.14] via-white/[0.03] to-teal-400/[0.08] text-white p-4 space-y-4">
+    <section aria-label="Semana de carrera" className="dark rounded-lg border border-[#23252a] bg-[#141516] text-white p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex flex-col items-center justify-center w-14 h-14 rounded bg-orange-300 text-slate-950 tabular-nums">
-            <span className="text-2xl font-black leading-none">{phase.daysLeft === 0 ? '¡Hoy!' : phase.daysLeft}</span>
-            {phase.daysLeft > 0 && <span className="text-label font-bold uppercase">{phase.daysLeft === 1 ? 'día' : 'días'}</span>}
+            <span className="text-2xl font-semibold leading-none">{phase.daysLeft === 0 ? '¡Hoy!' : phase.daysLeft}</span>
+            {phase.daysLeft > 0 && <span className="text-xs font-medium">{phase.daysLeft === 1 ? 'día' : 'días'}</span>}
           </span>
           <div>
-            <p className="text-label font-bold uppercase text-orange-200">{TITLE[phase.phase]}</p>
-            <h2 className="text-lg font-black leading-tight">{race.name}</h2>
+            <p className="text-xs font-medium text-orange-200">{TITLE[phase.phase]}</p>
+            <h2 className="text-lg font-semibold leading-tight">{race.name}</h2>
             <p className="text-xs text-white/60 first-letter:uppercase">{when}{race.startTime ? ` · salida ${race.startTime}` : ''}</p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function RaceWeekCard({ race, phase, activities, onNavigate }) {
         <Block title="Objetivo y ritmo">
           {goalSec ? (
             <div className="text-sm space-y-0.5">
-              <p><span className="text-xl font-black tabular-nums">{formatDuration(goalSec)}</span> <span className="text-white/60">· {pace(goalPace)}/km{race.goalTimeMin == null ? ' (predicción)' : ''}</span></p>
+              <p><span className="text-xl font-semibold tabular-nums">{formatDuration(goalSec)}</span> <span className="text-white/60">· {pace(goalPace)}/km{race.goalTimeMin == null ? ' (predicción)' : ''}</span></p>
               {pacing ? (
                 <p className="text-xs text-white/70">1.ª mitad {pace(pacing.firstHalfPace)}, 2.ª {pace(pacing.secondHalfPace)}. Km más duro: el {pacing.hardest.km} ({pace(pacing.hardest.pace_s)}{pacing.hardest.grade_pct ? `, ${pacing.hardest.grade_pct > 0 ? '+' : ''}${String(pacing.hardest.grade_pct).replace('.', ',')} %` : ''}).</p>
               ) : (
@@ -112,7 +112,7 @@ export default function RaceWeekCard({ race, phase, activities, onNavigate }) {
         <Block title={heat?.source === 'climate' ? 'Clima habitual ese día' : 'Tiempo en la salida'}>
           {heat ? (
             <div className="text-sm space-y-0.5">
-              <p><span className="text-xl font-black tabular-nums">{String(heat.temp_c).replace('.', ',')}°</span> <span className="text-white/60">· {heat.humidity_pct} % hum. · WBGT {String(heat.wbgt_c).replace('.', ',')}</span></p>
+              <p><span className="text-xl font-semibold tabular-nums">{String(heat.temp_c).replace('.', ',')}°</span> <span className="text-white/60">· {heat.humidity_pct} % hum. · WBGT {String(heat.wbgt_c).replace('.', ',')}</span></p>
               <p className={`text-xs ${heat.penalty_pct >= 2 ? 'text-amber-300' : 'text-white/70'}`}>
                 {heat.penalty_pct >= 1
                   ? `El calor cuesta ~${String(heat.penalty_pct).replace('.', ',')} %: objetivo realista ${formatDuration(heat.adjusted_goal_s)}.`

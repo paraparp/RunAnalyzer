@@ -260,18 +260,18 @@ const TrainingPlanner = ({ activities }) => {
             <AIToolHeader title={t('planner.title')} subtitle={t('planner.subtitle')} />
 
             {/* Config Card */}
-            <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-8 border border-slate-100 dark:border-white/10 shadow-sm mb-8">
+            <div className="card rounded-lg p-8 mb-8">
                 <form onSubmit={generateAIPlan} className="space-y-8">
                     {targetRaces.length === 0 ? (
                         <div className="text-center py-10 border-2 border-dashed border-slate-200 dark:border-white/10 rounded-2xl">
                             <FlagIcon className="w-10 h-10 text-blue-400 mx-auto mb-3" />
-                            <h3 className="text-base font-black text-slate-900 dark:text-white mb-1">{t('planner.no_target_title')}</h3>
+                            <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1">{t('planner.no_target_title')}</h3>
                             <p className="text-slate-500 dark:text-white/55 text-sm font-medium max-w-sm mx-auto">{t('planner.no_target_desc')}</p>
                         </div>
                     ) : (
                         <>
                             <div>
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-2">{t('planner.target_race')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 mb-2">{t('planner.target_race')}</label>
                                 <Select value={selectedRaceId} onValueChange={setSelectedRaceId} enableClear={false}>
                                     {targetRaces.map(r => (
                                         <SelectItem key={r.id} value={r.id}>
@@ -287,28 +287,28 @@ const TrainingPlanner = ({ activities }) => {
                             {/* Objetivo derivado de la carrera seleccionada */}
                             <div className="grid grid-cols-3 gap-2 sm:gap-3">
                                 <div className="bg-slate-50 dark:bg-white/[0.04] rounded-xl p-2 sm:p-3 border border-slate-100 dark:border-white/10 text-center">
-                                    <p className="text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-1">{t('planner.goal_dist')}</p>
-                                    <p className="text-sm font-black text-slate-900 dark:text-white">{t(`planner.distances.${goalDist}`)}</p>
+                                    <p className="text-label font-semibold text-slate-500 dark:text-white/55 mb-1">{t('planner.goal_dist')}</p>
+                                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{t(`planner.distances.${goalDist}`)}</p>
                                 </div>
                                 <div className="bg-slate-50 dark:bg-white/[0.04] rounded-xl p-3 border border-slate-100 dark:border-white/10 text-center">
-                                    <p className="text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-1">{t('targets.goal_time')}</p>
-                                    <p className="text-sm font-black text-slate-900 dark:text-white">{selectedRace?.goalTimeMin != null ? formatMinutes(selectedRace.goalTimeMin) : '—'}</p>
+                                    <p className="text-label font-semibold text-slate-500 dark:text-white/55 mb-1">{t('targets.goal_time')}</p>
+                                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{selectedRace?.goalTimeMin != null ? formatMinutes(selectedRace.goalTimeMin) : '—'}</p>
                                 </div>
                                 <div className="bg-slate-50 dark:bg-white/[0.04] rounded-xl p-3 border border-slate-100 dark:border-white/10 text-center">
-                                    <p className="text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-1">{t('planner.weeks')}</p>
-                                    <p className="text-sm font-black text-slate-900 dark:text-white">{weeks} {t('planner.weeks_unit')}</p>
+                                    <p className="text-label font-semibold text-slate-500 dark:text-white/55 mb-1">{t('planner.weeks')}</p>
+                                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{weeks} {t('planner.weeks_unit')}</p>
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-3">{t('planner.days')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 mb-3">{t('planner.days')}</label>
                                 <div className="flex flex-wrap gap-2">
                                     {['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do'].map(day => (
                                         <button
                                             key={day}
                                             type="button"
                                             onClick={() => setSelectedDays(prev => prev.includes(day) ? prev.filter(d => d !== day) : [...prev, day])}
-                                            className={`px-5 py-2.5 text-xs font-black transition-all rounded-xl border-2 ${selectedDays.includes(day) ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 border-blue-600 text-white shadow-lg scale-105' : 'bg-slate-50 dark:bg-white/[0.04] border-slate-100 dark:border-white/10 text-slate-500 dark:text-white/55 hover:bg-slate-100 dark:hover:bg-white/[0.05]'}`}
+                                            className={`px-5 py-2.5 text-xs font-semibold transition-colors rounded-md border ${selectedDays.includes(day) ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 border-transparent' : 'bg-slate-50 dark:bg-white/[0.04] border-slate-100 dark:border-white/10 text-slate-500 dark:text-white/55 hover:bg-slate-100 dark:hover:bg-white/[0.05]'}`}
                                         >
                                             {day}
                                         </button>
@@ -321,7 +321,7 @@ const TrainingPlanner = ({ activities }) => {
                     <button
                         disabled={loading || targetRaces.length === 0 || racePassed}
                         type="submit"
-                        className={`w-full py-4 rounded-2xl font-black uppercase tracking-widest text-sm transition-all shadow-xl ${loading || racePassed || targetRaces.length === 0 ? 'bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-white/40 cursor-not-allowed' : 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-white/90 active:scale-[0.98]'}`}
+                        className={`w-full py-4 rounded-2xl font-semibold   text-sm transition-all shadow-xl ${loading || racePassed || targetRaces.length === 0 ? 'bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-white/40 cursor-not-allowed' : 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-white/90 active:scale-[0.98]'}`}
                     >
                         {loading ? t('planner.analyzing') : t('planner.generate_btn')}
                     </button>
@@ -334,21 +334,21 @@ const TrainingPlanner = ({ activities }) => {
 
             {plan && (
                 <div className="space-y-8 fade-in">
-                    <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-8 border border-slate-200 dark:border-white/10 shadow-sm">
+                    <div className="card rounded-lg p-8">
                         <div className="flex flex-col lg:flex-row gap-8">
                             <div className="flex-1">
-                                <span className="uppercase text-label font-bold text-slate-500 dark:text-white/55 mb-3 block">{t('planner.analysis_title')}</span>
-                                <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-tight mb-4">{plan.weekly_summary}</h1>
+                                <span className=" text-label font-semibold text-slate-500 dark:text-white/55 mb-3 block">{t('planner.analysis_title')}</span>
+                                <h1 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight leading-tight mb-4">{plan.weekly_summary}</h1>
                                 <p className="text-lg text-slate-600 dark:text-white/75 italic border-l border-slate-200 dark:border-white/10 pl-4">{plan.analysis}</p>
                             </div>
                             <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 w-full lg:w-64">
                                 <div className="bg-slate-50 dark:bg-white/[0.04] p-4 rounded-xl border border-slate-100 dark:border-white/10 text-center">
-                                    <p className="text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-1">{t('planner.vol')}</p>
-                                    <p className="text-2xl font-black text-teal-700 dark:text-teal-300">{plan.stats.total_dist_km} km</p>
+                                    <p className="text-label font-semibold text-slate-500 dark:text-white/55 mb-1">{t('planner.vol')}</p>
+                                    <p className="text-2xl font-semibold text-teal-700 dark:text-teal-300">{plan.stats.total_dist_km} km</p>
                                 </div>
                                 <div className="bg-slate-50 dark:bg-white/[0.04] p-4 rounded-xl border border-slate-100 dark:border-white/10 text-center">
-                                    <p className="text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-1">{t('planner.time')}</p>
-                                    <p className="text-2xl font-black text-teal-700 dark:text-teal-300">{Math.floor(plan.stats.total_time_min / 60)}h {plan.stats.total_time_min % 60}m</p>
+                                    <p className="text-label font-semibold text-slate-500 dark:text-white/55 mb-1">{t('planner.time')}</p>
+                                    <p className="text-2xl font-semibold text-teal-700 dark:text-teal-300">{Math.floor(plan.stats.total_time_min / 60)}h {plan.stats.total_time_min % 60}m</p>
                                 </div>
                             </div>
                         </div>
@@ -361,7 +361,7 @@ const TrainingPlanner = ({ activities }) => {
                                 ].map(t => (
                                     <div key={t.z} className="flex items-center gap-2 px-3 py-1 bg-slate-50 dark:bg-white/[0.04] rounded-lg border border-slate-100 dark:border-white/10">
                                         <div className={`w-2 h-2 rounded-full ${t.c}`} />
-                                        <span className="text-xs font-black text-slate-600 dark:text-white/75">{t.z}: {t.v}%</span>
+                                        <span className="text-xs font-semibold text-slate-600 dark:text-white/75">{t.z}: {t.v}%</span>
                                     </div>
                                 ))}
                             </div>
@@ -372,13 +372,13 @@ const TrainingPlanner = ({ activities }) => {
                                         onClick={() => sendToGarmin(sendableIndexes, 'week')}
                                         disabled={pushingKey !== null}
                                         title={t('planner.garmin.hint')}
-                                        className="inline-flex items-center gap-2 px-6 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                                        className="inline-flex items-center gap-2 px-6 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                                     >
                                         <PaperAirplaneIcon className="w-4 h-4" />
                                         {pushingKey === 'week' ? t('planner.garmin.pushing') : t('planner.garmin.push_week')}
                                     </button>
                                 )}
-                                <button onClick={() => exportToPDF(plan)} className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all">
+                                <button onClick={() => exportToPDF(plan)} className="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-all">
                                     {t('planner.export_pdf')}
                                 </button>
                             </div>
@@ -395,14 +395,14 @@ const TrainingPlanner = ({ activities }) => {
                         <div className="bg-amber-50 dark:bg-amber-400/10 border border-amber-100 dark:border-amber-300/25 rounded-2xl p-5 flex items-start gap-3">
                             <HandRaisedIcon className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                             <div>
-                                <p className="text-label font-bold text-amber-500 uppercase mb-1">VFC / Readiness</p>
+                                <p className="text-label font-semibold text-amber-500 mb-1">VFC / Readiness</p>
                                 <p className="text-sm font-semibold text-amber-800 dark:text-amber-200 leading-relaxed">{plan.hrv_guidance}</p>
                             </div>
                         </div>
                     )}
 
                     <div className="space-y-4">
-                        <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight flex items-center gap-3">
+                        <h2 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
                             Calendario Semanal
                             <div className="flex-1 h-px bg-slate-100 dark:bg-white/[0.04]" />
                         </h2>
@@ -417,12 +417,12 @@ const TrainingPlanner = ({ activities }) => {
                                 <div key={idx} className={`bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-100 dark:border-white/10 p-6 shadow-sm transition-all hover:shadow-md ${type.includes('descanso') ? 'opacity-60' : ''}`}>
                                     <div className="flex justify-between items-center mb-4">
                                         <div className="flex items-center gap-4">
-                                            <div className="bg-slate-900 text-white px-3 py-1 rounded-lg text-xs font-black">{day.day}</div>
-                                            <div className={`px-2 py-0.5 rounded-full text-label font-bold uppercase ${color}`}>{day.type}</div>
+                                            <div className="bg-slate-900 text-white px-3 py-1 rounded-lg text-xs font-semibold">{day.day}</div>
+                                            <div className={`px-2 py-0.5 rounded-full text-xs font-medium ${color}`}>{day.type}</div>
                                         </div>
                                         {day.daily_stats && (
                                             <div className="text-right">
-                                                <p className="text-sm font-black text-slate-900 dark:text-white">{day.daily_stats.dist} · {day.daily_stats.time}</p>
+                                                <p className="text-sm font-semibold text-slate-900 dark:text-white">{day.daily_stats.dist} · {day.daily_stats.time}</p>
                                             </div>
                                         )}
                                     </div>
@@ -430,7 +430,7 @@ const TrainingPlanner = ({ activities }) => {
                                     
                                     {day.structured_workout && day.structured_workout.length > 0 && (
                                         <div className="bg-slate-50 dark:bg-white/[0.04] rounded-2xl p-6 border border-slate-100 dark:border-white/10 overflow-hidden relative">
-                                            <div className="flex items-center gap-2 mb-6 text-label font-bold text-slate-500 dark:text-white/55 uppercase">
+                                            <div className="flex items-center gap-2 mb-6 text-label font-semibold text-slate-500 dark:text-white/55 ">
                                                 <CpuChipIcon className="w-4 h-4" />
                                                 {t('planner.structure')}
                                             </div>
@@ -444,22 +444,22 @@ const TrainingPlanner = ({ activities }) => {
                                                     return (
                                                         <div key={sIdx} className="relative pl-10 pb-6 last:pb-0">
                                                             <div className={`absolute left-[13px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-white ring-2 ring-slate-100 dark:ring-white/10 z-10 ${dotColor}`} />
-                                                            <div className="bg-white dark:bg-white/[0.03] rounded-xl p-4 border border-slate-100 dark:border-white/10">
+                                                            <div className="card rounded-lg p-4">
                                                                 <div className="flex justify-between items-start mb-1">
                                                                     <div className="flex items-center gap-2">
-                                                                        <span className="font-black text-slate-900 dark:text-white text-sm tracking-tight">{step.phase}</span>
-                                                                        <span className={`text-xs font-black px-1.5 py-0.5 rounded ${dotColor} bg-opacity-10 ${dotColor.replace('bg-', 'text-')}`}>Z{step.intensity}</span>
+                                                                        <span className="font-semibold text-slate-900 dark:text-white text-sm tracking-tight">{step.phase}</span>
+                                                                        <span className={`text-xs font-semibold px-1.5 py-0.5 rounded ${dotColor} bg-opacity-10 ${dotColor.replace('bg-', 'text-')}`}>Z{step.intensity}</span>
                                                                     </div>
-                                                                    <div className="flex items-center gap-1 text-slate-500 dark:text-white/55 font-black text-xs tabular-nums">
+                                                                    <div className="flex items-center gap-1 text-slate-500 dark:text-white/55 font-semibold text-xs tabular-nums">
                                                                         <ClockIcon className="w-3.5 h-3.5 opacity-50" />
                                                                         {step.reps > 1 ? `${step.reps} × ${step.duration_min}′` : `${step.duration_min}m`}
                                                                     </div>
                                                                 </div>
                                                                 {(step.pace || step.hr || (step.reps > 1 && step.recovery)) && (
                                                                     <div className="flex flex-wrap gap-1.5 mb-2 mt-1.5">
-                                                                        {step.pace && <span className="text-xs font-black px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-white/75 tabular-nums">{step.pace}</span>}
-                                                                        {step.hr && <span className="text-xs font-black px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-400/10 text-rose-600 dark:text-rose-300 tabular-nums">{step.hr} ppm</span>}
-                                                                        {step.reps > 1 && step.recovery && <span className="text-xs font-black px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300">rec. {step.recovery}</span>}
+                                                                        {step.pace && <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-white/75 tabular-nums">{step.pace}</span>}
+                                                                        {step.hr && <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-400/10 text-rose-600 dark:text-rose-300 tabular-nums">{step.hr} ppm</span>}
+                                                                        {step.reps > 1 && step.recovery && <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300">rec. {step.recovery}</span>}
                                                                     </div>
                                                                 )}
                                                                 <p className="text-xs text-slate-500 dark:text-white/55 font-medium leading-relaxed">{step.description}</p>
@@ -475,14 +475,14 @@ const TrainingPlanner = ({ activities }) => {
                                         <div className="mt-4 flex items-center justify-end gap-3">
                                             {(() => {
                                                 const st = pushStatus(pushResults[idx]);
-                                                return st ? <span className={`text-xs font-black ${st.tone}`}>{st.text}</span> : null;
+                                                return st ? <span className={`text-xs font-semibold ${st.tone}`}>{st.text}</span> : null;
                                             })()}
                                             <button
                                                 type="button"
                                                 onClick={() => sendToGarmin([idx], idx)}
                                                 disabled={pushingKey !== null}
                                                 title={t('planner.garmin.hint')}
-                                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-label font-bold uppercase border-2 border-slate-100 dark:border-white/10 text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium border-2 border-slate-100 dark:border-white/10 text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                                             >
                                                 <PaperAirplaneIcon className="w-3.5 h-3.5" />
                                                 {pushingKey === idx ? t('planner.garmin.pushing') : t('planner.garmin.push_day')}
@@ -497,11 +497,11 @@ const TrainingPlanner = ({ activities }) => {
             )}
 
             {!plan && !loading && (
-                <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-16 border border-slate-100 dark:border-white/10 shadow-sm text-center">
+                <div className="card rounded-lg p-16 text-center">
                     <div className="w-20 h-20 bg-teal-50 dark:bg-teal-400/10 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
                         <SparklesIcon className="w-10 h-10" />
                     </div>
-                    <h3 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight mb-2">{t('planner.empty_state_title')}</h3>
+                    <h3 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight mb-2">{t('planner.empty_state_title')}</h3>
                     <p className="text-slate-500 dark:text-white/55 font-medium max-w-sm mx-auto">{t('planner.empty_state_desc')}</p>
                 </div>
             )}

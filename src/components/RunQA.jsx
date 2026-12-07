@@ -421,11 +421,11 @@ const RunQA = ({ activities, viewContext = null }) => {
         <ChatAskContext.Provider value={ask}>
             {/* data-esc-owner: en pantalla completa Escape es de este componente, no del panel que lo aloja. */}
             <div data-esc-owner={fullscreen ? '' : undefined} className={fullscreen
-                ? 'fixed inset-0 z-50 bg-[#f4f6fb] dark:bg-[#07090d] p-0 sm:p-4 flex flex-col overflow-hidden'
+                ? 'fixed inset-0 z-50 bg-[#f4f6fb] dark:bg-[#08090a] p-0 sm:p-4 flex flex-col overflow-hidden'
                 : 'flex flex-col flex-1 min-h-0'}>
-                <section {...dragProps} className="relative flex flex-col flex-1 min-h-[60dvh] lg:min-h-0 overflow-hidden bg-white dark:bg-[#0c0e12] ring-1 ring-slate-200 dark:ring-white/10 sm:rounded-xl shadow-sm">
+                <section {...dragProps} className="relative flex flex-col flex-1 min-h-[60dvh] lg:min-h-0 overflow-hidden bg-white dark:bg-[#0f1011] ring-1 ring-slate-200 dark:ring-white/10 sm:rounded-xl shadow-sm">
                     {dragging && (
-                        <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/85 dark:bg-[#0c0e12]/85 border-2 border-dashed border-teal-600/60 dark:border-teal-300/50 sm:rounded-xl pointer-events-none">
+                        <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/85 dark:bg-[#0f1011]/85 border-2 border-dashed border-teal-600/60 dark:border-teal-300/50 sm:rounded-xl pointer-events-none">
                             <p className="inline-flex items-center gap-2 text-sm font-semibold text-teal-800 dark:text-teal-200"><PhotoIcon className="w-5 h-5" /> Suelta aquí tus capturas</p>
                         </div>
                     )}
@@ -433,7 +433,7 @@ const RunQA = ({ activities, viewContext = null }) => {
                     <header className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-white/10 shrink-0">
                         <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 min-w-0">
-                                <h2 className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">Analista de entrenamiento</h2>
+                                <h2 className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-white leading-tight truncate">Analista de entrenamiento</h2>
                                 {mainRace && mainDays >= 0 && (
                                     <span title={`${mainRace.name} · ${mainRace.date}`} className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums text-teal-800 dark:text-teal-200 bg-teal-50 dark:bg-teal-400/10 ring-1 ring-teal-600/20 dark:ring-teal-300/20 shrink-0 truncate max-w-[22rem]">
                                         {shortRaceName(mainRace.name)} · {mainDays === 0 ? 'hoy' : mainDays === 1 ? 'mañana' : `${mainDays} días`}{mainRace.goalTimeMin ? ` · objetivo ${formatMinutes(mainRace.goalTimeMin)}` : ''}
@@ -467,7 +467,7 @@ const RunQA = ({ activities, viewContext = null }) => {
                                 <p className="px-4 py-4 text-sm text-slate-500 dark:text-white/55">Aún no hay conversaciones en los últimos {HISTORY_DAYS} días.</p>
                             ) : Object.entries(historyGroups).map(([label, items]) => (
                                 <div key={label} className="px-2 py-2">
-                                    <p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-white/55">{label}</p>
+                                    <p className="px-2 pb-1 text-[11px] font-semibold tracking-[0.06em] text-slate-500 dark:text-white/55">{label}</p>
                                     <ul>
                                         {items.map(c => (
                                             <li key={c.id} className="group/item flex items-center gap-1">
@@ -522,7 +522,7 @@ const RunQA = ({ activities, viewContext = null }) => {
                         <div className={`mx-auto w-full ${column} px-4 sm:px-6 py-5 sm:py-6`}>
                             {empty ? (
                                 <div className="flex flex-col justify-center min-h-full py-6 sm:py-10">
-                                    <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">¿Qué quieres analizar?</h3>
+                                    <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">¿Qué quieres analizar?</h3>
                                     <p className="mt-1.5 text-sm text-slate-500 dark:text-white/55 max-w-lg">
                                         Respuestas con cifras, tablas y gráficos a partir de todo tu historial de entrenamiento y salud.
                                     </p>

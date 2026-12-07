@@ -22,23 +22,23 @@ function Card({ cardRef, activity, polyline, dateLabel, verdict }) {
     <div
       ref={cardRef}
       style={{ fontFamily: FONT, width: 540, height: 675 }}
-      className="relative overflow-hidden flex flex-col p-8 text-white bg-[#07090d] bg-gradient-to-br from-teal-400/25 via-[#07090d] to-orange-400/20"
+      className="relative overflow-hidden flex flex-col p-8 text-white bg-[#08090a] bg-gradient-to-br from-teal-400/25 via-[#08090a] to-orange-400/20"
     >
-      <p className="text-xs font-bold uppercase tracking-widest text-teal-300 first-letter:uppercase">{dateLabel}</p>
-      <h2 className="mt-1 text-3xl font-black leading-tight line-clamp-2">{activity.name}</h2>
+      <p className="text-xs font-semibold text-teal-300 first-letter:uppercase">{dateLabel}</p>
+      <h2 className="mt-1 text-3xl font-semibold leading-tight line-clamp-2">{activity.name}</h2>
       <div className="flex-1 flex items-center justify-center py-4">
         <RouteShape encoded={polyline} className="w-72 h-72 !bg-white/[0.04]" />
       </div>
       <div className="grid grid-cols-3 gap-x-4 gap-y-3">
         {stats.map(([label, value, unit]) => (
           <div key={label}>
-            <p className="text-[11px] font-bold uppercase text-white/50">{label}</p>
-            <p className="text-2xl font-black tabular-nums leading-tight">{value}<span className="text-sm font-semibold text-white/60 ml-1">{unit}</span></p>
+            <p className="text-[11px] font-semibold text-white/50">{label}</p>
+            <p className="text-2xl font-semibold tabular-nums leading-tight">{value}<span className="text-sm font-semibold text-white/60 ml-1">{unit}</span></p>
           </div>
         ))}
       </div>
       {verdict && <p className="mt-4 text-sm leading-snug text-white/80 line-clamp-3">{verdict}</p>}
-      <p className="mt-4 text-xs font-bold text-white/40">RunAnalyzer</p>
+      <p className="mt-4 text-xs font-semibold text-white/40">RunAnalyzer</p>
     </div>
   );
 }
@@ -77,7 +77,7 @@ export default function ShareCardButton({ activity, polyline, dateLabel, verdict
               <Card cardRef={cardRef} activity={activity} polyline={polyline} dateLabel={dateLabel} verdict={verdict} />
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={share} disabled={busy} className="inline-flex items-center gap-1.5 h-9 px-4 rounded bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-bold disabled:opacity-50 cursor-pointer">
+              <button type="button" onClick={share} disabled={busy} className="inline-flex items-center gap-1.5 h-9 px-4 rounded bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-semibold disabled:opacity-50 cursor-pointer">
                 {navigator.canShare ? <ShareIcon className="w-4 h-4" /> : <ArrowDownTrayIcon className="w-4 h-4" />}
                 {busy ? 'Generando…' : navigator.canShare ? 'Compartir imagen' : 'Descargar imagen'}
               </button>

@@ -39,11 +39,11 @@ const Reveal = ({ children, delay = 0, className = '' }) => (
 
 const SectionHeading = ({ eyebrow, title, subtitle, align = 'center' }) => (
     <Reveal className={`mb-14 ${align === 'center' ? 'text-center mx-auto' : ''} max-w-3xl`}>
-        <p className="inline-flex items-center gap-2 text-teal-300 text-xs font-bold uppercase tracking-[0.25em] mb-5">
+        <p className="inline-flex items-center gap-2 text-teal-300 text-xs font-semibold tracking-[0.25em] mb-5">
             <span className="w-6 h-px bg-teal-300/60" />
             {eyebrow}
         </p>
-        <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-white leading-[0.95] mb-5">
+        <h2 className="text-4xl md:text-6xl font-semibold tracking-tighter text-white leading-[0.95] mb-5">
             {title}
         </h2>
         {subtitle && <p className="text-white/55 text-lg leading-relaxed">{subtitle}</p>}
@@ -69,8 +69,8 @@ const Sparkline = () => (
 
 const HeroMetric = ({ label, value, unit, accent }) => (
     <div className="px-4 py-3">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-white/50 font-semibold mb-1">{label}</p>
-        <p className="text-2xl font-black tabular-nums text-white">
+        <p className="text-[10px] tracking-[0.2em] text-white/50 font-semibold mb-1">{label}</p>
+        <p className="text-2xl font-semibold tabular-nums text-white">
             {value}<span className={`text-sm font-semibold ml-0.5 ${accent}`}>{unit}</span>
         </p>
     </div>
@@ -79,11 +79,10 @@ const HeroMetric = ({ label, value, unit, accent }) => (
 const BentoCard = ({ icon: Icon, title, description, className = '', glow = 'teal', children, delay = 0 }) => (
     <Reveal delay={delay} className={className}>
         <div className="group relative h-full overflow-hidden rounded-md border border-white/10 bg-white/[0.03] p-7 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.05]">
-            <div className={`pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${glow === 'teal' ? 'bg-teal-400/20' : 'bg-orange-400/20'}`} />
             <div className={`relative w-11 h-11 rounded-sm flex items-center justify-center mb-6 ring-1 ${glow === 'teal' ? 'bg-teal-400/10 ring-teal-300/30 text-teal-300' : 'bg-orange-400/10 ring-orange-300/30 text-orange-300'}`}>
                 <Icon className="w-5 h-5" />
             </div>
-            <h3 className="relative text-xl font-bold text-white mb-2 tracking-tight">{title}</h3>
+            <h3 className="relative text-xl font-semibold text-white mb-2 tracking-tight">{title}</h3>
             <p className="relative text-white/55 text-sm leading-relaxed">{description}</p>
             {children}
         </div>
@@ -95,11 +94,11 @@ const TestimonialCard = ({ quote, name, role, delay = 0 }) => (
         <figure className="h-full rounded-md border border-white/10 bg-white/[0.03] p-7 flex flex-col justify-between">
             <blockquote className="text-white/80 text-base leading-relaxed mb-6">“{quote}”</blockquote>
             <figcaption className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-sm bg-gradient-to-br from-teal-400 to-orange-400 flex items-center justify-center">
-                    <span className="text-slate-950 font-black text-xs">{name.substring(0, 2).toUpperCase()}</span>
+                <div className="w-10 h-10 rounded-md bg-brand-300 flex items-center justify-center">
+                    <span className="text-slate-950 font-semibold text-xs">{name.substring(0, 2).toUpperCase()}</span>
                 </div>
                 <div>
-                    <p className="text-white font-bold text-sm">{name}</p>
+                    <p className="text-white font-semibold text-sm">{name}</p>
                     <p className="text-white/45 text-xs">{role}</p>
                 </div>
             </figcaption>
@@ -156,7 +155,7 @@ const LandingPage = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-[#07090d] text-white overflow-x-hidden antialiased selection:bg-teal-300/30">
+        <div className="min-h-screen bg-[#08090a] text-white overflow-x-hidden antialiased selection:bg-teal-300/30">
             <style>{`
                 @keyframes ra-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
                 .ra-marquee { animation: ra-marquee 40s linear infinite; }
@@ -170,13 +169,13 @@ const LandingPage = () => {
                 initial={{ y: -40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 ${scrolled ? 'bg-[#07090d]/70 backdrop-blur-xl border-b border-white/10' : 'bg-transparent border-b border-transparent'}`}
+                className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 ${scrolled ? 'bg-[#08090a]/70 backdrop-blur-xl border-b border-white/10' : 'bg-transparent border-b border-transparent'}`}
             >
                 <div className="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
                     <div className="flex items-center gap-3">
                         <Logo className="w-8 h-8 rounded-sm ring-1 ring-white/20" />
-                        <span className="font-black text-lg tracking-tighter">RunAnalyzer</span>
-                        <span className="px-2 py-0.5 rounded-sm bg-teal-300/10 ring-1 ring-teal-300/30 text-teal-200 text-[10px] font-bold uppercase tracking-wider">
+                        <span className="font-semibold text-lg tracking-tighter">RunAnalyzer</span>
+                        <span className="px-2 py-0.5 rounded-sm bg-teal-300/10 ring-1 ring-teal-300/30 text-teal-200 text-[10px] font-semibold">
                             Beta
                         </span>
                     </div>
@@ -186,13 +185,13 @@ const LandingPage = () => {
                         </a>
                         <button
                             onClick={changeLanguage}
-                            className="px-3 py-1.5 rounded-sm border border-white/20 text-white/80 text-xs font-bold uppercase hover:bg-white/10 transition-colors"
+                            className="px-3 py-1.5 rounded-sm border border-white/20 text-white/80 text-xs font-semibold hover:bg-white/10 transition-colors"
                         >
                             {lang.startsWith('en') ? 'ES' : 'EN'}
                         </button>
                         <button
                             onClick={handleGoogleLogin}
-                            className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-sm bg-white text-slate-950 text-xs font-bold hover:bg-teal-100 transition-colors"
+                            className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-sm bg-white text-slate-950 text-xs font-semibold hover:bg-teal-100 transition-colors"
                         >
                             <GoogleIcon className="w-4 h-4" />
                             {t('landing.get_started_short', 'Start')}
@@ -219,7 +218,7 @@ const LandingPage = () => {
                 {/* Overlays: keep the image vivid, only darken where text sits */}
                 <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-transparent h-1/2" />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#07090d] via-[#07090d]/60 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#08090a] via-[#08090a]/60 to-transparent" />
                 <div className="absolute inset-0 ra-grain opacity-[0.07] mix-blend-overlay pointer-events-none" />
 
                 <motion.div
@@ -232,11 +231,11 @@ const LandingPage = () => {
                         transition={{ delay: 0.4, duration: 0.6 }}
                         className="inline-flex self-start items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/20 text-xs font-semibold mb-8"
                     >
-                        <span className="px-2 py-0.5 rounded-sm bg-teal-300 text-slate-950 text-[10px] font-black uppercase">IA</span>
+                        <span className="px-2 py-0.5 rounded-sm bg-teal-300 text-slate-950 text-[10px] font-semibold ">IA</span>
                         <span className="text-white/90">{tx(lang, 'AI-powered running analytics', 'Analítica de running con IA')}</span>
                     </motion.div>
 
-                    <h1 className="font-black tracking-[-0.045em] leading-[0.85] text-[clamp(3.5rem,11vw,10rem)] mb-8">
+                    <h1 className="font-semibold tracking-[-0.045em] leading-[0.85] text-[clamp(3.5rem,11vw,10rem)] mb-8">
                         <motion.span
                             className="block text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.35)]"
                             initial={{ opacity: 0, y: 60 }}
@@ -275,7 +274,7 @@ const LandingPage = () => {
                     >
                         <button
                             onClick={handleGoogleLogin}
-                            className="group flex items-center justify-center gap-3 px-7 py-4 rounded-sm bg-white text-slate-950 font-bold text-sm shadow-[0_10px_40px_-10px_rgba(94,234,212,0.6)] hover:shadow-[0_10px_50px_-5px_rgba(94,234,212,0.8)] transition-all"
+                            className="group flex items-center justify-center gap-3 px-7 py-4 rounded-sm bg-white text-slate-950 font-semibold text-sm shadow-[0_10px_40px_-10px_rgba(94,234,212,0.6)] hover:shadow-[0_10px_50px_-5px_rgba(94,234,212,0.8)] transition-all"
                         >
                             <GoogleIcon />
                             {t('landing.continue_with_google', 'Continuar con Google')}
@@ -283,7 +282,7 @@ const LandingPage = () => {
                         </button>
                         <a
                             href="#features"
-                            className="flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/25 text-white font-bold text-sm hover:bg-white/20 transition-colors"
+                            className="flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/25 text-white font-semibold text-sm hover:bg-white/20 transition-colors"
                         >
                             {tx(lang, 'Discover more', 'Descubrir más')}
                         </a>
@@ -299,7 +298,7 @@ const LandingPage = () => {
                 >
                     <div className="rounded-md bg-black/30 backdrop-blur-2xl ring-1 ring-white/15 shadow-2xl overflow-hidden">
                         <div className="flex items-center justify-between px-5 pt-4">
-                            <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">
+                            <span className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-white/70">
                                 <span className="relative flex w-2 h-2">
                                     <span className="absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-75 animate-ping" />
                                     <span className="relative inline-flex w-2 h-2 rounded-full bg-teal-300" />
@@ -314,9 +313,9 @@ const LandingPage = () => {
                             <HeroMetric label="VO2max" value="54" unit="" accent="" />
                         </div>
                         <div className="px-5 pb-4">
-                            <div className="flex justify-between text-[10px] uppercase tracking-[0.2em] text-white/40 mb-1">
+                            <div className="flex justify-between text-[10px] tracking-[0.2em] text-white/40 mb-1">
                                 <span>{tx(lang, 'Fitness · 8 weeks', 'Forma · 8 semanas')}</span>
-                                <span className="text-teal-300 font-bold">+12%</span>
+                                <span className="text-teal-300 font-semibold">+12%</span>
                             </div>
                             <Sparkline />
                         </div>
@@ -337,8 +336,8 @@ const LandingPage = () => {
 
             {/* ==================== TOOLS MARQUEE ==================== */}
             <section className="relative py-10 border-y border-white/5 overflow-hidden">
-                <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#07090d] to-transparent z-10" />
-                <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#07090d] to-transparent z-10" />
+                <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#08090a] to-transparent z-10" />
+                <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#08090a] to-transparent z-10" />
                 <div className="flex w-max ra-marquee gap-3">
                     {[...tools, ...tools].map((tool, i) => (
                         <div key={i} className="flex items-center gap-2.5 px-5 py-2.5 rounded-sm border border-white/10 bg-white/[0.03] whitespace-nowrap">
@@ -376,8 +375,8 @@ const LandingPage = () => {
                             <div className="relative mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
                                 {[['5K', '21:48'], ['10K', '45:30'], ['21K', '1:41:12'], ['42K', '3:32:40']].map(([d, time]) => (
                                     <div key={d} className="rounded-sm bg-white/[0.04] ring-1 ring-white/10 px-4 py-3">
-                                        <p className="text-[10px] font-bold tracking-[0.2em] text-white/40">{d}</p>
-                                        <p className="text-xl font-black tabular-nums text-white">{time}</p>
+                                        <p className="text-[10px] font-semibold tracking-[0.2em] text-white/40">{d}</p>
+                                        <p className="text-xl font-semibold tabular-nums text-white">{time}</p>
                                     </div>
                                 ))}
                             </div>
@@ -445,11 +444,11 @@ const LandingPage = () => {
 
                             <div className="relative w-full p-8 md:p-14 grid lg:grid-cols-2 gap-10 items-end">
                                 <div>
-                                    <p className="inline-flex items-center gap-2 text-orange-300 text-xs font-bold uppercase tracking-[0.25em] mb-5">
+                                    <p className="inline-flex items-center gap-2 text-orange-300 text-xs font-semibold tracking-[0.25em] mb-5">
                                         <MapIcon className="w-4 h-4" />
                                         {tx(lang, 'Your running journey', 'Tu viaje corriendo')}
                                     </p>
-                                    <h2 className="text-4xl md:text-6xl font-black tracking-tighter leading-[0.95] mb-5">
+                                    <h2 className="text-4xl md:text-6xl font-semibold tracking-tighter leading-[0.95] mb-5">
                                         {tx(lang, 'Every kilometre,', 'Cada kilómetro,')}<br />
                                         <span className={ACCENT_TEXT}>{tx(lang, 'mapped.', 'mapeado.')}</span>
                                     </h2>
@@ -467,8 +466,8 @@ const LandingPage = () => {
                                         ['+85%', tx(lang, 'progress', 'progreso')],
                                     ].map(([v, l]) => (
                                         <div key={l} className="rounded-sm bg-white/10 backdrop-blur-xl ring-1 ring-white/15 p-4">
-                                            <p className="text-2xl md:text-3xl font-black tabular-nums">{v}</p>
-                                            <p className="text-[10px] uppercase tracking-[0.2em] text-white/55 mt-1">{l}</p>
+                                            <p className="text-2xl md:text-3xl font-semibold tabular-nums">{v}</p>
+                                            <p className="text-[10px] tracking-[0.2em] text-white/55 mt-1">{l}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -487,10 +486,10 @@ const LandingPage = () => {
                         ['∞', t('landing.stats.activities', 'Strava Activities'), ArrowTrendingUpIcon],
                         ['VO2', t('landing.stats.vo2', 'VO2max Tracker'), HeartIcon],
                     ].map(([v, l, Icon], i) => (
-                        <Reveal key={i} delay={i * 0.05} className="bg-[#07090d] p-8">
+                        <Reveal key={i} delay={i * 0.05} className="bg-[#08090a] p-8">
                             <Icon className="w-5 h-5 text-teal-300 mb-4" />
-                            <p className="text-4xl md:text-5xl font-black tracking-tight">{v}</p>
-                            <p className="text-white/50 text-xs font-semibold uppercase tracking-[0.2em] mt-2">{l}</p>
+                            <p className="text-4xl md:text-5xl font-semibold tracking-tight">{v}</p>
+                            <p className="text-white/50 text-xs font-semibold tracking-[0.2em] mt-2">{l}</p>
                         </Reveal>
                     ))}
                 </div>
@@ -551,13 +550,13 @@ const LandingPage = () => {
                     loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover object-[85%_45%]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#07090d] via-black/40 to-[#07090d]" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#08090a] via-black/40 to-[#08090a]" />
                 <div className="relative max-w-4xl mx-auto px-6 py-40 text-center">
                     <Reveal>
-                        <p className="text-orange-200 text-xs font-bold uppercase tracking-[0.3em] mb-6">
+                        <p className="text-orange-200 text-xs font-semibold tracking-[0.3em] mb-6">
                             {tx(lang, 'Your turn', 'Tu turno')}
                         </p>
-                        <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9] mb-6">
+                        <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter leading-[0.9] mb-6">
                             {tx(lang, 'What will your', '¿Cuál será tu')}<br />
                             <span className={ACCENT_TEXT}>{tx(lang, 'running story be?', 'historia corriendo?')}</span>
                         </h2>
@@ -566,7 +565,7 @@ const LandingPage = () => {
                         </p>
                         <button
                             onClick={handleGoogleLogin}
-                            className="group inline-flex items-center gap-3 px-8 py-4 rounded-sm bg-white text-slate-950 font-bold text-sm shadow-[0_10px_50px_-10px_rgba(251,146,60,0.7)] hover:shadow-[0_10px_60px_-5px_rgba(251,146,60,0.9)] transition-all"
+                            className="group inline-flex items-center gap-3 px-8 py-4 rounded-sm bg-white text-slate-950 font-semibold text-sm shadow-[0_10px_50px_-10px_rgba(251,146,60,0.7)] hover:shadow-[0_10px_60px_-5px_rgba(251,146,60,0.9)] transition-all"
                         >
                             <GoogleIcon />
                             {tx(lang, 'Begin your journey', 'Empieza ahora')}
@@ -581,7 +580,7 @@ const LandingPage = () => {
                 <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="flex items-center gap-3">
                         <Logo className="w-8 h-8 rounded-sm" />
-                        <span className="font-black tracking-tighter">RunAnalyzer</span>
+                        <span className="font-semibold tracking-tighter">RunAnalyzer</span>
                         <span className="text-white/40 text-sm hidden sm:inline">· {tx(lang, 'AI-powered running analytics', 'Analítica de running con IA')}</span>
                     </div>
                     <div className="flex gap-6 text-sm text-white/50">

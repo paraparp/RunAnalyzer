@@ -14,7 +14,7 @@ export default function SuggestedSession({ suggested, todayWorkout, upcoming, ne
       sub={todayWorkout.day}
       link={<DetailLink onClick={() => onNavigate('planner')}>Planificador</DetailLink>}
     >
-      <p className={`${DISPLAY} text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white`}>
+      <p className={`${DISPLAY} text-2xl font-semibold tracking-tight text-slate-900 dark:text-white`}>
         {todayWorkout.recovery ? 'Trote regenerativo' : suggested.source === 'coach' ? 'Sesión del coach' : 'Rodaje base'}
         <span className="ml-2 align-middle text-xs font-semibold text-slate-500">{suggested.badge}</span>
       </p>
@@ -29,7 +29,7 @@ export default function SuggestedSession({ suggested, todayWorkout, upcoming, ne
         ].map(m => (
           <div key={m.label} className="min-w-0">
             <dt className="text-xs text-slate-500">{m.label}</dt>
-            <dd className="text-sm font-bold tabular-nums text-slate-900 dark:text-white truncate">{m.value}</dd>
+            <dd className="text-sm font-medium tabular-nums text-slate-900 dark:text-white truncate">{m.value}</dd>
           </div>
         ))}
       </dl>
@@ -69,7 +69,7 @@ export default function SuggestedSession({ suggested, todayWorkout, upcoming, ne
               </ul>
             )}
             {suggested.quote && <p className="text-xs text-slate-500 dark:text-white/55 leading-relaxed">{suggested.quote}</p>}
-            {suggested.source === 'coach' && nextWork && <CoachMD text={nextWork} accent="text-blue-500" />}
+            {suggested.source === 'coach' && nextWork && <CoachMD text={nextWork} accent="text-teal-500" />}
           </div>
         </CoachDisclosure>
       )}

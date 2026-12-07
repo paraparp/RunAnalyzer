@@ -2,6 +2,8 @@
 // no puede usar clases de Tailwind (Recharts, Leaflet, SVG, estilos en línea).
 // Los nombres siguen los tokens de DESIGN.md; las zonas viven en zoneColors.js.
 
+import { BRAND } from './brand';
+
 export const COLORS = {
   // Tinta y superficies: variables CSS que cambian con el tema (src/index.css).
   // Valen en atributos SVG, estilos en línea y color-mix(); no en canvas ni
@@ -16,13 +18,13 @@ export const COLORS = {
   sunken: 'var(--c-sunken)',
   paper: 'var(--c-paper)',
 
-  // Azul señal: acción, selección, serie principal
-  signal: '#2563eb',
-  signalDeep: '#1d4ed8',
-  signalBright: '#3b82f6',
-  signalLight: '#60a5fa',
-  signalPale: '#93c5fd',
-  signalWash: '#eff6ff',
+  // Color de la app (lib/brand.js): acción, selección, serie principal
+  signal: BRAND[600],
+  signalDeep: BRAND[700],
+  signalBright: BRAND[500],
+  signalLight: BRAND[400],
+  signalPale: BRAND[300],
+  signalWash: BRAND[50],
 
   // Estado, de mejor a peor. Elevated es el escalón entre precaución y riesgo.
   good: '#10b981',

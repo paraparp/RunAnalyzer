@@ -112,7 +112,7 @@ export default function LactateThreshold({ activities }) {
     recovery: 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04]',
     easy: 'border-sky-300 bg-sky-50 dark:bg-sky-400/10',
     marathon: 'border-teal-300 bg-teal-50 dark:bg-teal-400/10',
-    threshold: 'border-blue-400 bg-teal-50 dark:bg-teal-400/10',
+    threshold: 'border-accent bg-teal-50 dark:bg-teal-400/10',
     interval: 'border-orange-300 bg-orange-50 dark:bg-orange-400/10',
     reps: 'border-red-300 bg-red-50 dark:bg-red-400/10',
   };
@@ -121,8 +121,8 @@ export default function LactateThreshold({ activities }) {
     if (!active || !payload?.length) return null;
     const d = payload[0].payload;
     return (
-      <div className="bg-white dark:bg-[#0c0e12] border border-slate-200 dark:border-white/10 rounded-lg shadow-lg p-3 text-xs space-y-0.5">
-        <p className="font-bold text-slate-700 dark:text-white/75">{d.label}</p>
+      <div className="bg-white dark:bg-[#0f1011] border border-slate-200 dark:border-white/10 rounded-lg shadow-lg p-3 text-xs space-y-0.5">
+        <p className="font-semibold text-slate-700 dark:text-white/75">{d.label}</p>
         <p className="text-teal-700 dark:text-teal-300 font-semibold">LT2: {formatPace(d.lt2pace)}/km</p>
         {d.lt1pace && <p className="text-sky-500">LT1: {formatPace(d.lt1pace)}/km</p>}
         <p className="text-slate-500 dark:text-white/55">{t('lactate.runs_count', { n: d.count, c: d.confidence })}</p>
@@ -136,26 +136,26 @@ export default function LactateThreshold({ activities }) {
 
       {/* ── Stat row ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{t('lactate.threshold_label')}</p>
-          <p className="text-2xl font-black text-teal-700 dark:text-teal-300 tabular-nums">{formatPace(headlineLT2)}<span className="text-sm font-semibold text-slate-500 dark:text-white/55">/km</span></p>
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{t('lactate.threshold_label')}</p>
+          <p className="text-2xl font-semibold text-teal-700 dark:text-teal-300 tabular-nums">{formatPace(headlineLT2)}<span className="text-sm font-semibold text-slate-500 dark:text-white/55">/km</span></p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{csValid ? t('lactate.threshold_hint_cs') : t('lactate.threshold_hint_hr')}</p>
         </div>
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{t('lactate.easy_label')}</p>
-          <p className="text-2xl font-black text-sky-500 tabular-nums">{easyPace ? `${formatPace(easyPace.slow)}` : (hr?.lt1 ? formatPace(hr.lt1) : '—')}<span className="text-sm font-semibold text-slate-500 dark:text-white/55">/km</span></p>
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{t('lactate.easy_label')}</p>
+          <p className="text-2xl font-semibold text-sky-500 tabular-nums">{easyPace ? `${formatPace(easyPace.slow)}` : (hr?.lt1 ? formatPace(hr.lt1) : '—')}<span className="text-sm font-semibold text-slate-500 dark:text-white/55">/km</span></p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{t('lactate.easy_hint')}</p>
         </div>
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{t('lactate.hrmax_label')}</p>
-          <p className="text-2xl font-black text-slate-800 dark:text-white tabular-nums">{hrmax} <span className="text-sm font-semibold text-slate-500 dark:text-white/55">bpm</span></p>
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{t('lactate.hrmax_label')}</p>
+          <p className="text-2xl font-semibold text-slate-800 dark:text-white tabular-nums">{hrmax} <span className="text-sm font-semibold text-slate-500 dark:text-white/55">bpm</span></p>
           <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{hrInfo?.trimmed ? t('lactate.hrmax_trimmed', { raw: hrInfo.raw }) : t('lactate.hrmax_hint')}</p>
         </div>
-        <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-4">
-          <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{t('lactate.trend_label')}</p>
+        <div className="card rounded-lg p-4">
+          <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{t('lactate.trend_label')}</p>
           {trendDelta !== null ? (
             <>
-              <p className={`text-2xl font-black tabular-nums ${trendConfig[trendStatus].color}`}>
+              <p className={`text-2xl font-semibold tabular-nums ${trendConfig[trendStatus].color}`}>
                 {trendConfig[trendStatus].arrow} {Math.abs(trendDelta)}s/km
               </p>
               <p className={`text-xs font-semibold mt-0.5 ${trendConfig[trendStatus].color}`}>
@@ -163,14 +163,14 @@ export default function LactateThreshold({ activities }) {
               </p>
             </>
           ) : (
-            <p className="text-2xl font-black text-slate-500 dark:text-white/55">—</p>
+            <p className="text-2xl font-semibold text-slate-500 dark:text-white/55">—</p>
           )}
         </div>
       </div>
 
       {/* ── Actionable recommendation ── */}
       <div className="rounded-xl border border-teal-200 dark:border-teal-300/25 bg-teal-50 dark:bg-teal-400/10 p-4">
-        <p className="text-sm font-bold text-teal-700 dark:text-teal-300 mb-1">🎯 {t('lactate.reco_title')}</p>
+        <p className="text-sm font-semibold text-teal-700 dark:text-teal-300 mb-1">🎯 {t('lactate.reco_title')}</p>
         {csValid && easyPace && tempoPace ? (
           <p className="text-sm text-slate-700 dark:text-white/75">
             {t('lactate.reco_body', { lt2: formatPace(cs.csPace), easy: formatPace(easyPace.slow), tempo: `${formatPace(tempoPace.slow)}–${formatPace(tempoPace.fast)}` })}
@@ -221,16 +221,16 @@ export default function LactateThreshold({ activities }) {
       {/* ── Training paces (decisions) ── */}
       {csValid && paces && (
         <Card className="shadow-lg border-slate-200 dark:border-white/10">
-          <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('lactate.paces_title')}</Title>
+          <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('lactate.paces_title')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">{t('lactate.paces_subtitle')}</Text>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {paces.map(z => (
               <div key={z.key} className={`rounded-xl border-2 p-3 ${zoneColors[z.key]}`}>
                 <div className="flex items-baseline justify-between mb-1">
-                  <p className="text-xs font-bold text-slate-700 dark:text-white/75">{t(`lactate.zone_${z.key}`)}</p>
+                  <p className="text-xs font-semibold text-slate-700 dark:text-white/75">{t(`lactate.zone_${z.key}`)}</p>
                   <span className="text-xs text-slate-500 dark:text-white/55">≈ {z.hr} FCmax</span>
                 </div>
-                <p className="text-lg font-black text-slate-800 dark:text-white tabular-nums">{formatPace(z.slow)}–{formatPace(z.fast)}<span className="text-xs font-semibold text-slate-500 dark:text-white/55">/km</span></p>
+                <p className="text-lg font-semibold text-slate-800 dark:text-white tabular-nums">{formatPace(z.slow)}–{formatPace(z.fast)}<span className="text-xs font-semibold text-slate-500 dark:text-white/55">/km</span></p>
                 <p className="text-xs text-slate-600 dark:text-white/75 leading-relaxed mt-0.5">{t(`lactate.zone_${z.key}_desc`)}</p>
               </div>
             ))}
@@ -241,7 +241,7 @@ export default function LactateThreshold({ activities }) {
       {/* ── HR cross-check: monthly LT2 trend ── */}
       {monthlyData.length > 0 && (
         <Card className="shadow-lg border-slate-200 dark:border-white/10">
-          <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('lactate.chart_title')}</Title>
+          <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('lactate.chart_title')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-1">{t('lactate.chart_subtitle')} {t('lactate.chart_ewma')}</Text>
           <Text className="text-slate-500 dark:text-white/55 text-xs mb-4">{t('lactate.chart_yaxis')}</Text>
           <div className="h-[300px] w-full">
@@ -274,7 +274,7 @@ export default function LactateThreshold({ activities }) {
       {/* ── Confidence bars ── */}
       {monthlyData.length > 0 && (
         <Card className="shadow-lg border-slate-200 dark:border-white/10">
-          <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('lactate.confidence_bars_title')}</Title>
+          <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('lactate.confidence_bars_title')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">{t('lactate.confidence_bars_subtitle')}</Text>
           <div className="h-[180px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -288,7 +288,7 @@ export default function LactateThreshold({ activities }) {
                     const d = payload[0].payload;
                     return (
                       <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-lg shadow p-2 text-xs">
-                        <p className="font-bold text-slate-700 dark:text-white/75">{d.label}</p>
+                        <p className="font-semibold text-slate-700 dark:text-white/75">{d.label}</p>
                         <p>{t('lactate.runs_count', { n: d.count, c: d.confidence })}</p>
                       </div>
                     );
@@ -313,7 +313,7 @@ export default function LactateThreshold({ activities }) {
       {/* ── Trend interpretation ── */}
       {trendStatus && (
         <div className={`rounded-xl border p-4 ${trendConfig[trendStatus].bg}`}>
-          <p className={`text-sm font-bold mb-1 ${trendConfig[trendStatus].color}`}>
+          <p className={`text-sm font-semibold mb-1 ${trendConfig[trendStatus].color}`}>
             {trendConfig[trendStatus].arrow} {trendStatus === 'improving' ? t('lactate.lt2_improving') : trendStatus === 'worsening' ? t('lactate.lt2_worsening') : t('lactate.lt2_stable')}
           </p>
           <p className="text-sm text-slate-700 dark:text-white/75">{trendConfig[trendStatus].msg}</p>
@@ -322,7 +322,7 @@ export default function LactateThreshold({ activities }) {
 
       {/* ── Methodology ── */}
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
-        <Title className="text-slate-800 dark:text-white font-bold mb-3">{t('lactate.methodology_title')}</Title>
+        <Title className="text-slate-800 dark:text-white font-semibold mb-3">{t('lactate.methodology_title')}</Title>
         <div className="space-y-2 text-sm text-slate-600 dark:text-white/75">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[

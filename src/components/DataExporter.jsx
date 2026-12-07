@@ -349,7 +349,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                         <ClipboardDocumentListIcon className="w-6 h-6 text-emerald-600 dark:text-emerald-300" />
                     </div>
                     <div>
-                        <Title className="text-xl font-bold text-slate-900 dark:text-white">{t('exporter.title')}</Title>
+                        <Title className="text-xl font-semibold text-slate-900 dark:text-white">{t('exporter.title')}</Title>
                         <Text className="text-slate-500 dark:text-white/55 text-sm">{t('exporter.subtitle')}</Text>
                     </div>
                 </div>
@@ -395,7 +395,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                 <div className={`space-y-3 transition-opacity ${exportAll ? 'opacity-40 pointer-events-none' : ''}`}>
                     {/* Primary: date range — two simple from/to fields */}
                     <div>
-                        <Text className="mb-1.5 font-bold text-xs uppercase text-slate-500 dark:text-white/55">{t('exporter.date_range')}</Text>
+                        <Text className="mb-1.5 font-semibold text-xs text-slate-500 dark:text-white/55">{t('exporter.date_range')}</Text>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label className="block mb-1 text-xs font-medium text-slate-500 dark:text-white/55">Desde</label>
@@ -439,7 +439,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                         </label>
 
                         <div className="flex items-center gap-4 p-3 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl">
-                            <span className="text-xs font-bold uppercase text-slate-500 dark:text-white/55">Parciales</span>
+                            <span className="text-xs font-semibold text-slate-500 dark:text-white/55">Parciales</span>
                             {[
                                 { value: 'all',     label: 'Indiferente' },
                                 { value: 'with',    label: 'Con' },
@@ -469,22 +469,22 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                             <AdjustmentsHorizontalIcon className="w-4 h-4" />
                             Filtros avanzados
                             {(Number(minDist) > 0 || Number(minElev) > 0 || Number(minHR) > 0 || Number(maxHR) > 0) && (
-                                <span className="px-1.5 py-0.5 bg-blue-100 text-teal-700 dark:text-teal-300 rounded-full text-xs font-bold">activos</span>
+                                <span className="px-1.5 py-0.5 bg-blue-100 text-teal-700 dark:text-teal-300 rounded-full text-xs font-semibold">activos</span>
                             )}
                             <ChevronDownIcon className={`w-4 h-4 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
                         </button>
                         {showAdvanced && (
                             <Grid numItems={1} numItemsSm={3} className="gap-4 mt-3">
                                 <div>
-                                    <Text className="mb-1.5 font-bold text-xs uppercase text-slate-500 dark:text-white/55">Dist. mínima (km)</Text>
+                                    <Text className="mb-1.5 font-semibold text-xs text-slate-500 dark:text-white/55">Dist. mínima (km)</Text>
                                     <NumberInput value={minDist} onValueChange={setMinDist} min={0} placeholder="0" />
                                 </div>
                                 <div>
-                                    <Text className="mb-1.5 font-bold text-xs uppercase text-slate-500 dark:text-white/55">Desnivel mínimo (m)</Text>
+                                    <Text className="mb-1.5 font-semibold text-xs text-slate-500 dark:text-white/55">Desnivel mínimo (m)</Text>
                                     <NumberInput value={minElev} onValueChange={setMinElev} min={0} placeholder="0" />
                                 </div>
                                 <div>
-                                    <Text className="mb-1.5 font-bold text-xs uppercase text-slate-500 dark:text-white/55">FC Media (mín – máx)</Text>
+                                    <Text className="mb-1.5 font-semibold text-xs text-slate-500 dark:text-white/55">FC Media (mín – máx)</Text>
                                     <div className="flex gap-2">
                                         <NumberInput value={minHR} onValueChange={setMinHR} min={0} placeholder="Min" />
                                         <NumberInput value={maxHR} onValueChange={setMaxHR} min={0} placeholder="Max" />
@@ -521,7 +521,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
             <Card className="p-5 ring-1 ring-slate-200 dark:ring-white/10 shadow-sm bg-white dark:bg-white/[0.03]">
                 <div className="flex flex-col md:flex-row gap-6">
                     <div className="flex-1">
-                        <Text className="mb-2 font-bold text-xs uppercase text-slate-500 dark:text-white/55">Campos a exportar</Text>
+                        <Text className="mb-2 font-semibold text-xs text-slate-500 dark:text-white/55">Campos a exportar</Text>
                         {isGarmin ? (
                             <div className="flex flex-wrap gap-2">
                                 {GARMIN_FIELDS.map(f => (
@@ -549,7 +549,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                         )}
                     </div>
                     <div className="w-full md:w-44 shrink-0">
-                        <Text className="mb-2 font-bold text-xs uppercase text-slate-500 dark:text-white/55">Formato</Text>
+                        <Text className="mb-2 font-semibold text-xs text-slate-500 dark:text-white/55">Formato</Text>
                         <Select value={format} onValueChange={setFormat} enableClear={false}>
                             <SelectItem value="json">JSON</SelectItem>
                             <SelectItem value="csv">CSV</SelectItem>
@@ -565,7 +565,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                 <div className="flex flex-wrap justify-between items-center gap-3 mb-3">
                     {/* View mode toggle */}
                     <div className="flex items-center gap-3">
-                        <Text className="font-bold text-slate-700 dark:text-white/75">Vista previa</Text>
+                        <Text className="font-semibold text-slate-700 dark:text-white/75">Vista previa</Text>
                         <div className="flex rounded-lg border border-slate-200 dark:border-white/10 overflow-hidden text-xs">
                             <button
                                 onClick={() => setPreviewMode('raw')}
@@ -674,7 +674,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                                                             onClick={() => handleEnrichOne(a.id)}
                                                             disabled={enrichingId === a.id}
                                                             title="Obtener parciales"
-                                                            className="text-blue-400 hover:text-blue-600 disabled:opacity-40"
+                                                            className="text-blue-400 hover:text-accent disabled:opacity-40"
                                                         >
                                                             <ArrowPathIcon className={`w-3.5 h-3.5 ${enrichingId === a.id ? 'animate-spin' : ''}`} />
                                                         </button>
@@ -691,7 +691,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                   <>
                     {!isGarmin && onEnrichActivity && missingLapsCount > 0 && (
                         <div className="mb-3 border border-slate-200 dark:border-white/10 rounded-xl p-3 bg-slate-50 dark:bg-white/[0.04]">
-                            <Text className="text-xs font-bold uppercase text-slate-500 dark:text-white/55 mb-2">
+                            <Text className="text-xs font-semibold text-slate-500 dark:text-white/55 mb-2">
                                 Carreras sin parciales ({missingLapsCount}) — pulsa para obtenerlos
                             </Text>
                             <div className="flex flex-wrap gap-2 max-h-32 overflow-auto">
@@ -701,7 +701,7 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                                         onClick={() => handleEnrichOne(a.id)}
                                         disabled={enrichingId === a.id}
                                         title="Obtener parciales de esta carrera"
-                                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-600 dark:text-white/75 hover:border-blue-400 hover:text-blue-600 disabled:opacity-40 transition-colors"
+                                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-600 dark:text-white/75 hover:border-slate-300 hover:text-accent disabled:opacity-40 transition-colors"
                                     >
                                         <ArrowPathIcon className={`w-3.5 h-3.5 ${enrichingId === a.id ? 'animate-spin' : ''}`} />
                                         <span className="truncate max-w-[12rem]">{a.name}</span>
@@ -723,16 +723,16 @@ const DataExporter = ({ activities, onEnrichActivity }) => {
                 <div className="mt-3 flex justify-between items-center text-slate-500 dark:text-white/55 text-xs">
                     <div className="flex gap-3">
                         <span>
-                            Caracteres: <span className="font-bold text-slate-600 dark:text-white/75">{exportedData.length.toLocaleString()}</span>
+                            Caracteres: <span className="font-semibold text-slate-600 dark:text-white/75">{exportedData.length.toLocaleString()}</span>
                         </span>
                         <span>
                             Tokens aprox.:{' '}
-                            <span className={`font-bold ${estimatedTokens > 100000 ? 'text-red-500' : estimatedTokens > 50000 ? 'text-amber-500' : 'text-slate-600 dark:text-white/75'}`}>
+                            <span className={`font-semibold ${estimatedTokens > 100000 ? 'text-red-500' : estimatedTokens > 50000 ? 'text-amber-500' : 'text-slate-600 dark:text-white/75'}`}>
                                 {estimatedTokens.toLocaleString()}
                             </span>
                         </span>
                     </div>
-                    <span className="uppercase font-medium">{format}</span>
+                    <span className=" font-medium">{format}</span>
                 </div>
             </Card>
         </div>

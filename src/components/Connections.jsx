@@ -59,7 +59,7 @@ const PeriodSelector = ({ value, onChange, label }) => {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold text-slate-600 dark:text-white/75 uppercase tracking-wide">{label}</label>
+        <label className="text-xs font-semibold text-slate-600 dark:text-white/75">{label}</label>
         <span className="text-xs text-slate-500 dark:text-white/55 flex items-center gap-1.5">
           <span className="font-semibold text-slate-700 dark:text-white/75">{value} días</span>
           {value > 30 && (
@@ -78,7 +78,7 @@ const PeriodSelector = ({ value, onChange, label }) => {
               onClick={() => { setCustomDays(''); onChange(p.days); }}
               className={`flex-1 min-w-[40px] px-3 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap ${
                 value === p.days
-                  ? 'bg-white dark:bg-white/[0.03] text-teal-700 dark:text-teal-300 shadow-sm ring-1 ring-slate-200/50 dark:ring-white/10'
+                  ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none'
                   : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.05]'
               }`}
             >
@@ -92,7 +92,7 @@ const PeriodSelector = ({ value, onChange, label }) => {
           value={customDays}
           onChange={handleCustom}
           placeholder="días"
-          className="w-full sm:w-24 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl px-3 py-1.5 text-xs text-slate-700 dark:text-white/75 tabular-nums text-center placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+          className="w-full sm:w-24 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl px-3 py-1.5 text-xs text-slate-700 dark:text-white/75 tabular-nums text-center placeholder-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-blue-100"
         />
       </div>
     </div>
@@ -100,14 +100,14 @@ const PeriodSelector = ({ value, onChange, label }) => {
 };
 
 const SectionCard = ({ icon: Icon, tint, title, subtitle, children, right = null }) => (
-  <div className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-5 space-y-5">
+  <div className="card rounded-lg p-5 space-y-5">
     <div className="flex items-start justify-between gap-3 flex-wrap">
       <div className="flex items-center gap-2.5">
         <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${tint}`}>
           <Icon className="w-4 h-4" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-white leading-tight">{title}</h2>
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white leading-tight">{title}</h2>
           {subtitle && <p className="text-xs text-slate-500 dark:text-white/55">{subtitle}</p>}
         </div>
       </div>
@@ -138,7 +138,7 @@ const Progress = ({ progress }) => (
         <ArrowPathIcon className="w-4 h-4 animate-spin shrink-0" />
         {progress.period}
       </span>
-      <span className="font-bold">{Math.round(progress.value * 100)}%</span>
+      <span className="font-semibold">{Math.round(progress.value * 100)}%</span>
     </div>
     <div className="w-full bg-blue-100 rounded-full h-1.5 overflow-hidden">
       <div
@@ -207,11 +207,11 @@ export default function Connections({ stravaData, onConnectStrava }) {
           <div className="flex flex-wrap gap-2.5 text-xs">
             <span className="bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/10 rounded-lg px-3 py-1.5">
               <span className="text-slate-500 dark:text-white/55">Actividades guardadas </span>
-              <span className="font-bold text-slate-700 dark:text-white/75 tabular-nums">{stravaCount}</span>
+              <span className="font-semibold text-slate-700 dark:text-white/75 tabular-nums">{stravaCount}</span>
             </span>
             <span className="bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/10 rounded-lg px-3 py-1.5">
               <span className="text-slate-500 dark:text-white/55">Último listado </span>
-              <span className="font-bold text-slate-700 dark:text-white/75">{stravaData?.lastFetchDate ?? '—'}</span>
+              <span className="font-semibold text-slate-700 dark:text-white/75">{stravaData?.lastFetchDate ?? '—'}</span>
             </span>
           </div>
         ) : (
@@ -252,7 +252,7 @@ export default function Connections({ stravaData, onConnectStrava }) {
             <form onSubmit={handleLogin} className="space-y-5">
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-600 dark:text-white/75 uppercase tracking-wide block mb-1.5">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-white/75 block mb-1.5">
                     Email de Garmin Connect
                   </label>
                   <div className="relative group">
@@ -264,13 +264,13 @@ export default function Connections({ stravaData, onConnectStrava }) {
                       value={username}
                       onChange={e => setUsername(e.target.value)}
                       placeholder="tu@email.com"
-                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-blue-100 transition-all"
                       required
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-600 dark:text-white/75 uppercase tracking-wide block mb-1.5">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-white/75 block mb-1.5">
                     Contraseña
                   </label>
                   <div className="relative group">
@@ -282,7 +282,7 @@ export default function Connections({ stravaData, onConnectStrava }) {
                       value={password}
                       onChange={e => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all"
+                      className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-accent focus:ring-2 focus:ring-blue-100 transition-all"
                       required
                     />
                   </div>
@@ -319,19 +319,19 @@ export default function Connections({ stravaData, onConnectStrava }) {
             <div className="flex flex-wrap gap-2.5 text-xs">
               <span className="bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/10 rounded-lg px-3 py-1.5">
                 <span className="text-slate-500 dark:text-white/55">Cuenta </span>
-                <span className="font-bold text-slate-700 dark:text-white/75">{creds?.username ?? '—'}</span>
+                <span className="font-semibold text-slate-700 dark:text-white/75">{creds?.username ?? '—'}</span>
               </span>
               <span className="bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/10 rounded-lg px-3 py-1.5">
                 <span className="text-slate-500 dark:text-white/55">Días de salud </span>
-                <span className="font-bold text-slate-700 dark:text-white/75 tabular-nums">{data.length}</span>
+                <span className="font-semibold text-slate-700 dark:text-white/75 tabular-nums">{data.length}</span>
               </span>
               <span className="bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/10 rounded-lg px-3 py-1.5">
                 <span className="text-slate-500 dark:text-white/55">Noches de sueño </span>
-                <span className="font-bold text-slate-700 dark:text-white/75 tabular-nums">{sleepData?.length ?? 0}</span>
+                <span className="font-semibold text-slate-700 dark:text-white/75 tabular-nums">{sleepData?.length ?? 0}</span>
               </span>
               <span className="bg-slate-50 dark:bg-white/[0.04] border border-slate-100 dark:border-white/10 rounded-lg px-3 py-1.5">
                 <span className="text-slate-500 dark:text-white/55">Último sync </span>
-                <span className="font-bold text-slate-700 dark:text-white/75">{lastSync ?? '—'}</span>
+                <span className="font-semibold text-slate-700 dark:text-white/75">{lastSync ?? '—'}</span>
               </span>
             </div>
 
@@ -341,7 +341,7 @@ export default function Connections({ stravaData, onConnectStrava }) {
                   value={syncDays}
                   onChange={e => setSyncDays(+e.target.value)}
                   disabled={loading}
-                  className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 border-r-0 text-slate-600 dark:text-white/75 text-xs rounded-l-lg px-2 py-1.5 focus:outline-none focus:border-blue-400 disabled:opacity-50 h-8"
+                  className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 border-r-0 text-slate-600 dark:text-white/75 text-xs rounded-l-lg px-2 py-1.5 focus:outline-none focus:border-accent disabled:opacity-50 h-8"
                 >
                   {PERIOD_PRESETS.map(p => (
                     <option key={p.days} value={p.days}>{p.label}{p.days > 365 ? ` (~${estMinutes(p.days)} min)` : ''}</option>
@@ -350,7 +350,7 @@ export default function Connections({ stravaData, onConnectStrava }) {
                 <button
                   onClick={() => sync(syncDays)}
                   disabled={loading}
-                  className="h-8 px-2.5 rounded-r-lg bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-blue-600 flex items-center gap-1 text-xs font-medium transition-colors disabled:opacity-50"
+                  className="h-8 px-2.5 rounded-r-lg bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-accent flex items-center gap-1 text-xs font-medium transition-colors disabled:opacity-50"
                 >
                   <ArrowPathIcon className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-blue-500' : ''}`} />
                   <span className="inline-grid">

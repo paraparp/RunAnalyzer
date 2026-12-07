@@ -144,7 +144,7 @@ function OverDistance({ record, candidate, t, inline = false }) {
   return inline
     ? <span className="ml-1 text-slate-500 dark:text-white/40" title={title}>{label}</span>
     : (
-      <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55 bg-slate-100 dark:bg-white/[0.06] rounded px-1.5 py-0.5" title={title}>
+      <span className="text-xs font-medium text-slate-500 dark:text-white/55 bg-slate-100 dark:bg-white/[0.06] rounded px-1.5 py-0.5" title={title}>
         {label}
       </span>
     );
@@ -163,27 +163,27 @@ function DistanceRecord({ record, t }) {
   const rest = record.top.slice(1);
 
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden dark:border-white/10 dark:bg-white/[0.03]">
+    <div className="card rounded-lg transition-shadow overflow-hidden">
       {/* PR row */}
       <div className="p-4">
         <div className="flex items-start justify-between gap-2 mb-2">
           <div className="flex items-center gap-2 min-w-0">
             <TrophyIconSolid className="w-4 h-4 text-amber-400 shrink-0" />
-            <span className="text-label font-bold uppercase text-slate-500 dark:text-white/45">{record.name}</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-white/45">{record.name}</span>
           </div>
           <span className="text-xs text-slate-500 dark:text-white/55 shrink-0">{formatDate(pr.start_date)}</span>
         </div>
 
         {/* Time — big */}
         <div className="flex items-baseline gap-3 mb-1.5">
-          <span className="text-3xl font-black text-slate-900 dark:text-white tabular-nums leading-none">
+          <span className="text-3xl font-semibold text-slate-900 dark:text-white tabular-nums leading-none">
             {formatDuration(pr.time)}
           </span>
           <span className="text-xs font-semibold text-slate-500 dark:text-white/55">{formatPaceFromSpeed(pr.distance / pr.time)}/km</span>
           {!pr.exact && <OverDistance record={record} candidate={pr} t={t} />}
           {pr.isFlat ? (
             <span
-              className="text-label font-bold uppercase text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 rounded px-1.5 py-0.5"
+              className="text-xs font-medium text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 rounded px-1.5 py-0.5"
               title={pr.gain != null
                 ? t('dashboard.records.flat_detail', 'Desnivel dentro del tramo: +{{gain}} m / −{{loss}} m', { gain: pr.gain, loss: pr.loss })
                 : undefined}
@@ -193,13 +193,13 @@ function DistanceRecord({ record, t }) {
           ) : null}
           {pr.isFlat ? (pr.approx && (
             <span
-              className="text-label font-bold uppercase text-amber-700 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300 rounded px-1.5 py-0.5"
+              className="text-xs font-medium text-amber-700 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300 rounded px-1.5 py-0.5"
               title={t('dashboard.records.flat_approx_detail', 'Aún sin calcular con el perfil completo: solo se ha comprobado el desnivel neto por km, así que puede tener cuestas dentro. Se corrige solo al sincronizar.')}
             >
               {t('dashboard.records.flat_approx', 'aprox.')}
             </span>
           )) : pr.isEffort && (
-            <span className="text-label font-bold uppercase text-violet-600 bg-violet-50 dark:bg-violet-950/60 dark:text-violet-300 rounded px-1.5 py-0.5">
+            <span className="text-xs font-medium text-violet-600 bg-violet-50 dark:bg-violet-950/60 dark:text-violet-300 rounded px-1.5 py-0.5">
               {t('dashboard.records.effort_badge', 'parcial')}
             </span>
           )}
@@ -224,7 +224,7 @@ function DistanceRecord({ record, t }) {
             onClick={() => setOpen(o => !o)}
             className="w-full flex items-center justify-between px-4 py-2 bg-slate-50 hover:bg-slate-100 border-t border-slate-100 transition-colors cursor-pointer dark:bg-white/[0.06] dark:hover:bg-white/[0.08] dark:border-white/10"
           >
-            <span className="text-label font-bold text-slate-500 dark:text-white/55 uppercase">
+            <span className="text-label font-semibold text-slate-500 dark:text-white/55 ">
               Top {record.top.length} {t('hr_analysis.filters.runs').toLowerCase()}
             </span>
             <ChevronDownIcon
@@ -237,7 +237,7 @@ function DistanceRecord({ record, t }) {
               {rest.map((a, i) => (
                 <div key={a.id} className="flex items-center gap-3 px-4 py-2.5">
                   {/* Position badge */}
-                  <span className={`text-xs font-black w-5 text-center ${MEDAL_COLORS[i] ?? 'text-slate-500 dark:text-white/40'}`}>
+                  <span className={`text-xs font-semibold w-5 text-center ${MEDAL_COLORS[i] ?? 'text-slate-500 dark:text-white/40'}`}>
                     {i === 0 ? '🥈' : i === 1 ? '🥉' : `#${i + 2}`}
                   </span>
                   <div className="flex-1 min-w-0">
@@ -245,7 +245,7 @@ function DistanceRecord({ record, t }) {
                       href={`https://www.strava.com/activities/${a.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block text-xs font-medium text-slate-700 dark:text-white/75 hover:text-blue-600 dark:hover:text-blue-400 truncate transition-colors"
+                      className="block text-xs font-medium text-slate-700 dark:text-white/75 hover:text-accent dark:hover:text-accent truncate transition-colors"
                       title={a.name}
                     >
                       {a.name}
@@ -253,9 +253,9 @@ function DistanceRecord({ record, t }) {
                     <span className="text-xs text-slate-500 dark:text-white/55">{formatDate(a.start_date)}</span>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-bold text-slate-800 dark:text-white tabular-nums">
+                    <p className="text-sm font-semibold text-slate-800 dark:text-white tabular-nums">
                       {formatDuration(a.time)}
-                      {a.isEffort && <span className="ml-1 text-xs font-bold text-violet-500 dark:text-violet-400 align-middle">✦</span>}
+                      {a.isEffort && <span className="ml-1 text-xs font-semibold text-violet-500 dark:text-violet-400 align-middle">✦</span>}
                     </p>
                     <p className="text-xs text-slate-500 dark:text-white/55">
                       {formatPaceFromSpeed(a.distance / a.time)}/km

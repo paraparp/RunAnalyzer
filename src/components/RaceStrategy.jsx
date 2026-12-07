@@ -32,9 +32,9 @@ const pace = (s) => (s == null ? '—' : `${Math.floor(s / 60)}:${String(Math.ro
 
 function Section({ icon: Icon, title, children, aside }) {
   return (
-    <div className="rounded-xl border border-slate-100 dark:border-white/10 bg-white dark:bg-white/[0.03] p-4 space-y-3">
+    <div className="card rounded-lg p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-white"><Icon className="w-4 h-4 text-slate-500 dark:text-white/55" />{title}</p>
+        <p className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-white"><Icon className="w-4 h-4 text-slate-500 dark:text-white/55" />{title}</p>
         {aside}
       </div>
       {children}
@@ -104,13 +104,13 @@ export default function RaceStrategy({ race, activities }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-slate-500 dark:text-white/55">
           {goalSec
-            ? <>Plan para <span className="font-bold text-slate-800 dark:text-white">{formatDuration(goalSec)}</span> ({goalSource}) · ritmo medio {pace(goalSec / (raceM / 1000))}/km</>
+            ? <>Plan para <span className="font-semibold text-slate-800 dark:text-white">{formatDuration(goalSec)}</span> ({goalSource}) · ritmo medio {pace(goalSec / (raceM / 1000))}/km</>
             : 'Pon un tiempo objetivo a la carrera (o registra marcas para tener predicción) para calcular el plan de ritmo.'}
         </p>
         <div className="flex items-center gap-2">
           <input ref={fileRef} type="file" accept=".gpx,.tcx,application/gpx+xml" className="hidden" onChange={onFile} />
           <button type="button" onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-700">
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700">
             <ArrowUpTrayIcon className="w-3.5 h-3.5" />{course ? 'Cambiar GPX' : 'Subir GPX del recorrido'}
           </button>
           {course && (
@@ -155,7 +155,7 @@ export default function RaceStrategy({ race, activities }) {
                         <td className="py-1 pr-3 font-semibold">{k.km}{k.length_m < 990 ? ` (${k.length_m} m)` : ''}</td>
                         <td className={`py-1 pr-3 ${k.grade_pct > 1.5 ? 'text-rose-600 dark:text-rose-300' : k.grade_pct < -1.5 ? 'text-emerald-600 dark:text-emerald-300' : 'text-slate-500 dark:text-white/55'}`}>{k.grade_pct > 0 ? '+' : ''}{k.grade_pct}%</td>
                         <td className="py-1 pr-3 text-slate-500 dark:text-white/55">+{k.gain_m}/−{k.loss_m}</td>
-                        <td className="py-1 pr-3 font-bold text-slate-900 dark:text-white">{pace(k.pace_s)}</td>
+                        <td className="py-1 pr-3 font-semibold text-slate-900 dark:text-white">{pace(k.pace_s)}</td>
                         <td className="py-1 text-slate-600 dark:text-white/75">{formatDuration(k.cum_s)}</td>
                       </tr>
                     ))}
@@ -180,13 +180,13 @@ export default function RaceStrategy({ race, activities }) {
           ) : (
             <div className="space-y-1.5 text-sm">
               <p>
-                <span className="font-bold">{heat.temp_c} °C</span> · {heat.humidity_pct}% humedad · WBGT <span className="font-bold">{heat.wbgt_c} °C</span>
+                <span className="font-semibold">{heat.temp_c} °C</span> · {heat.humidity_pct}% humedad · WBGT <span className="font-semibold">{heat.wbgt_c} °C</span>
                 <span className="text-xs text-slate-500 dark:text-white/55"> ({heat.source === 'forecast' ? 'previsión' : 'lo normal esa fecha, últimos 3 años'}, {race.startTime || '09:00'} en adelante)</span>
               </p>
               {heat.penalty_pct > 0 ? (
                 <p className="text-xs text-slate-700 dark:text-white/75">
-                  Coste esperado del calor: <span className="font-bold text-amber-600 dark:text-amber-300">+{heat.penalty_pct}%</span>
-                  {heat.adjusted_goal_s && <> → objetivo realista <span className="font-bold">{formatDuration(heat.adjusted_goal_s)}</span>. Sal a ese ritmo, no al de tu objetivo en fresco.</>}
+                  Coste esperado del calor: <span className="font-semibold text-amber-600 dark:text-amber-300">+{heat.penalty_pct}%</span>
+                  {heat.adjusted_goal_s && <> → objetivo realista <span className="font-semibold">{formatDuration(heat.adjusted_goal_s)}</span>. Sal a ese ritmo, no al de tu objetivo en fresco.</>}
                 </p>
               ) : (
                 <p className="text-xs text-emerald-700 dark:text-emerald-300">Condiciones sin penalización por calor.</p>
@@ -202,11 +202,11 @@ export default function RaceStrategy({ race, activities }) {
             <div className="space-y-1.5 text-sm">
               <p>
                 En tus {fade.runs} tiradas largas sueles terminar el último tercio
-                <span className={`font-bold ${fade.fade_pct > 3 ? 'text-rose-600 dark:text-rose-300' : fade.fade_pct > 0 ? 'text-amber-600 dark:text-amber-300' : 'text-emerald-600 dark:text-emerald-300'}`}> {fade.fade_pct > 0 ? `${fade.fade_pct}% más lento` : `${Math.abs(fade.fade_pct)}% más rápido`}</span> que el primero (ritmo ajustado por desnivel).
+                <span className={`font-semibold ${fade.fade_pct > 3 ? 'text-rose-600 dark:text-rose-300' : fade.fade_pct > 0 ? 'text-amber-600 dark:text-amber-300' : 'text-emerald-600 dark:text-emerald-300'}`}> {fade.fade_pct > 0 ? `${fade.fade_pct}% más lento` : `${Math.abs(fade.fade_pct)}% más rápido`}</span> que el primero (ritmo ajustado por desnivel).
               </p>
               {plan && fade.fade_pct > 1 && (
                 <p className="text-xs text-slate-600 dark:text-white/75">
-                  Si se repite el patrón, el plan de {formatDuration(plan.kms[plan.kms.length - 1].cum_s)} acabaría en <span className="font-bold">{formatDuration(timeWithFade(plan, fade.fade_pct))}</span>.
+                  Si se repite el patrón, el plan de {formatDuration(plan.kms[plan.kms.length - 1].cum_s)} acabaría en <span className="font-semibold">{formatDuration(timeWithFade(plan, fade.fade_pct))}</span>.
                   Sal 2-3 s/km por encima del plan los primeros km y guarda el esfuerzo para el último tercio.
                 </p>
               )}
@@ -218,9 +218,9 @@ export default function RaceStrategy({ race, activities }) {
       {fuel && (
         <Section icon={BeakerIcon} title="Avituallamiento">
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-lg bg-slate-50 dark:bg-white/[0.04] p-2"><p className="text-[11px] text-slate-500 dark:text-white/55">Carbohidratos</p><p className="text-sm font-bold">{fuel.carbs_g_h.lo}–{fuel.carbs_g_h.hi} g/h</p></div>
-            <div className="rounded-lg bg-slate-50 dark:bg-white/[0.04] p-2"><p className="text-[11px] text-slate-500 dark:text-white/55">Líquido</p><p className="text-sm font-bold">{fuel.fluid_ml_h.lo}–{fuel.fluid_ml_h.hi} ml/h</p></div>
-            <div className="rounded-lg bg-slate-50 dark:bg-white/[0.04] p-2"><p className="text-[11px] text-slate-500 dark:text-white/55">Sodio</p><p className="text-sm font-bold">{fuel.sodium_mg_h.lo}–{fuel.sodium_mg_h.hi} mg/h</p></div>
+            <div className="rounded-lg bg-slate-50 dark:bg-white/[0.04] p-2"><p className="text-[11px] text-slate-500 dark:text-white/55">Carbohidratos</p><p className="text-sm font-semibold">{fuel.carbs_g_h.lo}–{fuel.carbs_g_h.hi} g/h</p></div>
+            <div className="rounded-lg bg-slate-50 dark:bg-white/[0.04] p-2"><p className="text-[11px] text-slate-500 dark:text-white/55">Líquido</p><p className="text-sm font-semibold">{fuel.fluid_ml_h.lo}–{fuel.fluid_ml_h.hi} ml/h</p></div>
+            <div className="rounded-lg bg-slate-50 dark:bg-white/[0.04] p-2"><p className="text-[11px] text-slate-500 dark:text-white/55">Sodio</p><p className="text-sm font-semibold">{fuel.sodium_mg_h.lo}–{fuel.sodium_mg_h.hi} mg/h</p></div>
           </div>
           {fuel.gels.length > 0 && (
             <div>

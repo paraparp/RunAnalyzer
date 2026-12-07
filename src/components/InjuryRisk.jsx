@@ -276,8 +276,8 @@ export default function InjuryRisk({ activities }) {
     <div className="space-y-6">
       {/* Main risk gauge */}
       {/* Main risk gauge */}
-      <div className={`bg-white dark:bg-[#0c0e12] rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-xl relative overflow-hidden group`}>
-        <div className="absolute top-0 right-0 p-8 opacity-5 transition-transform group-hover:scale-110">
+      <div className={`bg-white dark:bg-[#0f1011] rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-xl relative overflow-hidden group`}>
+        <div className="absolute top-0 right-0 p-8 opacity-5">
            <ShieldExclamationIcon className="w-32 h-32 text-slate-900 dark:text-white" />
         </div>
         
@@ -296,17 +296,17 @@ export default function InjuryRisk({ activities }) {
               />
             </svg>
             <div className="absolute bottom-2 text-center">
-              <p className="text-6xl font-black tabular-nums tracking-tighter" style={{ color: level.color }}>{riskScore}</p>
-              <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 -mt-1">Puntos Riesgo</p>
+              <p className="text-6xl font-semibold tabular-nums tracking-tighter" style={{ color: level.color }}>{riskScore}</p>
+              <p className="text-xs font-medium text-slate-500 dark:text-white/55 -mt-1">Puntos Riesgo</p>
             </div>
           </div>
           
           <div className="text-center md:text-left flex-1 border-t md:border-t-0 md:border-l border-slate-100 dark:border-white/10 pt-6 md:pt-0 md:pl-10">
             <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl mb-3 ${level.bg} ${level.text} border ${level.border} shadow-sm`}>
                <div className={`w-2 h-2 rounded-full animate-pulse`} style={{ backgroundColor: level.color }} />
-               <span className="text-xs font-black uppercase tracking-widest">{t('vo2.category')} {level.label}</span>
+               <span className="text-xs font-semibold">{t('vo2.category')} {level.label}</span>
             </div>
-            <h3 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-2">{t('injury.stability_eval')}</h3>
+            <h3 className="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight mb-2">{t('injury.stability_eval')}</h3>
             <p className="text-slate-500 dark:text-white/55 font-medium leading-relaxed max-w-md">
               {t('injury.evaluation_desc')}
             </p>
@@ -316,7 +316,7 @@ export default function InjuryRisk({ activities }) {
 
       {/* Traffic light bar */}
       {/* Traffic light bar */}
-      <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-2 border border-slate-100 dark:border-white/10 shadow-sm">
+      <div className="card rounded-lg p-2">
         <div className="relative h-10 rounded-xl overflow-hidden bg-slate-100/50 dark:bg-white/[0.04]">
           <div className="absolute inset-0 flex">
             <div className="flex-1 bg-emerald-400/20 border-r border-white/40" />
@@ -325,10 +325,10 @@ export default function InjuryRisk({ activities }) {
             <div className="flex-1 bg-rose-400/20" />
           </div>
           <div
-            className="absolute top-0 bottom-0 w-2 bg-slate-900 rounded-full shadow-[0_0_15px_rgba(0,0,0,0.3)] border-2 border-white transition-all duration-700 delay-300"
+            className="absolute top-0 bottom-0 w-2 bg-slate-900 rounded-full border-2 border-white dark:bg-white dark:border-[#141516] transition-[left] duration-700 delay-300"
             style={{ left: `${riskScore}%`, transform: 'translateX(-50%)' }}
           />
-          <div className="absolute inset-0 flex items-center justify-between px-6 text-label font-bold uppercase text-slate-500 dark:text-white/55 pointer-events-none">
+          <div className="absolute inset-0 flex items-center justify-between px-6 text-xs font-medium text-slate-500 dark:text-white/55 pointer-events-none">
             <span>{t('injury.risk_levels.safe')}</span>
             <span>{t('injury.risk_levels.alert')}</span>
             <span>{t('injury.risk_levels.loaded')}</span>
@@ -339,8 +339,8 @@ export default function InjuryRisk({ activities }) {
 
       {/* Factor breakdown */}
       {/* Factor breakdown */}
-      <div className="bg-white dark:bg-white/[0.03] rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-sm">
-        <h3 className="text-slate-900 dark:text-white font-black text-sm uppercase tracking-widest mb-8 flex items-center gap-2">
+      <div className="card rounded-lg p-8">
+        <h3 className="text-slate-900 dark:text-white font-semibold text-sm mb-8 flex items-center gap-2">
            <ArrowPathIcon className="w-4 h-4 text-blue-500" />
            {t('injury.factors.title')}
         </h3>
@@ -351,12 +351,12 @@ export default function InjuryRisk({ activities }) {
               <div key={f.name} className="group">
                 <div className="flex justify-between items-end mb-2">
                   <div>
-                    <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-0.5">{f.name}</p>
-                    <p className="text-xs font-bold text-slate-700 dark:text-white/75">{f.value}</p>
+                    <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-0.5">{f.name}</p>
+                    <p className="text-xs font-semibold text-slate-700 dark:text-white/75">{f.value}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs font-black text-slate-500 dark:text-white/55">{t('injury.factors.impact')} {f.weight}</p>
-                    <p className="text-sm font-black" style={{ color: fLevel.color }}>{t('injury.factors.score')} {f.risk}</p>
+                    <p className="text-xs font-semibold text-slate-500 dark:text-white/55">{t('injury.factors.impact')} {f.weight}</p>
+                    <p className="text-sm font-semibold" style={{ color: fLevel.color }}>{t('injury.factors.score')} {f.risk}</p>
                   </div>
                 </div>
                 <div className="h-2 bg-slate-50 dark:bg-white/[0.04] rounded-full overflow-hidden border border-slate-100/50 dark:border-white/10">
@@ -377,7 +377,7 @@ export default function InjuryRisk({ activities }) {
       {/* Señales de contexto — se muestran, no puntúan */}
       {context.length > 0 && (
         <div className="bg-slate-50/60 dark:bg-white/[0.04] rounded-3xl border border-dashed border-slate-200 dark:border-white/10 p-6">
-          <h3 className="text-slate-500 dark:text-white/55 font-bold text-label uppercase mb-4 flex items-center gap-2">
+          <h3 className="text-slate-500 dark:text-white/55 font-semibold text-label mb-4 flex items-center gap-2">
             <ExclamationTriangleIcon className="w-4 h-4 text-slate-400 dark:text-white/40" />
             {t('injury.context.title')}
           </h3>
@@ -386,8 +386,8 @@ export default function InjuryRisk({ activities }) {
             {context.map(c => (
               <div key={c.name}>
                 <div className="flex justify-between items-baseline">
-                  <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{c.name}</p>
-                  <p className="text-sm font-black text-slate-500 dark:text-white/55 tabular-nums">{c.value}</p>
+                  <p className="text-xs font-medium text-slate-500 dark:text-white/55">{c.name}</p>
+                  <p className="text-sm font-semibold text-slate-500 dark:text-white/55 tabular-nums">{c.value}</p>
                 </div>
                 <p className="mt-1 text-xs font-medium text-slate-500 dark:text-white/55 leading-relaxed">{c.detail}</p>
               </div>
@@ -399,7 +399,7 @@ export default function InjuryRisk({ activities }) {
       {/* Risk history */}
       {historyData.length > 2 && (
         <Card className="shadow-lg border-slate-200 dark:border-white/10">
-          <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('injury.history')}</Title>
+          <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('injury.history')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">Rampa de CTL y cambio de volumen por semana (lo reconstruible a posteriori). Las franjas rojas son semanas con alguna lesión del histórico.</Text>
           <div className="h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
@@ -436,12 +436,12 @@ export default function InjuryRisk({ activities }) {
                 {riskScore < 35 ? <ShieldCheckIcon className="w-8 h-8" /> : <ExclamationCircleIcon className="w-8 h-8" />}
              </div>
              <div>
-                <h3 className="text-slate-900 dark:text-white font-black text-xl uppercase tracking-tight mb-4">{t('injury.roadmap')}</h3>
+                <h3 className="text-slate-900 dark:text-white font-semibold text-xl tracking-tight mb-4">{t('injury.roadmap')}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {recommendations.map((rec, i) => (
                     <div key={i} className="flex items-start gap-3 bg-slate-50/50 dark:bg-white/[0.04] p-4 rounded-2xl border border-slate-100/50 dark:border-white/10">
-                       <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${riskScore < 35 ? 'bg-emerald-100 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-400/10 text-amber-600 dark:text-amber-300'}`}>{i + 1}</span>
-                       <p className="text-sm font-bold text-slate-600 dark:text-white/75 leading-snug">{rec}</p>
+                       <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold ${riskScore < 35 ? 'bg-emerald-100 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-400/10 text-amber-600 dark:text-amber-300'}`}>{i + 1}</span>
+                       <p className="text-sm font-semibold text-slate-600 dark:text-white/75 leading-snug">{rec}</p>
                     </div>
                   ))}
                 </div>
@@ -452,7 +452,7 @@ export default function InjuryRisk({ activities }) {
 
       {/* Guide */}
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
-        <Title className="text-slate-800 dark:text-white font-bold mb-3">{t('injury.methodology')}</Title>
+        <Title className="text-slate-800 dark:text-white font-semibold mb-3">{t('injury.methodology')}</Title>
         <div className="text-sm text-slate-600 dark:text-white/75 space-y-2">
           <p>{t('injury.methodology_desc')}</p>
           <ul className="list-disc list-inside space-y-1 text-xs">

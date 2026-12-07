@@ -36,7 +36,7 @@ const TabbedHub = ({ tabs, initial, storageKey }) => {
     <div className="space-y-4">
       <div
         role="tablist"
-        className="flex gap-1 bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="card rounded-lg flex gap-1 p-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {tabs.map(({ id, labelKey, label, icon: Icon }) => {
           const on = tab === id;

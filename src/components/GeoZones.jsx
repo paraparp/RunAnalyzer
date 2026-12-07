@@ -152,7 +152,7 @@ const BTN = 'inline-flex items-center gap-2 rounded-lg border border-slate-300 d
 const ICON_BTN = 'rounded p-1.5 text-slate-500 dark:text-white/55 transition hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-700 dark:hover:text-white ' +
   `motion-reduce:transition-none dark:hover:bg-white/[0.08] dark:hover:text-white ${FOCUS}`;
 
-const LABEL = 'text-label font-medium uppercase text-slate-500 dark:text-white/45';
+const LABEL = 'text-label font-medium  text-slate-500 dark:text-white/45';
 
 // Una sola rejilla para la cabecera y para cada fila: es lo que alinea las
 // columnas entre filas. Por debajo de lg la fila se deshace en un flex que
@@ -263,7 +263,7 @@ function Menu({ label, children }) {
         <div
           role="menu"
           className="absolute right-0 z-20 mt-1 w-72 overflow-hidden rounded-xl border border-slate-200 dark:border-white/10
-                     bg-white p-1 shadow-lg dark:border-white/10 dark:bg-[#0c0e12]"
+ bg-white p-1 shadow-lg dark:border-white/10 dark:bg-[#0f1011]"
         >
           {children}
         </div>
@@ -946,7 +946,7 @@ export default function GeoZones({ activities }) {
                         táctil y en columna estrecha siguen siempre visibles. */}
                     <div
                       className="ml-auto flex items-center justify-end gap-0.5 transition motion-reduce:transition-none
-                                 lg:ml-0 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
+ lg:ml-0 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
                     >
                       {z.mergedFrom && (
                         <button type="button" onClick={() => unmerge(z.key)} title={t('geozones.unmerge')} className={ICON_BTN}>
@@ -1154,7 +1154,7 @@ export default function GeoZones({ activities }) {
               arrastrar el mapa hasta soltar fuera cerraría el modal. */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-[#0c0e12]"
+            className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-[#0f1011]"
           >
             <div className="flex items-start justify-between gap-3 border-b border-slate-200 p-4 dark:border-white/10">
               <div className="min-w-0">

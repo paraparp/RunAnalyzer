@@ -89,7 +89,7 @@ function Blocks({ rows, accent }) {
                         />
                         <div className="min-w-0 flex-1">
                             {(r.label || r.phase) && (
-                                <p className={`text-xs font-bold ${work ? accent.text : 'text-slate-800 dark:text-white'}`}>{r.label || r.phase}</p>
+                                <p className={`text-xs font-semibold ${work ? accent.text : 'text-slate-800 dark:text-white'}`}>{r.label || r.phase}</p>
                             )}
                             {(r.description || r.pace) && (
                                 <p className={`text-xs ${rec ? 'text-slate-500 dark:text-white/55' : 'text-slate-600 dark:text-white/75'}`}>
@@ -155,20 +155,20 @@ export default function WorkoutCard({ workout, kicker, showHeader = true }) {
     const km = Number.isFinite(workout?.distance_km) ? workout.distance_km : null;
 
     return (
-        <div className="relative rounded-xl border border-slate-200 bg-white overflow-hidden dark:border-white/10 dark:bg-white/[0.03]">
+        <div className="card rounded-lg relative overflow-hidden">
             <span className={`absolute inset-x-0 top-0 h-0.5 ${accent.bar}`} aria-hidden />
             {showHeader && (
                 <div className="flex flex-wrap items-start justify-between gap-3 px-4 sm:px-5 pt-4 pb-3">
                     <div className="min-w-0">
-                        <p className={`text-[11px] font-mono font-semibold uppercase tracking-wider ${accent.text}`}>
+                        <p className={`text-[11px] font-mono font-semibold   ${accent.text}`}>
                             {accent.label}{kicker ? ` · ${kicker}` : ''}
                         </p>
-                        <h4 className="text-lg font-black text-slate-900 dark:text-white tracking-tight leading-tight mt-1">{workout?.type}</h4>
+                        <h4 className="text-lg font-semibold text-slate-900 dark:text-white tracking-tight leading-tight mt-1">{workout?.type}</h4>
                         {workout?.summary && <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{workout.summary}</p>}
                     </div>
                     {(total > 0 || km != null) && (
                         <div className="text-right font-mono tabular-nums">
-                            {total > 0 && <p className="text-base font-bold text-slate-900 dark:text-white">{fmtMin(total)}</p>}
+                            {total > 0 && <p className="text-base font-semibold text-slate-900 dark:text-white">{fmtMin(total)}</p>}
                             {km != null && <p className="text-xs text-slate-500 dark:text-white/55">{String(km).replace('.', ',')} km</p>}
                         </div>
                     )}
@@ -178,7 +178,7 @@ export default function WorkoutCard({ workout, kicker, showHeader = true }) {
             {rows.length > 0 && <Blocks rows={rows} accent={accent} />}
             {workout?.key_rule && (
                 <div className="px-4 sm:px-5 py-2.5 bg-slate-50 border-t border-slate-100 text-xs text-slate-600 dark:bg-white/[0.06] dark:border-white/10 dark:text-white/75 leading-relaxed">
-                    <span className="font-bold text-slate-800 dark:text-white">Regla clave · </span>{workout.key_rule}
+                    <span className="font-semibold text-slate-800 dark:text-white">Regla clave · </span>{workout.key_rule}
                 </div>
             )}
             {rows.length > 0 && <FitDownload workout={workout} />}

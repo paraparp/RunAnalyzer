@@ -27,7 +27,7 @@ const PROVIDER_METADATA = {
     icon: SparklesIcon,
     theme: {
       badge: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800',
-      activeRing: 'ring-blue-500 border-blue-500 bg-blue-50/70 dark:bg-blue-950/40',
+      activeRing: 'ring-accent border-accent bg-blue-50/70 dark:bg-blue-950/40',
       tag: 'bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200',
       dot: 'bg-slate-950 text-white dark:bg-white dark:text-slate-950',
     },
@@ -201,7 +201,7 @@ const ModelSelector = ({
         </button>
 
         {isExpanded && (
-          <div className="absolute right-0 mt-2 w-72 p-2 bg-white dark:bg-[#0c0e12] border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl z-50">
+          <div className="absolute right-0 mt-2 w-72 p-2 bg-white dark:bg-[#0f1011] border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl z-50">
             {renderGroupsList()}
           </div>
         )}
@@ -222,7 +222,7 @@ const ModelSelector = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar modelo..."
-              className="w-full text-xs pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-400"
+              className="w-full text-xs pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white placeholder-slate-400 focus:outline-none focus:border-accent"
             />
           </div>
         )}
@@ -236,7 +236,7 @@ const ModelSelector = ({
             return (
               <div key={g.provider} className="space-y-1.5">
                 {/* Encabezado del Proveedor */}
-                <div className="flex items-center justify-between px-1.5 text-label font-bold text-slate-500 dark:text-white/45 uppercase">
+                <div className="flex items-center justify-between px-1.5 text-label font-semibold text-slate-500 dark:text-white/45 ">
                   <div className="flex items-center gap-1.5">
                     <IconComponent className="w-3 h-3 text-slate-500 dark:text-white/55" />
                     <span>{meta.label}</span>
@@ -271,7 +271,7 @@ const ModelSelector = ({
                             </span>
                             {tag && (
                               <span
-                                className={`text-label font-medium px-1.5 py-0.2 rounded-md shrink-0 uppercase ${
+                                className={`text-label font-medium px-1.5 py-0.2 rounded-md shrink-0  ${
                                   isSelected
                                     ? 'bg-blue-200/70 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
                                     : 'bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-white/75'
@@ -288,7 +288,7 @@ const ModelSelector = ({
                             <CheckIcon className="w-3.5 h-3.5" />
                           </div>
                         ) : (
-                          <div className="w-4 h-4 rounded-full border border-slate-300 dark:border-white/20 group-hover:border-blue-400 shrink-0" />
+                          <div className="w-4 h-4 rounded-full border border-slate-300 dark:border-white/20 group-hover:border-slate-300 shrink-0" />
                         )}
                       </button>
                     );
@@ -313,7 +313,7 @@ const ModelSelector = ({
     <div className={`space-y-2 ${className}`}>
       {showLabel && (
         <div className="flex items-center justify-between">
-          <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">
+          <span className="text-xs font-medium text-slate-500 dark:text-white/55">
             Motor IA
           </span>
           {isLoading && (
@@ -332,7 +332,7 @@ const ModelSelector = ({
         onClick={() => setIsExpanded((prev) => !prev)}
         className={`w-full flex items-center justify-between gap-3 p-2.5 rounded-xl border transition-all text-left group ${
           isExpanded
-            ? 'border-blue-400 bg-blue-50/50 dark:bg-blue-950/30 ring-2 ring-blue-500/20'
+            ? 'border-accent bg-blue-50/50 dark:bg-blue-950/30 ring-2 ring-accent/20'
             : 'border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.06] hover:bg-slate-100/80 dark:hover:bg-white/[0.08] hover:border-slate-300'
         } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer shadow-xs'}`}
         aria-expanded={isExpanded}
@@ -349,12 +349,12 @@ const ModelSelector = ({
           {/* Información del modelo */}
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-800 dark:text-white truncate">
+              <span className="text-xs font-semibold text-slate-800 dark:text-white truncate">
                 {currentParsed.title}
               </span>
               {currentParsed.tag && (
                 <span
-                  className={`text-label font-bold px-1.5 py-0.2 rounded-md shrink-0 uppercase ${currentMeta.theme.tag}`}
+                  className={`text-label font-semibold px-1.5 py-0.2 rounded-md shrink-0  ${currentMeta.theme.tag}`}
                 >
                   {currentParsed.tag}
                 </span>
@@ -367,8 +367,8 @@ const ModelSelector = ({
         </div>
 
         {/* Indicador de alternancia */}
-        <div className="flex items-center gap-1 text-slate-500 dark:text-white/55 group-hover:text-blue-500 transition-colors shrink-0">
-          <span className="text-label font-bold uppercase hidden sm:inline">
+        <div className="flex items-center gap-1 text-slate-500 dark:text-white/55 group-hover:text-accent transition-colors shrink-0">
+          <span className="text-xs font-medium hidden sm:inline">
             {isExpanded ? 'Cerrar' : 'Cambiar'}
           </span>
           {isExpanded ? (
@@ -381,7 +381,7 @@ const ModelSelector = ({
 
       {/* Panel Desplegable de Selección de Modelos */}
       {isExpanded && (
-        <div className="p-3 bg-white dark:bg-[#0c0e12] border border-slate-200 dark:border-white/10 rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-1 duration-150">
+        <div className="p-3 bg-white dark:bg-[#0f1011] border border-slate-200 dark:border-white/10 rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-1 duration-150">
           {renderGroupsList()}
         </div>
       )}

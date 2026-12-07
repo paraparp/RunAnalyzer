@@ -198,30 +198,30 @@ export default function ConsistencyHeatmap({ activities }) {
           { label: t('consistency.stats.best_streak'), value: consistencyStats.longestStreak, unit: t('dashboard.days', 'días'), color: "text-teal-700 dark:text-teal-300", icon: TrophyIcon },
           { label: t('consistency.stats.consistency'), value: `${consistencyStats.weeksWith3}/${consistencyStats.totalWeeks}`, unit: t('dashboard.weeks_min', 'semanas ≥3'), color: "text-amber-600 dark:text-amber-300", icon: CheckBadgeIcon }
         ].map((card, i) => (
-          <div key={i} className="bg-white dark:bg-white/[0.03] rounded-2xl p-6 border border-slate-100 dark:border-white/10 shadow-sm transition-all hover:shadow-md group">
+          <div key={i} className="card rounded-lg p-6 transition-colors group">
             <div className="flex justify-between items-start mb-3">
               <div className="p-2 bg-slate-50 dark:bg-white/[0.04] rounded-xl text-slate-500 dark:text-white/55 group-hover:text-slate-600 transition-colors">
                 <card.icon className="w-5 h-5" />
               </div>
-              <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55 text-right">{card.label}</div>
+              <div className="text-xs font-medium text-slate-500 dark:text-white/55 text-right">{card.label}</div>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <p className={`text-3xl font-black tabular-nums transition-transform group-hover:translate-x-1 ${card.color}`}>{card.value}</p>
-              <p className="text-label font-bold text-slate-500 dark:text-white/55 uppercase tracking-tighter">{card.unit}</p>
+              <p className={`text-3xl font-semibold tabular-nums transition-transform group-hover:translate-x-1 ${card.color}`}>{card.value}</p>
+              <p className="text-label font-semibold text-slate-500 dark:text-white/55 tracking-tighter">{card.unit}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Heatmap */}
-      <div className="bg-white dark:bg-[#0c0e12] rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-xl">
+      <div className="bg-white dark:bg-[#0f1011] rounded-3xl border border-slate-100 dark:border-white/10 p-8 shadow-xl">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <div className="bg-emerald-600 text-white p-1 rounded-lg">
                 <SparklesIcon className="w-4 h-4" />
               </div>
-              <h3 className="text-slate-900 dark:text-white font-black text-xl uppercase tracking-tight">{t('consistency.title')}</h3>
+              <h3 className="text-slate-900 dark:text-white font-semibold text-xl tracking-tight">{t('consistency.title')}</h3>
             </div>
             <p className="text-slate-500 dark:text-white/55 text-sm font-medium leading-relaxed max-w-2xl">
               {t('consistency.subtitle')}
@@ -234,7 +234,7 @@ export default function ConsistencyHeatmap({ activities }) {
                 <button
                   key={y}
                   onClick={() => setSelectedYear(y)}
-                  className={`px-3 py-1.5 rounded-lg text-label font-bold uppercase transition-all ${selectedYear === y ? 'bg-white dark:bg-white/[0.03] text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white'}`}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${selectedYear === y ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white'}`}
                 >
                   {y}
                 </button>
@@ -250,7 +250,7 @@ export default function ConsistencyHeatmap({ activities }) {
                 <button
                   key={m.id}
                   onClick={() => setMetric(m.id)}
-                  className={`px-3 py-1.5 rounded-lg text-label font-bold uppercase transition-all ${metric === m.id ? 'bg-white dark:bg-white/[0.03] text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white'}`}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${metric === m.id ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white'}`}
                 >
                   {m.label}
                 </button>
@@ -266,7 +266,7 @@ export default function ConsistencyHeatmap({ activities }) {
               {monthPositions.map(({ month, weekIndex }) => (
                 <span
                   key={month}
-                  className="text-label text-slate-500 dark:text-white/55 font-bold uppercase tracking-tighter"
+                  className="text-label text-slate-500 dark:text-white/55 font-semibold tracking-tighter"
                   style={{ position: 'absolute', left: `${weekIndex * 15}px` }}
                 >
                   {MONTH_LABELS[month]}
@@ -279,7 +279,7 @@ export default function ConsistencyHeatmap({ activities }) {
               <div className="flex flex-col gap-[4px] mr-2">
                 {DAY_LABELS.map((label, i) => (
                   <div key={i} className="h-[12px] flex items-center">
-                    <span className="text-label text-slate-500 dark:text-white/55 font-bold uppercase tracking-tighter w-6 text-right leading-none">{label}</span>
+                    <span className="text-label text-slate-500 dark:text-white/55 font-semibold tracking-tighter w-6 text-right leading-none">{label}</span>
                   </div>
                 ))}
               </div>
@@ -311,7 +311,7 @@ export default function ConsistencyHeatmap({ activities }) {
 
             {/* Legend */}
             <div className="flex items-center gap-3 mt-8 ml-10">
-              <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{t('dashboard.less', 'Menos')}</span>
+              <span className="text-xs font-medium text-slate-500 dark:text-white/55">{t('dashboard.less', 'Menos')}</span>
               <div className="flex gap-1.5 p-1 bg-white dark:bg-white/[0.03] rounded-lg border border-slate-100 dark:border-white/10 shadow-sm">
                 <div className="w-[12px] h-[12px] rounded-sm bg-slate-100/60 dark:bg-white/[0.04]" />
                 <div className={`w-[12px] h-[12px] rounded-sm ${metric === 'load' ? 'bg-rose-100 dark:bg-rose-400/10' : 'bg-emerald-100 dark:bg-emerald-400/10'}`} />
@@ -320,7 +320,7 @@ export default function ConsistencyHeatmap({ activities }) {
                 <div className={`w-[12px] h-[12px] rounded-sm ${metric === 'load' ? 'bg-rose-500' : 'bg-emerald-500'}`} />
                 <div className={`w-[12px] h-[12px] rounded-sm ${metric === 'load' ? 'bg-rose-700' : 'bg-emerald-700'}`} />
               </div>
-              <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{t('dashboard.more', 'Más')}</span>
+              <span className="text-xs font-medium text-slate-500 dark:text-white/55">{t('dashboard.more', 'Más')}</span>
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 // localStorage (app_theme); index.html la aplica antes del bundle para que no
 // haya destello del tema contrario al cargar.
 const STORAGE_KEY = 'app_theme';
-const THEME_COLORS = { light: '#f6f7f9', dark: '#07090d' };
+const THEME_COLORS = { light: '#f6f7f9', dark: '#08090a' };
 const media = typeof window !== 'undefined' && window.matchMedia
   ? window.matchMedia('(prefers-color-scheme: dark)')
   : null;

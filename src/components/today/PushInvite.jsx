@@ -32,19 +32,19 @@ export default function PushInvite() {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3 p-3 rounded border border-teal-200 bg-teal-50 text-sm text-teal-900 dark:border-teal-900 dark:bg-teal-950/40 dark:text-teal-100">
-      <BellAlertIcon className="w-5 h-5 shrink-0" />
-      <p className="flex-1 min-w-[12rem]">
-        <span className="font-semibold">¿Te aviso con la sesión de cada día?</span>{' '}
+    <div className="card rounded-lg flex flex-wrap items-center gap-3 px-4 py-2.5 text-[13px]">
+      <BellAlertIcon className="w-4 h-4 shrink-0 text-brand-600 dark:text-brand-300" />
+      <p className="flex-1 min-w-[12rem] text-[#62666d] dark:text-[#8a8f98]">
+        <span className="font-medium text-[#1b1c1f] dark:text-[#f7f8f8]">¿Te aviso con la sesión de cada día?</span>{' '}
         Por la mañana, lo que toca; al correr, cómo te ha ido.
         {error && <span className="block text-xs text-rose-600 dark:text-rose-300">{error}</span>}
       </p>
-      <div className="flex gap-2">
-        <button type="button" onClick={activate} disabled={busy} className="h-8 px-3 rounded bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer">
-          {busy ? 'Activando…' : 'Activar'}
-        </button>
-        <button type="button" onClick={later} className="h-8 px-3 rounded text-xs font-semibold text-teal-800 hover:underline dark:text-teal-200 cursor-pointer">
+      <div className="flex gap-1">
+        <button type="button" onClick={later} className="btn-ghost">
           Ahora no
+        </button>
+        <button type="button" onClick={activate} disabled={busy} className="btn">
+          {busy ? 'Activando…' : 'Activar'}
         </button>
       </div>
     </div>

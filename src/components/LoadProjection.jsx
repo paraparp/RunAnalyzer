@@ -72,7 +72,7 @@ export default function LoadProjection({ pmc, activities }) {
 
   return (
     <Card className="shadow-lg border-slate-200 dark:border-white/10">
-      <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('projection.title')}</Title>
+      <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('projection.title')}</Title>
       <Text className="text-slate-500 dark:text-white/55 text-xs mb-4">
         {rd
           ? t('projection.subtitle_race', { race: race?.name || t('projection.race'), n: projection.n_planned })
@@ -82,18 +82,18 @@ export default function LoadProjection({ pmc, activities }) {
       {rd && (
         <div className="grid grid-cols-3 gap-3 mb-4">
           <div>
-            <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{t('projection.race_ctl')}</p>
-            <p className="text-2xl font-black tabular-nums text-slate-800 dark:text-white">{Math.round(rd.ctl)}</p>
+            <p className="text-xs font-medium text-slate-500 dark:text-white/55">{t('projection.race_ctl')}</p>
+            <p className="text-2xl font-semibold tabular-nums text-slate-800 dark:text-white">{Math.round(rd.ctl)}</p>
           </div>
           <div>
-            <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{t('projection.race_tsb')}</p>
-            <p className="text-2xl font-black tabular-nums" style={{ color: FORM_COLOR[formKey] }}>
+            <p className="text-xs font-medium text-slate-500 dark:text-white/55">{t('projection.race_tsb')}</p>
+            <p className="text-2xl font-semibold tabular-nums" style={{ color: FORM_COLOR[formKey] }}>
               {rd.tsb > 0 ? '+' : ''}{Math.round(rd.tsb)}
             </p>
           </div>
           <div>
-            <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{t('projection.peak')}</p>
-            <p className="text-2xl font-black tabular-nums text-slate-800 dark:text-white">{Math.round(projection.peak.ctl)}</p>
+            <p className="text-xs font-medium text-slate-500 dark:text-white/55">{t('projection.peak')}</p>
+            <p className="text-2xl font-semibold tabular-nums text-slate-800 dark:text-white">{Math.round(projection.peak.ctl)}</p>
             <p className="text-xs text-slate-500 dark:text-white/55">{shortDate(projection.peak.date)}</p>
           </div>
         </div>

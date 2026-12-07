@@ -3,71 +3,72 @@
 @tailwind utilities;
 
 :root {
-  --bg-main: #f4f6fb;
+  /* Estilo Linear (ver .claude/linear.design.md): canvas casi blanco,
+     superficies que suben por escalones con hairlines y un único acento aguamarina. */
+  --bg-main: #f7f8f8;
   --bg-card: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --accent-primary: #2563eb;
-  --accent-secondary: #0ea5e9;
-  --border-light: 1px solid #e2e8f0;
+  --text-primary: #1b1c1f;
+  --text-secondary: #3c3f45;
+  --text-muted: #8a8f98;
+  --accent-primary: theme('colors.brand.700');
+  --accent-secondary: theme('colors.brand.300');
+  --border-light: 1px solid #e6e7ea;
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --font-main: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-main: 'Inter', 'SF Pro Text', ui-sans-serif, system-ui, sans-serif;
   --sidebar-width: 260px;
-  --radius: 2px;
+  --radius: 6px;
 
   /* Tokens semánticos del tema (canales RGB, se usan con alfa en Tailwind). */
-  --bg:            246 247 249;  /* fondo de página */
-  --surface:       255 255 255;  /* tarjeta */
-  --surface-2:     241 243 246;  /* hundido / hover */
-  --line:          15 23 42;     /* bordes: se usa con alfa, p. ej. /10 */
-  --ink:           10 12 16;
-  --ink-muted:     71 85 105;
-  --accent:        15 118 110;   /* teal-700: legible sobre blanco */
-  --accent-2:      194 65 12;    /* orange-700 */
+  --bg: 252 252 253;      /* panel de contenido (el canvas del shell va un escalón por debajo) */
+  --surface: 255 255 255; /* tarjeta */
+  --surface-2: 243 244 246; /* hundido / hover */
+  --line: 27 28 31;       /* bordes: se usa con alfa, p. ej. /10 */
+  --ink: 27 28 31;
+  --ink-muted: 98 102 109;
+  /* --accent y --brand-* los genera tailwind.config.js desde src/lib/brand.js. */
+  --accent-2: 194 65 12;  /* orange-700 */
 
   /* Colores neutros de gráficos (Recharts, Leaflet, SVG): los lee lib/palette.js. */
-  --c-ink: #0f172a;
-  --c-ink-secondary: #475569;
-  --c-ink-muted: #64748b;
-  --c-ink-faint: #94a3b8;
-  --c-hairline-strong: #cbd5e1;
-  --c-hairline: #e2e8f0;
-  --c-hairline-soft: #f1f5f9;
-  --c-sunken: #f8fafc;
+  --c-ink: #1b1c1f;
+  --c-ink-secondary: #3c3f45;
+  --c-ink-muted: #62666d;
+  --c-ink-faint: #8a8f98;
+  --c-hairline-strong: #d0d3d9;
+  --c-hairline: #e6e7ea;
+  --c-hairline-soft: #f0f1f3;
+  --c-sunken: #f7f8f8;
   --c-paper: #ffffff;
 
   color-scheme: light;
 }
 
 .dark {
-  --bg-main: #07090d;
-  --bg-card: rgba(255, 255, 255, 0.03);
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.75);
-  --text-muted: rgba(255, 255, 255, 0.55);
-  --accent-primary: #5eead4;
-  --border-light: 1px solid rgba(255, 255, 255, 0.1);
+  --bg-main: #08090a;
+  --bg-card: #0f1011;
+  --text-primary: #f7f8f8;
+  --text-secondary: #d0d6e0;
+  --text-muted: #8a8f98;
+  --accent-primary: theme('colors.brand.300');
+  --border-light: 1px solid #23252a;
 
-  --bg:            7 9 13;       /* #07090d, el de la landing */
-  --surface:       255 255 255;  /* se usa con alfa 0.03–0.06 */
-  --surface-2:     255 255 255;
-  --line:          255 255 255;
-  --ink:           255 255 255;
-  --ink-muted:     255 255 255;  /* con alfa /55 */
-  --accent:        94 234 212;   /* teal-300 */
-  --accent-2:      253 186 116;  /* orange-300 */
+  --bg: 15 16 17;         /* panel de contenido #0f1011; el canvas del shell es #08090a */
+  --surface: 255 255 255; /* se usa con alfa 0.03–0.06 */
+  --surface-2: 255 255 255;
+  --line: 255 255 255;
+  --ink: 247 248 248;     /* #f7f8f8 */
+  --ink-muted: 247 248 248; /* con alfa /55 */
+  --accent-2: 253 186 116; /* orange-300 */
 
-  --c-ink: #f8fafc;
-  --c-ink-secondary: rgba(255, 255, 255, 0.75);
-  --c-ink-muted: rgba(255, 255, 255, 0.55);
-  --c-ink-faint: rgba(255, 255, 255, 0.35);
-  --c-hairline-strong: rgba(255, 255, 255, 0.2);
-  --c-hairline: rgba(255, 255, 255, 0.1);
-  --c-hairline-soft: rgba(255, 255, 255, 0.06);
-  --c-sunken: #0c0e12;
-  --c-paper: #0c0e12;
+  --c-ink: #f7f8f8;
+  --c-ink-secondary: #d0d6e0;
+  --c-ink-muted: #8a8f98;
+  --c-ink-faint: #62666d;
+  --c-hairline-strong: #34343a;
+  --c-hairline: #23252a;
+  --c-hairline-soft: #18191a;
+  --c-sunken: #0f1011;
+  --c-paper: #141516;
 
   color-scheme: dark;
 }
@@ -76,24 +77,74 @@
    En la capa base para que las utilidades (bg-transparent, border-0…) manden. */
 @layer base {
   .dark :where(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
-    background-color: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
+    background-color: #141516;
+    border-color: #34343a;
+    color: #f7f8f8;
   }
 
   .dark :where(input, textarea)::placeholder {
-    color: rgba(255, 255, 255, 0.4);
+    color: #62666d;
   }
 
   .dark :where(select) option {
-    background-color: #0c0e12;
+    background-color: #141516;
+  }
+
+  :where(h1, h2, h3) {
+    letter-spacing: -0.015em;
+  }
+
+  :where(input, select, textarea):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(var(--accent) / 0.35);
   }
 }
 
 @layer components {
-  .card    { @apply bg-white border border-slate-900/10 dark:bg-white/[0.03] dark:border-white/10; }
-  .card-hi { @apply bg-white border border-slate-900/10 dark:bg-white/[0.06] dark:border-white/15; }
-  .h-display { @apply font-black tracking-tighter text-ink; }
+  .card {
+    @apply bg-white border border-[#e6e7ea] dark:bg-[#141516] dark:border-[#23252a];
+  }
+
+  .card-hi {
+    @apply bg-white border border-[#d0d3d9] dark:bg-[#18191a] dark:border-[#34343a];
+  }
+
+  /* Botones Linear: 28px de alto, 13px, radio 6px. Uno primario por zona como mucho. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 h-7 px-2.5 rounded-md text-[13px] font-medium whitespace-nowrap
+      border border-[#e0e1e5] bg-white text-[#1b1c1f] shadow-[0_1px_1px_rgba(0,0,0,0.03)]
+      hover:bg-[#f4f5f8] hover:border-[#d0d3d9]
+      dark:border-[#2a2c31] dark:bg-[#18191a] dark:text-[#f7f8f8] dark:shadow-none dark:hover:bg-[#1f2023] dark:hover:border-[#34343a]
+      transition-colors duration-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/60;
+  }
+
+  /* Primario: aguamarina profunda con texto blanco en claro; aguamarina con texto
+     oscuro en oscuro (el blanco no llega a 4,5:1 sobre el tono claro). */
+  .btn-primary {
+    @apply btn border-transparent bg-brand-700 text-white hover:bg-brand-600 hover:border-transparent
+      dark:border-transparent dark:bg-brand-300 dark:text-[#08090a] dark:hover:bg-brand-200 dark:hover:border-transparent;
+  }
+
+  .btn-ghost {
+    @apply btn border-transparent bg-transparent shadow-none text-[#62666d] hover:text-[#1b1c1f] hover:bg-[#1b1c1f]/[0.05] hover:border-transparent
+      dark:border-transparent dark:bg-transparent dark:text-[#8a8f98] dark:hover:text-[#f7f8f8] dark:hover:bg-white/[0.05] dark:hover:border-transparent;
+  }
+
+  /* Etiqueta de propiedad (columna izquierda de un panel de propiedades). */
+  .prop-label {
+    @apply text-[13px] text-[#62666d] dark:text-[#8a8f98];
+  }
+
+  /* Cabecera de sección del sidebar / de grupo. */
+  .section-label {
+    @apply text-xs font-medium text-[#8a8f98] dark:text-[#62666d];
+  }
+
+  /* Display Linear: semibold con tracking negativo, nunca black. */
+  .h-display {
+    @apply font-semibold tracking-[-0.03em] text-ink;
+  }
 }
 
 body {
@@ -104,15 +155,17 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv01', 'ss03';
+  letter-spacing: -0.005em;
 }
 
 ::selection {
-  background-color: #ccfbf1;
-  color: #0f172a;
+  background-color: theme('colors.brand.100');
+  color: #1b1c1f;
 }
 
 .dark ::selection {
-  background-color: rgba(94, 234, 212, 0.3);
+  background-color: theme('colors.brand.600 / 45%');
   color: #ffffff;
 }
 
@@ -129,9 +182,10 @@ textarea {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   vertical-align: middle;
 }
-/* Banda de las herramientas de IA: teal a naranja, como la landing. */
+
+/* Banda de las herramientas de IA: aguamarina plano, sin degradados. */
 .kinetic-gradient {
-  background: linear-gradient(90deg, #14b8a6 0%, #fb923c 100%);
+  background: theme('colors.brand.600');
 }
 
 /* Animations */
@@ -144,6 +198,7 @@ textarea {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -154,6 +209,7 @@ textarea {
   from {
     transform: translateX(-100%);
   }
+
   to {
     transform: translateX(0);
   }
@@ -163,6 +219,7 @@ textarea {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-100%);
   }
@@ -187,21 +244,23 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 2px;
+  background: #d0d3d9;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #8a8f98;
 }
 
 /* Landing Page Animations */
 @keyframes pulse-slow {
+
   0%,
   100% {
     opacity: 0.4;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.7;
     transform: scale(1.1);
@@ -213,10 +272,12 @@ textarea {
 }
 
 @keyframes gradient-x {
+
   0%,
   100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
@@ -229,66 +290,66 @@ textarea {
 
 /* Tremor overrides — Kinetic style */
 .tremor-TableRow-row:hover {
-  background-color: #f0fdfa !important;
+  background-color: #f4f5f8 !important;
 }
 
 .dark .tremor-TableRow-row:hover {
-  background-color: rgba(255, 255, 255, 0.04) !important;
+  background-color: #141516 !important;
 }
 
 .tremor-TableHeaderCell-tableHeaderCell {
-  font-weight: 700 !important;
-  font-size: 11px !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.06em !important;
-  color: #64748b !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #8a8f98 !important;
 }
 
 .dark .tremor-TableHeaderCell-tableHeaderCell {
-  color: rgba(255, 255, 255, 0.55) !important;
+  color: #8a8f98 !important;
 }
 
 /* Cards */
 .tremor-Card-root {
   border-radius: var(--radius) !important;
-  border: 1px solid rgba(226,232,240,0.7) !important;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04) !important;
+  border: 1px solid #e6e7ea !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
   background: #ffffff !important;
 }
 
 .dark .tremor-Card-root {
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid #23252a !important;
   box-shadow: none !important;
-  background: rgba(255, 255, 255, 0.03) !important;
+  background: #141516 !important;
 }
 
 /* Title inside cards */
 .tremor-Title-root {
   font-size: 15px !important;
-  font-weight: 700 !important;
-  color: #0f172a !important;
-  letter-spacing: -0.01em !important;
+  font-weight: 500 !important;
+  color: #1b1c1f !important;
+  letter-spacing: -0.015em !important;
 }
 
 .dark .tremor-Title-root {
-  color: #ffffff !important;
+  color: #f7f8f8 !important;
 }
 
 /* Text inside cards */
 .tremor-Text-root {
-  color: #64748b !important;
+  color: #62666d !important;
   font-size: 14px !important;
 }
 
 .dark .tremor-Text-root {
-  color: rgba(255, 255, 255, 0.55) !important;
+  color: #8a8f98 !important;
 }
 
 /* Tooltip por defecto de Recharts: lleva fondo blanco en línea. */
 .dark .recharts-default-tooltip {
-  background-color: #0c0e12 !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  color: #ffffff;
+  background-color: #18191a !important;
+  border-color: #34343a !important;
+  color: #f7f8f8;
 }
 
 .dark .recharts-tooltip-cursor {
@@ -300,24 +361,22 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Shell oscuro (sidebar, cabecera): mismo lenguaje que la landing —
-   negro #07090d con un halo teal arriba y naranja abajo. */
+/* Shell oscuro: estilo Linear, sin halos. El área de contenido es un panel
+   un escalón por encima del canvas del sidebar. */
 @layer utilities {
   .shell-glow {
-    background-image:
-      radial-gradient(120% 40% at 0% 0%, rgba(94, 234, 212, 0.08), transparent 60%),
-      radial-gradient(120% 35% at 100% 100%, rgba(251, 146, 60, 0.07), transparent 60%);
+    background-image: none;
   }
 }
 
 
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: #34343a;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: #62666d;
 }
 
 /* Overlay for mobile sidebar */
@@ -337,8 +396,13 @@ textarea {
 /* El esqueleto de carga espera un instante antes de verse: si el chunk ya está
    en caché no llega a pintarse y no hay parpadeo. */
 @keyframes skeletonIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .skeleton-delay {
@@ -350,6 +414,7 @@ textarea {
   position: relative;
   overflow: hidden;
 }
+
 .skeleton-shimmer::after {
   content: '';
   position: absolute;
@@ -358,36 +423,61 @@ textarea {
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
   animation: shimmer 1.6s ease-in-out infinite;
 }
+
 .dark .skeleton-shimmer::after {
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
 }
+
 @keyframes shimmer {
-  100% { transform: translateX(100%); }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 /* Splash de arranque: aparece con retardo y barra indeterminada */
 .splash-in {
   animation: skeletonIn 0.3s ease-out 0.1s both;
 }
+
 .splash-bar {
   animation: splashBar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
+
 @keyframes splashBar {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(250%); }
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(250%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton-delay {
     animation: skeletonIn 0.01s linear 0.15s both;
   }
-  .skeleton-shimmer::after { animation: none; }
-  .splash-bar { animation: none; width: 100%; opacity: 0.5; }
+
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+
+  .splash-bar {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
 }
 
 /* Hide scrollbar for nav tabs */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 /* Portada (Hoy): los bloques entran escalonados, subiendo y apareciendo. */
 @keyframes todayRise {
@@ -395,20 +485,40 @@ textarea {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.today-stagger > * {
+.today-stagger>* {
   animation: todayRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.today-stagger > *:nth-child(2) { animation-delay: 60ms; }
-.today-stagger > *:nth-child(3) { animation-delay: 120ms; }
-.today-stagger > *:nth-child(4) { animation-delay: 180ms; }
-.today-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.today-stagger>*:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.today-stagger>*:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.today-stagger>*:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.today-stagger>*:nth-child(5) {
+  animation-delay: 200ms;
+}
+
+.today-stagger>*:nth-child(6) {
+  animation-delay: 250ms;
+}
+
+.today-stagger>*:nth-child(7) {
+  animation-delay: 300ms;
+}
 
 .today-stagger h2,
 .today-stagger h3,
@@ -417,24 +527,35 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .today-stagger > * {
+  .today-stagger>* {
     animation: none;
   }
 }
 
 /* Sensación de app nativa en móvil (sobre todo instalada como PWA). */
-html, body {
-  overscroll-behavior-y: none;          /* sin rebote ni pull-to-refresh del navegador */
+html,
+body {
+  overscroll-behavior-y: none;
+  /* sin rebote ni pull-to-refresh del navegador */
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
+
 /* Reserva el hueco del scrollbar: el contenido no salta al cambiar entre vistas cortas y largas. */
 html {
   scrollbar-gutter: stable;
 }
-button, a, [role="button"], nav, header, aside {
+
+button,
+a,
+[role="button"],
+nav,
+header,
+aside {
   -webkit-user-select: none;
   user-select: none;
-  -webkit-touch-callout: none;          /* sin menú contextual al mantener pulsado */
-  touch-action: manipulation;           /* sin retraso de 300 ms ni zoom por doble toque */
+  -webkit-touch-callout: none;
+  /* sin menú contextual al mantener pulsado */
+  touch-action: manipulation;
+  /* sin retraso de 300 ms ni zoom por doble toque */
 }

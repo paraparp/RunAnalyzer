@@ -22,7 +22,7 @@ function TrendBadge({ pct }) {
   const up = pct >= 1, down = pct <= -1;
   const Icon = up ? ArrowTrendingUpIcon : down ? ArrowTrendingDownIcon : MinusIcon;
   const cls = up ? 'text-emerald-600 dark:text-emerald-300' : down ? 'text-rose-600 dark:text-rose-300' : 'text-slate-500 dark:text-white/55';
-  return <span className={`inline-flex items-center gap-1 text-xs font-bold ${cls}`}><Icon className="w-4 h-4" />{pct > 0 ? '+' : ''}{pct}%/90 d</span>;
+  return <span className={`inline-flex items-center gap-1 text-xs font-semibold ${cls}`}><Icon className="w-4 h-4" />{pct > 0 ? '+' : ''}{pct}%/90 d</span>;
 }
 
 function RouteMiniMap({ positions }) {
@@ -51,7 +51,7 @@ function RouteDetail({ route, onOpenActivity }) {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2 bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-200 dark:border-white/10 p-4">
+        <div className="card rounded-lg lg:col-span-2 p-4">
           <p className="text-sm text-slate-700 dark:text-white/75 mb-3">{describeTrend(route)}</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -82,7 +82,7 @@ function RouteDetail({ route, onOpenActivity }) {
         <RouteMiniMap positions={route.positions} />
       </div>
 
-      <div className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-200 dark:border-white/10 overflow-x-auto">
+      <div className="card rounded-lg overflow-x-auto">
         <table className="w-full text-sm tabular-nums">
           <thead className="text-xs text-slate-500 dark:text-white/55 text-left">
             <tr>
@@ -99,7 +99,7 @@ function RouteDetail({ route, onOpenActivity }) {
               <tr key={s.id} onClick={() => onOpenActivity?.(s.id)} className="border-t border-slate-100 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/[0.05] cursor-pointer">
                 <td className="px-4 py-1.5">
                   {fmtDate(s.date)}
-                  {route.best?.id === s.id && <span className="ml-2 px-1.5 py-px rounded text-[10px] font-bold uppercase bg-amber-100 dark:bg-amber-400/10 text-amber-800 dark:text-amber-200">Mejor GAP</span>}
+                  {route.best?.id === s.id && <span className="ml-2 px-1.5 py-px rounded text-[10px] font-semibold bg-amber-100 dark:bg-amber-400/10 text-amber-800 dark:text-amber-200">Mejor GAP</span>}
                 </td>
                 <td className="px-4 py-1.5">{s.moving_s ? formatDuration(s.moving_s) : '—'}</td>
                 <td className="px-4 py-1.5">{s.speed_ms ? `${formatPaceFromSpeed(s.speed_ms)}/km` : '—'}</td>
@@ -135,9 +135,9 @@ export default function RouteProgression({ activities, onOpenActivity }) {
         {routes.map((r, i) => (
           <button
             key={r.id} type="button" onClick={() => setSelectedId(r.id)}
-            className={`shrink-0 text-left rounded-xl border px-3 py-2 min-w-44 transition-colors ${selected.id === r.id ? 'border-blue-500 bg-teal-50 dark:bg-teal-400/10' : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] hover:border-slate-400'}`}
+            className={`shrink-0 text-left rounded-xl border px-3 py-2 min-w-44 transition-colors ${selected.id === r.id ? 'border-accent bg-teal-50 dark:bg-teal-400/10' : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] hover:border-slate-400'}`}
           >
-            <p className="text-sm font-bold text-slate-900 dark:text-white truncate max-w-52">{r.name ?? `Recorrido ${i + 1}`}</p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white truncate max-w-52">{r.name ?? `Recorrido ${i + 1}`}</p>
             <p className="text-xs text-slate-500 dark:text-white/55">{r.distance_km} km · {r.sessions.length} veces</p>
             <div className="mt-1 flex items-center justify-between gap-2">
               <span className="text-xs text-slate-600 dark:text-white/75">GAP med. {r.median_gap_ms ? formatPaceFromSpeed(r.median_gap_ms) : '—'}</span>

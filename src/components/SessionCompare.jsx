@@ -115,7 +115,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
     return (
       <div className="card rounded-md p-4">
         <p className="text-sm text-slate-500 dark:text-white/55 mb-2">{t('session.not_found')}</p>
-        <button type="button" onClick={onBack} className="text-sm font-bold text-accent hover:underline">{t('session.back')}</button>
+        <button type="button" onClick={onBack} className="text-sm font-semibold text-accent hover:underline">{t('session.back')}</button>
       </div>
     );
   }
@@ -128,7 +128,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
 
   // ── Piezas ───────────────────────────────────────────────────────────────
   const tag = (letter, color) => (
-    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white" style={{ background: color }}>
+    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white" style={{ background: color }}>
       {letter}
     </span>
   );
@@ -175,7 +175,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
                     {(() => {
                       const m = sessionMatch(a, x);
                       return m && (
-                        <span title={t('compare.match.title')} className={`shrink-0 w-10 text-center rounded-sm text-[11px] font-bold tabular-nums ${MATCH_TONE(m.pct)}`}>
+                        <span title={t('compare.match.title')} className={`shrink-0 w-10 text-center rounded-sm text-[11px] font-semibold tabular-nums ${MATCH_TONE(m.pct)}`}>
                           {m.pct}%
                         </span>
                       );
@@ -272,10 +272,10 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
           {form ? (
             // La cifra de forma, grande: es la respuesta a "¿estoy mejor o peor?".
             <div className="shrink-0 text-center">
-              <p className={`text-2xl sm:text-3xl font-black tabular-nums leading-none ${verdict.outcome === 'better' ? 'text-emerald-600 dark:text-emerald-400' : verdict.outcome === 'worse' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-700 dark:text-white/80'}`}>
+              <p className={`text-2xl sm:text-3xl font-semibold tabular-nums leading-none ${verdict.outcome === 'better' ? 'text-emerald-600 dark:text-emerald-400' : verdict.outcome === 'worse' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-700 dark:text-white/80'}`}>
                 {form.pct > 0 ? '+' : form.pct < 0 ? '−' : ''}{Math.abs(form.pct)}%
               </p>
-              <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-white/50">{t('compare.form.label')}</p>
+              <p className="mt-0.5 text-[10px] font-semibold text-slate-500 dark:text-white/50">{t('compare.form.label')}</p>
             </div>
           ) : (
             <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${o.icon}`}>
@@ -283,7 +283,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
             </span>
           )}
           <div className="min-w-0">
-            <h3 className="text-base sm:text-lg font-black tracking-tight leading-tight text-slate-950 dark:text-white">
+            <h3 className="text-base sm:text-lg font-semibold tracking-tight leading-tight text-slate-950 dark:text-white">
               {form && verdict.outcome !== 'unknown'
                 ? t(`compare.form.trend_${verdict.outcome}`, { pct: Math.abs(form.pct), date: when(older) })
                 : t(`compare.verdict.${verdict.outcome}`)}
@@ -311,7 +311,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
             {match && (
               <li
                 title={t('compare.match.detail', match.parts)}
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold ${MATCH_TONE(match.pct)}`}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${MATCH_TONE(match.pct)}`}
               >
                 {t('compare.match.chip', { pct: match.pct })}
               </li>
@@ -333,7 +333,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
         {/* Gráfico km a km: pulso / eficiencia / ritmo */}
         <section className="card rounded-md p-3 lg:order-2">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <h3 className="text-sm font-bold text-slate-950 dark:text-white">{t('compare.splits_title')}</h3>
+            <h3 className="text-sm font-semibold text-slate-950 dark:text-white">{t('compare.splits_title')}</h3>
             {km.length > 0 && (
               <p className="flex-1 min-w-[10rem] text-xs text-slate-600 dark:text-white/65">
                 {t(`compare.km_summary_${active}`, { b: winsB, a: winsA, n: km.length })}
@@ -391,7 +391,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
                     <li
                       key={p.km}
                       title={`km ${p.km} · A ${fmtVal(active, p[KM_METRICS[active].a])} · B ${fmtVal(active, p[KM_METRICS[active].b])} ${unit[active]}`}
-                      className={`flex-1 min-w-0 h-5 rounded-[2px] flex items-center justify-center text-[10px] font-black text-white ${w ? '' : 'bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-white/40'}`}
+                      className={`flex-1 min-w-0 h-5 rounded-[2px] flex items-center justify-center text-[10px] font-semibold text-white ${w ? '' : 'bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-white/40'}`}
                       style={w ? { background: w === 'B' ? COLOR_B : COLOR_A } : undefined}
                     >
                       {km.length <= 25 ? (w ?? '=') : ''}
@@ -411,10 +411,10 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
           <table className="w-full text-sm">
             <caption className="sr-only">{t('compare.numbers_title')}</caption>
             <thead>
-              <tr className="text-label font-bold uppercase text-slate-500 dark:text-white/45">
-                <th scope="col" className="text-left font-bold pb-1.5">{t('compare.numbers_title')}</th>
-                <th scope="col" className="text-right font-bold pb-1.5 px-2"><span className="inline-flex justify-end">{tag('A', COLOR_A)}</span></th>
-                <th scope="col" className="text-right font-bold pb-1.5 px-2"><span className="inline-flex justify-end">{tag('B', COLOR_B)}</span></th>
+              <tr className="text-xs font-medium text-slate-500 dark:text-white/45">
+                <th scope="col" className="text-left font-semibold pb-1.5">{t('compare.numbers_title')}</th>
+                <th scope="col" className="text-right font-semibold pb-1.5 px-2"><span className="inline-flex justify-end">{tag('A', COLOR_A)}</span></th>
+                <th scope="col" className="text-right font-semibold pb-1.5 px-2"><span className="inline-flex justify-end">{tag('B', COLOR_B)}</span></th>
                 <th scope="col" className="pb-1.5"><span className="sr-only">{t('compare.delta')}</span></th>
               </tr>
             </thead>
@@ -437,7 +437,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
                     <td className={`text-right py-1.5 px-2 tabular-nums font-semibold ${CELL[tone === 'good' ? 'bad' : tone === 'bad' ? 'good' : 'neutral']}`}>{r.aLabel}</td>
                     <td className={`text-right py-1.5 px-2 tabular-nums font-semibold ${CELL[tone]}`}>{r.bLabel}</td>
                     <td className="text-right py-1.5 pl-1 w-px whitespace-nowrap">
-                      {badge && <span className={`rounded-full px-2 py-px text-[11px] font-bold ${BADGE[tone]}`}>{badge}</span>}
+                      {badge && <span className={`rounded-full px-2 py-px text-[11px] font-semibold ${BADGE[tone]}`}>{badge}</span>}
                     </td>
                   </tr>
                 );
@@ -451,7 +451,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
       {evolution.points.length >= 2 && (
         <section className="card rounded-md p-3">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h3 className="text-sm font-bold text-slate-950 dark:text-white">{t('compare.evolution.title')}</h3>
+            <h3 className="text-sm font-semibold text-slate-950 dark:text-white">{t('compare.evolution.title')}</h3>
             <p className="flex-1 min-w-[12rem] text-xs text-slate-600 dark:text-white/65">
               {evolution.trend
                 ? t(
@@ -483,10 +483,10 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
                     if (!p || p.id == null) return null;
                     const x = byId.get(String(p.id));
                     return (
-                      <div className="rounded-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0c0e12] px-2 py-1.5 text-xs shadow">
+                      <div className="rounded-sm border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1011] px-2 py-1.5 text-xs shadow">
                         <p className="font-semibold text-slate-950 dark:text-white">{x?.name}</p>
                         <p className="text-slate-500 dark:text-white/55">{when(x)}</p>
-                        <p className="font-bold tabular-nums">{p.isRef ? t('compare.evolution.ref') : `${p.pct > 0 ? '+' : ''}${p.pct}% ${t('compare.form.label')}`}</p>
+                        <p className="font-semibold tabular-nums">{p.isRef ? t('compare.evolution.ref') : `${p.pct > 0 ? '+' : ''}${p.pct}% ${t('compare.form.label')}`}</p>
                       </div>
                     );
                   }}

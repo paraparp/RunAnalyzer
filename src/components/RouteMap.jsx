@@ -100,14 +100,14 @@ export default function RouteMap({ encoded, className = '', interactive = true, 
         <FitRoute bounds={points} padding={pad} />
       </MapContainer>
       {interactive && (
-        <div role="group" className="absolute top-2 right-2 z-[1000] flex rounded bg-white dark:bg-[#0c0e12] shadow-sm ring-1 ring-slate-200 dark:ring-white/10 p-0.5 text-xs font-semibold">
+        <div role="group" className="absolute top-2 right-2 z-[1000] flex rounded bg-white dark:bg-[#0f1011] shadow-sm ring-1 ring-slate-200 dark:ring-white/10 p-0.5 text-xs font-semibold">
           {['map', 'satellite'].map((l) => (
             <button
               key={l}
               type="button"
               aria-pressed={layer === l}
               onClick={(e) => { e.stopPropagation(); setLayer(l); }}
-              className={`px-2 py-0.5 rounded focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-500 ${layer === l ? 'bg-slate-900 text-white' : 'text-slate-500 dark:text-white/55 hover:text-slate-900 dark:hover:text-white'}`}
+              className={`px-2 py-0.5 rounded focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent ${layer === l ? 'bg-slate-900 text-white' : 'text-slate-500 dark:text-white/55 hover:text-slate-900 dark:hover:text-white'}`}
             >
               {t(`session.layer_${l}`)}
             </button>

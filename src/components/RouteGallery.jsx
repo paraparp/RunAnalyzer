@@ -4,6 +4,7 @@ import polyline from '@mapbox/polyline';
 import { useTranslation } from 'react-i18next';
 import { RectangleGroupIcon, SwatchIcon } from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
+import { usePlaceNames, placeKey } from '../hooks/usePlaceNames';
 import { formatPaceFromSpeed, PACE_PLACEHOLDER } from '../lib/timeFormat';
 
 const THEMES = {
@@ -151,6 +152,8 @@ export default function RouteGallery({ activities }) {
     return valid.slice(0, 12);
   }, [activities, filter]);
 
+  const placeNames = usePlaceNames(posters.map(a => a.start_latlng).filter(Boolean));
+
   const formatDate = (dateStr) => {
       const d = new Date(dateStr);
       return d.toLocaleDateString(undefined, { year: '2-digit', month: '2-digit', day: '2-digit' }).replace(/\//g, '.');
@@ -176,7 +179,7 @@ export default function RouteGallery({ activities }) {
                 <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg">
                     <RectangleGroupIcon className="w-6 h-6 text-white" />
                 </div>
-                <h2 className="text-3xl font-black tracking-tighter text-slate-900 dark:text-white">{t('gallery.title', 'Galería de Rutas')}</h2>
+                <h2 className="text-3xl font-semibold tracking-tighter text-slate-900 dark:text-white">{t('gallery.title', 'Galería de Rutas')}</h2>
             </div>
             <Text className="text-slate-500 dark:text-white/55 text-sm max-w-xl">
               {t('gallery.subtitle', 'Tus rutas como auténticos pósters de diseño. Cambia el tema para una experiencia inmersiva.')}
@@ -185,7 +188,7 @@ export default function RouteGallery({ activities }) {
           
           <div className="w-full sm:w-auto flex flex-col sm:flex-row gap-4 shrink-0">
             <div>
-              <Text className="text-[10px] font-bold text-slate-500 dark:text-white/55 mb-1.5 uppercase tracking-widest flex items-center gap-1">
+              <Text className="text-[10px] font-semibold text-slate-500 dark:text-white/55 mb-1.5 flex items-center gap-1">
                 <SwatchIcon className="w-3 h-3" /> Tema Original
               </Text>
               <Select value={activeTheme} onValueChange={setActiveTheme} enableClear={false} className="w-full sm:w-40 font-semibold shadow-sm">
@@ -195,7 +198,7 @@ export default function RouteGallery({ activities }) {
               </Select>
             </div>
             <div>
-              <Text className="text-[10px] font-bold text-slate-500 dark:text-white/55 mb-1.5 uppercase tracking-widest">Mostrar</Text>
+              <Text className="text-[10px] font-semibold text-slate-500 dark:text-white/55 mb-1.5">Mostrar</Text>
               <Select value={filter} onValueChange={setFilter} enableClear={false} className="w-full sm:w-40 font-semibold shadow-sm">
                 <SelectItem value="longest">Distancia Máx</SelectItem>
                 <SelectItem value="fastest">Velocidad Punta</SelectItem>
@@ -213,7 +216,7 @@ export default function RouteGallery({ activities }) {
                    target="_blank"
                    rel="noopener noreferrer"
                    title={`Ver ${act.name} en Strava`}
-                   className={`${theme.bg} ${theme.border} ${theme.shadow} rounded-sm aspect-[3/4] p-4 flex flex-col hover:-translate-y-2 hover:scale-[1.02] transition-all duration-500 group border cursor-pointer relative`}
+                   className={`${theme.bg} ${theme.border} ${theme.shadow} rounded-sm aspect-[3/4] p-4 flex flex-col transition-colors group border cursor-pointer relative`}
                >
                     {/* Link indicator icon on hover */}
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
@@ -224,10 +227,10 @@ export default function RouteGallery({ activities }) {
 
                     {/* Header info / Map scale */}
                     <div className="flex justify-between items-start pb-2 border-b border-inherit mb-4 opacity-70">
-                        <span className={`text-[8px] uppercase tracking-[0.2em] font-bold ${theme.textMeta}`}>
+                        <span className={`text-[8px]  tracking-[0.2em] font-semibold ${theme.textMeta}`}>
                             N. {i+1 < 10 ? '0'+(i+1) : i+1}
                         </span>
-                        <span className={`text-[8px] uppercase tracking-[0.2em] font-bold ${theme.textMeta}`}>
+                        <span className={`text-[8px]  tracking-[0.2em] font-semibold ${theme.textMeta}`}>
                             GPS TRK
                         </span>
                     </div>
@@ -241,34 +244,34 @@ export default function RouteGallery({ activities }) {
 
                     {/* Minimalist Data Block for Poster */}
                     <div className="mt-6 border-t border-inherit pt-4">
-                        <h4 className={`text-xs font-black uppercase ${theme.textTitle} tracking-[0.15em] mb-2 leading-tight pr-4`}>
+                        <h4 className={`text-xs font-semibold  ${theme.textTitle} tracking-[0.15em] mb-2 leading-tight pr-4`}>
                             {act.name}
                         </h4>
                         
                         <div className="grid grid-cols-2 gap-4 mb-4">
                             <div>
-                                <p className={`text-[7px] font-bold uppercase tracking-[0.2em] ${theme.textMeta} mb-0.5`}>DIST</p>
-                                <p className={`text-sm font-black tracking-tight ${theme.textData}`}>{(act.distance / 1000).toFixed(2)}km</p>
+                                <p className={`text-[7px] font-semibold  tracking-[0.2em] ${theme.textMeta} mb-0.5`}>DIST</p>
+                                <p className={`text-sm font-semibold tracking-tight ${theme.textData}`}>{(act.distance / 1000).toFixed(2)}km</p>
                             </div>
                             <div>
-                                <p className={`text-[7px] font-bold uppercase tracking-[0.2em] ${theme.textMeta} mb-0.5`}>PACE</p>
-                                <p className={`text-sm font-black tracking-tight ${theme.textData}`}>{getPaceStr(act.average_speed)}</p>
+                                <p className={`text-[7px] font-semibold  tracking-[0.2em] ${theme.textMeta} mb-0.5`}>PACE</p>
+                                <p className={`text-sm font-semibold tracking-tight ${theme.textData}`}>{getPaceStr(act.average_speed)}</p>
                             </div>
                             {act.total_elevation_gain > 0 && (
                                 <div>
-                                    <p className={`text-[7px] font-bold uppercase tracking-[0.2em] ${theme.textMeta} mb-0.5`}>ELEV</p>
-                                    <p className={`text-[10px] font-bold tracking-tight ${theme.textData}`}>+{act.total_elevation_gain}m</p>
+                                    <p className={`text-[7px] font-semibold  tracking-[0.2em] ${theme.textMeta} mb-0.5`}>ELEV</p>
+                                    <p className={`text-[10px] font-semibold tracking-tight ${theme.textData}`}>+{act.total_elevation_gain}m</p>
                                 </div>
                             )}
                             <div>
-                                <p className={`text-[7px] font-bold uppercase tracking-[0.2em] ${theme.textMeta} mb-0.5`}>DATE</p>
-                                <p className={`text-[10px] font-bold tracking-tight ${theme.textData}`}>{formatDate(act.start_date)}</p>
+                                <p className={`text-[7px] font-semibold  tracking-[0.2em] ${theme.textMeta} mb-0.5`}>DATE</p>
+                                <p className={`text-[10px] font-semibold tracking-tight ${theme.textData}`}>{formatDate(act.start_date)}</p>
                             </div>
                         </div>
 
                         {/* Coordinates footer */}
-                        <div className={`text-[7px] font-bold uppercase tracking-[0.3em] ${theme.textMeta} border-t border-inherit pt-2 opacity-60 flex justify-between`}>
-                            <span>{act.start_latlng ? formatCoords(act.start_latlng) : 'TERRESTRIAL'}</span>
+                        <div className={`text-[7px] font-semibold  tracking-[0.3em] ${theme.textMeta} border-t border-inherit pt-2 opacity-60 flex justify-between`}>
+                            <span className="truncate">{act.start_latlng ? (placeNames[placeKey(act.start_latlng)] || formatCoords(act.start_latlng)) : 'TERRESTRIAL'}</span>
                         </div>
                     </div>
                </a>

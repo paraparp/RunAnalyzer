@@ -137,7 +137,7 @@ const renderItems = (items, keyBase = 'l') => {
                     <li key={gi} value={type === 'ol' ? g.value : undefined} className="leading-relaxed pl-1">
                         {g.checked != null ? (
                             <span className="flex items-start gap-2">
-                                <span className={`mt-[3px] w-3.5 h-3.5 shrink-0 rounded border flex items-center justify-center text-xs font-black ${g.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-white/10 text-transparent'}`}>
+                                <span className={`mt-[3px] w-3.5 h-3.5 shrink-0 rounded border flex items-center justify-center text-xs font-semibold ${g.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-white/10 text-transparent'}`}>
                                     ✓
                                 </span>
                                 <span className={g.checked ? 'text-slate-500 dark:text-white/55 line-through' : ''}>{parseInline(g.text)}</span>
@@ -186,7 +186,7 @@ export const MarkdownText = ({ content }) => {
                         <thead className="bg-slate-50 dark:bg-white/[0.04]">
                             <tr>
                                 {header.map((cell, i) => (
-                                    <th key={i} className={`px-3 py-2 font-bold uppercase text-label text-slate-500 dark:text-white/55 border-b border-slate-200 dark:border-white/10 whitespace-nowrap ${alignOf(i)}`}>
+                                    <th key={i} className={`px-3 py-2 font-semibold  text-label text-slate-500 dark:text-white/55 border-b border-slate-200 dark:border-white/10 whitespace-nowrap ${alignOf(i)}`}>
                                         {parseInline(cell)}
                                     </th>
                                 ))}
@@ -194,7 +194,7 @@ export const MarkdownText = ({ content }) => {
                         </thead>
                         <tbody>
                             {body.map((row, r) => (
-                                <tr key={r} className="even:bg-slate-50/60 hover:bg-blue-50/40 transition-colors">
+                                <tr key={r} className="even:bg-slate-50/60 hover:bg-slate-50/40 transition-colors">
                                     {row.map((cell, c) => (
                                         <td key={c} className={`px-3 py-2 text-slate-700 dark:text-white/75 border-b border-slate-100 dark:border-white/10 align-top last:border-r-0 ${alignOf(c)}`}>
                                             {parseInline(cell)}
@@ -228,7 +228,7 @@ export const MarkdownText = ({ content }) => {
                 elements.push(
                     <div key={elements.length} className="my-3 rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden">
                         {codeLang && (
-                            <div className="px-3 py-1.5 bg-slate-100 dark:bg-white/[0.04] text-label font-bold uppercase text-slate-500 dark:text-white/55 border-b border-slate-200 dark:border-white/10">
+                            <div className="px-3 py-1.5 bg-slate-100 dark:bg-white/[0.04] text-xs font-medium text-slate-500 dark:text-white/55 border-b border-slate-200 dark:border-white/10">
                                 {codeLang}
                             </div>
                         )}
@@ -330,11 +330,11 @@ export const MarkdownText = ({ content }) => {
                 const level = hMatch[1].length;
                 const inner = parseInline(hMatch[2]);
                 const styles = {
-                    1: 'text-lg font-black text-slate-900 dark:text-white tracking-tight mt-5 mb-2',
-                    2: 'text-base font-black text-slate-900 dark:text-white tracking-tight mt-4 mb-2',
-                    3: 'text-sm font-black text-slate-800 dark:text-white uppercase tracking-wide mt-4 mb-1.5',
+                    1: 'text-lg font-semibold text-slate-900 dark:text-white tracking-tight mt-5 mb-2',
+                    2: 'text-base font-semibold text-slate-900 dark:text-white tracking-tight mt-4 mb-2',
+                    3: 'text-sm font-semibold text-slate-800 dark:text-white   mt-4 mb-1.5',
                 };
-                const cls = styles[level] || 'text-sm font-bold text-slate-700 dark:text-white/75 mt-3 mb-1.5';
+                const cls = styles[level] || 'text-sm font-semibold text-slate-700 dark:text-white/75 mt-3 mb-1.5';
                 const Tag = `h${Math.min(level + 1, 6)}`;
                 elements.push(<Tag key={idx} className={cls}>{inner}</Tag>);
                 return;

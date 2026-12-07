@@ -26,7 +26,7 @@ const toneText = {
 };
 
 const SectionTitle = ({ children }) => children
-    ? <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-slate-500 dark:text-white/55 mb-2">{children}</p>
+    ? <p className="text-[11px] font-semibold tracking-[0.06em] text-slate-500 dark:text-white/55 mb-2">{children}</p>
     : null;
 
 const Text = defineComponent({
@@ -67,9 +67,9 @@ const Metrics = defineComponent({
             <SectionTitle>{props.title}</SectionTitle>
             <div className={`grid ${METRIC_COLS[Math.min((props.items || []).length, 4)] || METRIC_COLS[4]} gap-px bg-slate-200 dark:bg-white/10 rounded-lg overflow-hidden ring-1 ring-slate-200 dark:ring-white/10`}>
                 {(props.items || []).map((m, i) => (
-                    <div key={i} className="bg-white dark:bg-[#0c0e12] px-3 py-2.5">
+                    <div key={i} className="bg-white dark:bg-[#0f1011] px-3 py-2.5">
                         <p className="text-xs font-medium text-slate-500 dark:text-white/55 truncate">{m.label}</p>
-                        <p className="text-lg font-bold tabular-nums tracking-tight text-slate-900 dark:text-white leading-snug">{m.value}</p>
+                        <p className="text-lg font-semibold tabular-nums tracking-tight text-slate-900 dark:text-white leading-snug">{m.value}</p>
                         {m.change && (
                             <p className={`flex items-center gap-0.5 text-xs font-semibold tabular-nums ${toneText[m.tone || 'neutral']}`}>
                                 {m.tone === 'good' && <ArrowTrendingUpIcon className="w-3.5 h-3.5" />}
@@ -239,7 +239,7 @@ const Workout = defineComponent({
             <div className="rounded-lg ring-1 ring-slate-200 dark:ring-white/10 overflow-hidden">
                 <div className="px-3 py-2.5 border-l-[3px] border-teal-600 dark:border-teal-300 bg-slate-50 dark:bg-white/[0.04]">
                     <div className="flex items-baseline justify-between gap-3">
-                        <p className="text-sm font-bold text-slate-900 dark:text-white">{props.title}</p>
+                        <p className="text-sm font-semibold text-slate-900 dark:text-white">{props.title}</p>
                         {props.date && <p className="text-xs font-semibold tabular-nums text-slate-500 dark:text-white/55 shrink-0">{formatDay(props.date)}</p>}
                     </div>
                     {props.summary && <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{props.summary}</p>}
@@ -400,7 +400,7 @@ const Zones = defineComponent({
                 <div className="grid grid-cols-5 gap-1 mt-2.5">
                     {zones.map(zn => (
                         <div key={zn.zone} className="min-w-0">
-                            <p className={`text-xs font-bold ${ZONE_STYLE[zn.zone].text}`}>{zn.zone}</p>
+                            <p className={`text-xs font-semibold ${ZONE_STYLE[zn.zone].text}`}>{zn.zone}</p>
                             <p className="text-sm font-semibold tabular-nums text-slate-900 dark:text-white">{Math.round(zn.minutes / total * 100)}%</p>
                             <p className="text-[11px] tabular-nums text-slate-500 dark:text-white/55 truncate">{fmtMin(zn.minutes)}</p>
                         </div>
@@ -429,7 +429,7 @@ const Compare = defineComponent({
         const cell = (side, row) => {
             const win = row.better === side;
             return (
-                <td className={`px-3 py-2 text-right tabular-nums whitespace-nowrap ${win ? 'font-bold text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-white/75'}`}>
+                <td className={`px-3 py-2 text-right tabular-nums whitespace-nowrap ${win ? 'font-semibold text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-white/75'}`}>
                     {win && <CheckIcon className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-label="mejor" />}{row[side]}
                 </td>
             );

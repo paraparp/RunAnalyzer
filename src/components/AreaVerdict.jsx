@@ -22,8 +22,8 @@ function VerdictList({ title, items }) {
   const { t } = useTranslation();
   if (!items.length) return null;
   return (
-    <section className="rounded-xl border border-teal-200 dark:border-teal-300/25 bg-teal-50 dark:bg-teal-400/10 px-5 py-3">
-      <h3 className="text-label font-bold uppercase text-teal-800/80 dark:text-teal-200/70 mb-1.5">{title}</h3>
+    <section className="card rounded-lg px-5 py-3">
+      <h3 className="text-xs font-medium text-[#62666d] dark:text-[#8a8f98] mb-1.5">{title}</h3>
       <ul className="space-y-1">
         {items.map((it) => (
           <li key={it.id} className="flex items-start gap-2 text-sm text-slate-700 dark:text-white/75">

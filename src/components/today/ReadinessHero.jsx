@@ -3,9 +3,9 @@
 import { ArrowPathIcon, ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline';
 import { fmt1 } from '../../lib/statusStats';
 import { formatMinutesHm } from '../../lib/timeFormat';
-import { Ring, DetailLink } from '../TodayVisuals';
+import { Ring, DetailLink, SectionHeader } from '../TodayVisuals';
 import { HeroSignal } from './TodayTiles';
-import { DASH, PRESS, TONE, readinessToneOf } from './todayTheme';
+import { DASH, TONE, readinessToneOf } from './todayTheme';
 
 const PART_LABEL = { hrv: 'VFC', bb: 'Body Battery', sleep: 'Sueño', rhr: 'FC reposo', resp: 'Respiración', tsb: 'Forma (TSB)' };
 
@@ -28,18 +28,18 @@ function HistoryBars({ history, lang }) {
     <div className="flex items-end gap-2 mt-1" aria-label="Readiness de los últimos 7 días">
       <div className="flex items-end gap-[3px] h-7">
         {history.days.map((d, i) => {
-          const c = d.score == null ? 'rgba(255,255,255,0.15)' : TONE[readinessToneOf(d.score)].stroke;
+          const c = d.score == null ? 'var(--c-hairline-strong)' : TONE[readinessToneOf(d.score)].stroke;
           return (
             <div
               key={d.date}
               title={`${new Date(d.date + 'T00:00:00').toLocaleDateString(lang, { weekday: 'short', day: 'numeric' })}: ${d.score ?? 'sin datos'}`}
-              className={`w-2 rounded-sm ${i === 6 ? 'ring-1 ring-white/60' : ''}`}
+              className={`w-1.5 rounded-[2px] ${i === 6 ? 'opacity-100' : 'opacity-60'}`}
               style={{ height: `${d.score == null ? 15 : Math.max(10, d.score)}%`, background: c }}
             />
           );
         })}
       </div>
-      <span className="text-[11px] font-semibold text-white/60 leading-none tabular-nums">
+      <span className="text-[11px] text-[#8a8f98] leading-none tabular-nums">
         7 d{history.delta != null && (
           <> · {history.delta > 2 ? '↑' : history.delta < -2 ? '↓' : '→'} {history.delta > 0 ? '+' : ''}{history.delta}</>
         )}
@@ -63,36 +63,33 @@ export default function ReadinessHero({ state, acwr, hasPmc, lang, todayISO, onN
   ].filter(Boolean).join(' · ') || 'Sin telemetría sincronizada';
 
   return (
-    <section aria-label="Estado de hoy" className="dark relative overflow-hidden rounded bg-[#07090d] shell-glow bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-white/[0.01] text-white border border-white/10">
-      <div aria-hidden="true" className="absolute -left-24 -top-24 w-96 h-96 rounded-full blur-3xl opacity-25 pointer-events-none" style={{ background: color }} />
-      <div aria-hidden="true" className="absolute -right-24 -bottom-32 w-96 h-96 rounded-full bg-orange-400/15 blur-3xl pointer-events-none" />
+    <section aria-label="Estado de hoy" className="flex flex-col min-w-0">
+      <SectionHeader
+        title="Readiness"
+        sub={<span title={`${sources}${garminStats?.lastDate ? ` · último dato Garmin ${garminStats.lastDate}` : ''}`}>{sources}</span>}
+        link={<DetailLink onClick={() => onNavigate('health')}>Salud</DetailLink>}
+      />
 
-      <div className="relative grid grid-cols-1 xl:grid-cols-12 gap-3 p-3 sm:px-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
         {/* Readiness: el número y lo que significa, con sus acciones */}
-        <div className="xl:col-span-4 flex items-center gap-3.5">
+        <div className="card rounded-lg lg:col-span-4 flex items-center gap-4 px-4 py-3.5">
           <div title={readinessTipOf(readiness, acwr)} className="cursor-help">
-            <Ring value={readiness?.score} size={76} stroke={8} color={color} trackClass="text-white/10">
-              <span className="text-[26px] font-black tabular-nums leading-none">{readiness?.score ?? DASH}</span>
+            <Ring value={readiness?.score} size={72} stroke={6} color={color}>
+              <span className="text-[24px] font-semibold tracking-[-0.03em] text-[#1b1c1f] dark:text-[#f7f8f8] tabular-nums leading-none">{readiness?.score ?? DASH}</span>
             </Ring>
           </div>
-          <div className="min-w-0 flex flex-col gap-1">
-            <span
-              className="text-label font-bold uppercase text-white/50 truncate"
-              title={`${sources}${garminStats?.lastDate ? ` · último dato Garmin ${garminStats.lastDate}` : ''}`}
-            >
-              Readiness · tu estado hoy
-            </span>
+          <div className="min-w-0 flex flex-col gap-1.5">
             <div className="flex items-baseline gap-2 flex-wrap">
-              <h2 className="text-xl font-black tracking-tight leading-none" style={{ color }}>{head}</h2>
-              {tail && <span className="text-sm font-semibold text-white/70 leading-none">{tail}</span>}
+              <h2 className="text-lg font-semibold tracking-[-0.02em] leading-none text-[#1b1c1f] dark:text-[#f7f8f8]">{head}</h2>
+              {tail && <span className="text-[13px] text-[#62666d] dark:text-[#8a8f98] leading-none">{tail}</span>}
             </div>
-            <div className="flex items-center gap-1 -ml-2 mt-0.5">
+            <div className="flex items-center gap-1 -ml-1.5">
               {!readiness && onSync && (
                 <button
                   type="button"
                   onClick={onSync}
                   disabled={syncing}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold bg-white/10 text-white hover:bg-white/20 disabled:opacity-60 disabled:cursor-wait cursor-pointer focus-visible:outline-white ${PRESS}`}
+                  className="btn h-6 ml-1.5"
                 >
                   <ArrowPathIcon className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} /> {syncing ? 'Sincronizando…' : 'Sincronizar'}
                 </button>
@@ -101,19 +98,18 @@ export default function ReadinessHero({ state, acwr, hasPmc, lang, todayISO, onN
                 <button
                   type="button"
                   onClick={() => askCoach('readiness')}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-bold text-white/70 hover:text-white hover:bg-white/10 cursor-pointer focus-visible:outline-white ${PRESS}`}
+                  className="btn-ghost h-6 px-1.5 text-xs"
                 >
                   <ChatBubbleLeftRightIcon className="w-3.5 h-3.5" /> Explícamelo
                 </button>
               )}
-              <DetailLink dark onClick={() => onNavigate('health')}>Salud</DetailLink>
             </div>
             <HistoryBars history={history} lang={lang} />
           </div>
         </div>
 
         {/* Las cuatro señales que forman el score */}
-        <div className="xl:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-2 content-center">
+        <div className="lg:col-span-8 grid grid-cols-2 xl:grid-cols-4 gap-3">
           <HeroSignal
             icon="monitor_heart"
             onClick={() => onNavigate('health/resumen?m=hrv')}

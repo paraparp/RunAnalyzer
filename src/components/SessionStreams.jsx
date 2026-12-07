@@ -57,7 +57,7 @@ function StreamsMap({ track, selection, hover, series }) {
       type="button"
       onClick={() => setIs3d((v) => !v)}
       title={is3d ? 'Volver al mapa plano enlazado al gráfico' : 'Relieve 3D con la ruta coloreada por ritmo o FC'}
-      className="absolute right-2 top-2 z-[1000] px-2.5 py-1 rounded bg-white/90 dark:bg-slate-900/90 shadow text-xs font-bold text-slate-700 dark:text-white cursor-pointer"
+      className="absolute right-2 top-2 z-[1000] px-2.5 py-1 rounded bg-white/90 dark:bg-slate-900/90 shadow text-xs font-semibold text-slate-700 dark:text-white cursor-pointer"
     >
       {is3d ? '2D' : '3D'}
     </button>
@@ -118,14 +118,14 @@ function SegmentPanel({ stats, whole, t, onZoom, onClear, zoomed }) {
   return (
     <div className="rounded bg-teal-50 dark:bg-teal-400/10 border border-teal-200 dark:border-teal-300/25 p-3" role="region" aria-label={t('session.streams_segment')}>
       <div className="flex items-center justify-between gap-2 mb-2">
-        <p className="text-label font-bold uppercase text-teal-700 dark:text-teal-300">{t('session.streams_segment')}</p>
+        <p className="text-xs font-medium text-teal-700 dark:text-teal-300">{t('session.streams_segment')}</p>
         <div className="flex gap-1">
           {!zoomed && (
-            <button type="button" onClick={onZoom} className="px-2 py-0.5 rounded text-xs font-semibold text-teal-700 dark:text-teal-300 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
+            <button type="button" onClick={onZoom} className="px-2 py-0.5 rounded text-xs font-semibold text-teal-700 dark:text-teal-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
               {t('session.streams_zoom')}
             </button>
           )}
-          <button type="button" onClick={onClear} className="px-2 py-0.5 rounded text-xs font-semibold text-blue-800 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
+          <button type="button" onClick={onClear} className="px-2 py-0.5 rounded text-xs font-semibold text-blue-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             {t('session.streams_clear')}
           </button>
         </div>
@@ -133,11 +133,11 @@ function SegmentPanel({ stats, whole, t, onZoom, onClear, zoomed }) {
       {ef != null && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3 pb-3 border-b border-teal-200 dark:border-teal-300/25" title={t('session.ef_aerobic_hint')}>
           <span className="text-xs text-blue-800">{t('session.efficiency_title')}</span>
-          <span className={`text-2xl font-black tabular-nums ${efTone}`}>
+          <span className={`text-2xl font-semibold tabular-nums ${efTone}`}>
             {ef.toFixed(2)}<span className="ml-1 text-xs font-semibold text-slate-500 dark:text-white/55">{t('session.u_ef')}</span>
           </span>
           {efDelta != null && (
-            <span className={`text-sm font-bold tabular-nums ${efTone}`}>
+            <span className={`text-sm font-semibold tabular-nums ${efTone}`}>
               {efDelta > 0 ? '+' : ''}{efDelta.toFixed(1)}% <span className="font-medium text-slate-500 dark:text-white/55">vs {t('session.streams_whole', 'sesión completa')} ({efWhole.toFixed(2)})</span>
             </span>
           )}
@@ -150,7 +150,7 @@ function SegmentPanel({ stats, whole, t, onZoom, onClear, zoomed }) {
         {items.map(([label, value, title]) => (
           <div key={label} title={title}>
             <dt className="text-xs text-blue-800">{label}</dt>
-            <dd className="text-sm font-bold text-slate-900 dark:text-white tabular-nums">{value}</dd>
+            <dd className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>
@@ -218,7 +218,7 @@ export default function SessionStreams({ activityId, accessToken, fallback = nul
       <div className="space-y-4">
         <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded border border-amber-200 dark:border-amber-300/25 bg-amber-50 dark:bg-amber-400/10 px-4 py-3">
           <p className="text-sm text-amber-900 dark:text-amber-200" title={state.error}>{t('session.streams_error')}</p>
-          <button type="button" onClick={retry} className="px-3 py-1.5 rounded bg-white dark:bg-white/[0.03] border border-amber-300 text-xs font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
+          <button type="button" onClick={retry} className="px-3 py-1.5 rounded bg-white dark:bg-white/[0.03] border border-amber-300 text-xs font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             {t('session.streams_retry')}
           </button>
         </div>
@@ -274,7 +274,7 @@ export default function SessionStreams({ activityId, accessToken, fallback = nul
               type="button"
               aria-pressed={!!enabled[m.key]}
               onClick={() => setEnabled((e) => ({ ...e, [m.key]: !e[m.key] }))}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${enabled[m.key] ? 'border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-800 dark:text-white' : 'border-transparent bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${enabled[m.key] ? 'border-slate-300 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-800 dark:text-white' : 'border-transparent bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`}
             >
               <span className="w-2 h-2 rounded-[50%]" style={{ background: enabled[m.key] ? m.color : COLORS.hairlineStrong }} aria-hidden="true" />
               {t(`session.streams_metric_${m.key}`)}
@@ -282,13 +282,13 @@ export default function SessionStreams({ activityId, accessToken, fallback = nul
           ))}
         </div>
         {zoom
-          ? <button type="button" onClick={() => setZoom(null)} className="rounded text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">{t('session.streams_reset')}</button>
+          ? <button type="button" onClick={() => setZoom(null)} className="rounded text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{t('session.streams_reset')}</button>
           : <span className="text-xs text-slate-500 dark:text-white/55">{t('session.streams_hint')}</span>}
       </div>
 
       {bestWindows.length > 0 && (
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('session.best_ef_title', 'Mejor eficiencia')}>
-          <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{t('session.best_ef_title', 'Mejor eficiencia')}</span>
+          <span className="text-xs font-medium text-slate-500 dark:text-white/55">{t('session.best_ef_title', 'Mejor eficiencia')}</span>
           {bestWindows.map((w, k) => {
             const color = BEST_COLORS[k % BEST_COLORS.length];
             const on = !!marked[w.distance_m];
@@ -308,13 +308,13 @@ export default function SessionStreams({ activityId, accessToken, fallback = nul
                   />
                   <span className="w-2 h-2 rounded-[50%]" style={{ background: color }} aria-hidden="true" />
                   <span className="font-semibold text-slate-800 dark:text-white">{w.distance_m / 1000} km</span>
-                  <span className="font-black tabular-nums text-slate-900 dark:text-white">{w.ef.toFixed(2)}</span>
-                  {w.gap && <span className="text-label font-bold text-slate-500 dark:text-white/55">GAP</span>}
+                  <span className="font-semibold tabular-nums text-slate-900 dark:text-white">{w.ef.toFixed(2)}</span>
+                  {w.gap && <span className="text-label font-semibold text-slate-500 dark:text-white/55">GAP</span>}
                 </label>
                 <button
                   type="button" onClick={select}
                   title={`${formatPaceFromSpeed(w.speed_ms)} /km${w.gap_speed_ms ? ` (GAP ${formatPaceFromSpeed(w.gap_speed_ms)})` : ''} · EF ${w.ef_raw.toFixed(2)} · ${Math.round(w.avg_hr)} ${t('session.u_bpm')} · km ${(series.find((p) => p.i >= w.i0)?.km ?? 0).toFixed(1)}`}
-                  className="px-1.5 py-1 border-l border-slate-200 dark:border-white/10 tabular-nums text-slate-500 dark:text-white/55 hover:text-teal-700 dark:hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-blue-500"
+                  className="px-1.5 py-1 border-l border-slate-200 dark:border-white/10 tabular-nums text-slate-500 dark:text-white/55 hover:text-teal-700 dark:hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   {formatPaceFromSpeed(w.gap_speed_ms ?? w.speed_ms)} · {Math.round(w.avg_hr)}
                 </button>

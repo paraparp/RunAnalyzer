@@ -36,25 +36,25 @@ export function PhaseBanner({ tsb, acwr, garmin }) {
       <div className="flex items-center gap-3">
         <Icon className={`w-5 h-5 ${color} shrink-0`} />
         <div>
-          <span className={`font-black text-lg ${color}`}>{phase}</span>
+          <span className={`font-semibold text-lg ${color}`}>{phase}</span>
           <span className="text-slate-500 dark:text-white/55 text-sm ml-2">{description}</span>
         </div>
       </div>
       <div className="flex items-center gap-4 text-xs flex-wrap">
         <div className="text-center">
-          <div className="text-slate-500 dark:text-white/55 uppercase font-bold tracking-wide">TSB</div>
-          <div className={`text-xl font-black ${color}`}>{fmt1(tsb)}</div>
+          <div className="text-slate-500 dark:text-white/55 font-semibold">TSB</div>
+          <div className={`text-xl font-semibold ${color}`}>{fmt1(tsb)}</div>
         </div>
         <div className="text-center">
-          <div className="text-slate-500 dark:text-white/55 uppercase font-bold tracking-wide">ACWR</div>
-          <div className={`text-xl font-black ${acwr > 1.5 ? 'text-rose-600 dark:text-rose-300' : acwr > 1.3 ? 'text-amber-600 dark:text-amber-300' : 'text-slate-700 dark:text-white/75'}`}>
+          <div className="text-slate-500 dark:text-white/55 font-semibold">ACWR</div>
+          <div className={`text-xl font-semibold ${acwr > 1.5 ? 'text-rose-600 dark:text-rose-300' : acwr > 1.3 ? 'text-amber-600 dark:text-amber-300' : 'text-slate-700 dark:text-white/75'}`}>
             {acwr.toFixed(2)}
           </div>
         </div>
         {garmin?.currentRHR != null && (
           <div className="text-center">
-            <div className="text-slate-500 dark:text-white/55 uppercase font-bold tracking-wide">FC Reposo</div>
-            <div className={`text-xl font-black ${
+            <div className="text-slate-500 dark:text-white/55 font-semibold">FC Reposo</div>
+            <div className={`text-xl font-semibold ${
               garmin.rhrAllTimeMin && garmin.currentRHR <= garmin.rhrAllTimeMin + 3 ? 'text-emerald-600 dark:text-emerald-300'
               : garmin.currentRHR > (garmin.rhr28avg || garmin.currentRHR) + 5 ? 'text-rose-600 dark:text-rose-300'
               : 'text-slate-700 dark:text-white/75'
@@ -65,12 +65,12 @@ export function PhaseBanner({ tsb, acwr, garmin }) {
         )}
         {garmin?.currentRec != null && (
           <div className="text-center">
-            <div className="text-slate-500 dark:text-white/55 uppercase font-bold tracking-wide">
+            <div className="text-slate-500 dark:text-white/55 font-semibold">
               {garmin.hasHRV ? 'VFC (RMSSD)' : 'Body Battery'}
             </div>
             {garmin.hasHRV ? (
               <>
-                <div className={`text-xl font-black ${
+                <div className={`text-xl font-semibold ${
                   garmin.hrvDeviation > 5  ? 'text-emerald-600 dark:text-emerald-300'
                   : garmin.hrvDeviation < -10 ? 'text-rose-600 dark:text-rose-300'
                   : 'text-amber-600 dark:text-amber-300'
@@ -78,13 +78,13 @@ export function PhaseBanner({ tsb, acwr, garmin }) {
                   {Math.round(garmin.currentRec)}<span className="text-xs font-normal"> ms</span>
                 </div>
                 {garmin.hrvDeviation != null && (
-                  <div className={`text-xs font-bold ${garmin.hrvDeviation >= 0 ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-500'}`}>
+                  <div className={`text-xs font-semibold ${garmin.hrvDeviation >= 0 ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-500'}`}>
                     {garmin.hrvDeviation >= 0 ? '+' : ''}{garmin.hrvDeviation}% vs baseline
                   </div>
                 )}
               </>
             ) : (
-              <div className={`text-xl font-black ${
+              <div className={`text-xl font-semibold ${
                 garmin.currentRec >= 80 ? 'text-emerald-600 dark:text-emerald-300'
                 : garmin.currentRec >= 50 ? 'text-amber-600 dark:text-amber-300'
                 : 'text-rose-600 dark:text-rose-300'
@@ -129,14 +129,14 @@ export function HeroCard({ label, value, unit, subRows, trendDelta, icon: Icon, 
   return (
     <Card className="p-5 ring-1 ring-slate-200 dark:ring-white/10 shadow-sm bg-white dark:bg-white/[0.03] flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <Text className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">{label}</Text>
+        <Text className="text-xs font-semibold text-slate-500 dark:text-white/55">{label}</Text>
         {Icon && <div className={`p-1.5 rounded-lg ${c.bg}`}><Icon className={`w-4 h-4 ${c.icon}`} /></div>}
       </div>
       <div className="flex items-end gap-2">
-        <span className={`text-4xl font-black leading-none ${c.text}`}>{value}</span>
+        <span className={`text-4xl font-semibold leading-none ${c.text}`}>{value}</span>
         {unit && <span className="text-sm font-semibold text-slate-500 dark:text-white/55 pb-0.5">{unit}</span>}
         {trendDelta != null && (
-          <span className={`ml-1 pb-0.5 text-xs font-bold flex items-center gap-0.5 ${trendDelta >= 0 ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-500'}`}>
+          <span className={`ml-1 pb-0.5 text-xs font-semibold flex items-center gap-0.5 ${trendDelta >= 0 ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-500'}`}>
             {trendDelta >= 0 ? <ArrowUpIcon className="w-3 h-3" /> : <ArrowDownIcon className="w-3 h-3" />}
             {Math.abs(trendDelta).toFixed(1)}
           </span>
@@ -162,7 +162,7 @@ export function PctPill({ now, best, lowerIsBetter = false }) {
   const pct = lowerIsBetter ? (best / now) * 100 : (now / best) * 100;
   const clamped = Math.min(pct, 100);
   const color = clamped >= 80 ? 'bg-emerald-100 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-300' : clamped >= 50 ? 'bg-amber-100 dark:bg-amber-400/10 text-amber-700 dark:text-amber-300' : 'bg-rose-100 dark:bg-rose-400/10 text-rose-700 dark:text-rose-300';
-  return <span className={`text-xs font-bold px-1.5 py-0.5 rounded-md ${color}`}>{Math.round(clamped)}%</span>;
+  return <span className={`text-xs font-semibold px-1.5 py-0.5 rounded-md ${color}`}>{Math.round(clamped)}%</span>;
 }
 
 export function MiniSparkline({ data, color = COLORS.signalBright }) {

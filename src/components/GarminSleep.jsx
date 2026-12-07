@@ -12,13 +12,6 @@ import { COLORS, AXIS_TICK } from '../lib/palette';
 import ExpandableChart from './ExpandableChart';
 
 const StatCard = ({ label, value, unit, sub, accent = "slate", delay = 0 }) => {
-  const accentMap = {
-    orange: "text-orange-500 bg-orange-500/10",
-    red:    "text-rose-500 bg-rose-500/10",
-    blue:   "text-blue-500 bg-blue-500/10",
-    green:  "text-emerald-500 bg-emerald-500/10",
-    slate:  "text-slate-800 dark:text-white bg-slate-800/10",
-  };
   const colorMap = {
     orange: "text-orange-600 dark:text-orange-300",
     red:    "text-rose-600 dark:text-rose-300",
@@ -31,11 +24,10 @@ const StatCard = ({ label, value, unit, sub, accent = "slate", delay = 0 }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay, ease: "easeOut" }}
-      className="bg-white dark:bg-white/[0.03] rounded-3xl border border-slate-200 dark:border-white/10 shadow-sm p-5 flex flex-col gap-2 relative overflow-hidden"
+      className="card rounded-lg p-5 flex flex-col gap-2 relative overflow-hidden"
     >
-      <div className={`absolute -right-4 -top-4 w-24 h-24 rounded-full blur-2xl ${accentMap[accent] || "bg-slate-100 dark:bg-white/[0.04]"}`} />
-      <span className="text-xs text-slate-500 dark:text-white/55 font-semibold tracking-wider uppercase relative z-10">{label}</span>
-      <div className={`text-3xl font-extrabold leading-tight tracking-tight relative z-10 ${colorMap[accent] || "text-slate-800 dark:text-white"}`}>
+      <span className="text-xs text-slate-500 dark:text-white/55 font-semibold relative z-10">{label}</span>
+      <div className={`text-3xl font-semibold leading-tight tracking-tight relative z-10 ${colorMap[accent] || "text-slate-800 dark:text-white"}`}>
         {value}
         {unit && <span className="text-sm font-semibold text-slate-500 dark:text-white/55 ml-1">{unit}</span>}
       </div>
@@ -130,7 +122,7 @@ function SleepSection({ sleepData }) {
           <MoonIcon className="w-4 h-4 text-indigo-500" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-white leading-tight">Sueño · Garmin</h2>
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white leading-tight">Sueño · Garmin</h2>
           <p className="text-xs text-slate-500 dark:text-white/55">Estadísticas semanales</p>
         </div>
       </div>
@@ -155,7 +147,7 @@ function SleepSection({ sleepData }) {
       </div>
 
       {/* Chart */}
-      <div className="bg-white dark:bg-white/[0.03] rounded-2xl shadow-sm border border-slate-200 dark:border-white/10 p-5">
+      <div className="card rounded-lg p-5">
         <div className="flex items-center gap-3 mb-5 flex-wrap">
           {viewPills}
           <span className="ml-auto text-xs text-slate-500 dark:text-white/55">últimas {recentWeeks.length} semanas</span>
@@ -182,9 +174,9 @@ function SleepSection({ sleepData }) {
               <Tooltip
                 content={({ active, payload, label }) =>
                   active && payload?.length ? (
-                    <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="bg-white/90 dark:bg-[#0c0e12]/95 backdrop-blur-xl border border-white/40 rounded-2xl p-4 text-xs shadow-xl">
-                      <p className="font-bold text-slate-800 dark:text-white mb-2 border-b border-slate-100 dark:border-white/10 pb-1">Sem {label}</p>
-                      <p className="text-indigo-600 dark:text-indigo-300 font-extrabold text-lg">{payload[0]?.value} <span className="text-sm font-semibold text-slate-500 dark:text-white/55">/ 100</span></p>
+                    <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="bg-white/90 dark:bg-[#0f1011]/95 backdrop-blur-xl border border-white/40 rounded-2xl p-4 text-xs shadow-xl">
+                      <p className="font-semibold text-slate-800 dark:text-white mb-2 border-b border-slate-100 dark:border-white/10 pb-1">Sem {label}</p>
+                      <p className="text-indigo-600 dark:text-indigo-300 font-semibold text-lg">{payload[0]?.value} <span className="text-sm font-semibold text-slate-500 dark:text-white/55">/ 100</span></p>
                       {payload[0]?.payload?.dur && <p className="text-slate-500 dark:text-white/55 font-medium mt-1">{fmtDur(payload[0].payload.dur)}</p>}
                     </motion.div>
                   ) : null
@@ -205,13 +197,13 @@ function SleepSection({ sleepData }) {
               <Tooltip
                 content={({ active, payload, label }) =>
                   active && payload?.length ? (
-                    <div className="bg-white dark:bg-[#0c0e12] border border-slate-200 dark:border-white/10 rounded-xl p-3 text-xs shadow-lg space-y-0.5">
+                    <div className="bg-white dark:bg-[#0f1011] border border-slate-200 dark:border-white/10 rounded-xl p-3 text-xs shadow-lg space-y-0.5">
                       <p className="font-semibold text-slate-700 dark:text-white/75 mb-1">Sem {label}</p>
                       {payload.map(p => (
                         <div key={p.dataKey} className="flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full" style={{ background: p.fill }} />
                           <span className="text-slate-500 dark:text-white/55">{p.name}:</span>
-                          <span className="font-bold text-slate-700 dark:text-white/75">{fmtDur(p.value)}</span>
+                          <span className="font-semibold text-slate-700 dark:text-white/75">{fmtDur(p.value)}</span>
                         </div>
                       ))}
                     </div>

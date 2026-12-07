@@ -11,7 +11,7 @@ function Delta({ value, unit = '', pct = false }) {
   if (value == null || value === 0) return <span className="text-slate-400">{value === 0 ? '=' : DASH}</span>;
   const good = value > 0;
   return (
-    <span className={`font-bold tabular-nums ${good ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+    <span className={`font-medium tabular-nums ${good ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
       {good ? '+' : '−'}{fmtDec(Math.abs(value), pct || !Number.isInteger(value) ? 1 : 0)}{pct ? ' %' : unit}
     </span>
   );

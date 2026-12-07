@@ -1,5 +1,16 @@
 import headlessui from '@headlessui/tailwindcss';
 import forms from '@tailwindcss/forms';
+import plugin from 'tailwindcss/plugin.js';
+import { BRAND, ACCENT, hexChannels } from './src/lib/brand.js';
+
+// Variables CSS del color de la app, generadas desde la constante única (src/lib/brand.js).
+const brandVars = plugin(({ addBase }) => {
+    const scale = Object.fromEntries(Object.entries(BRAND).map(([k, v]) => [`--brand-${k}`, hexChannels(v)]));
+    addBase({
+        ':root': { ...scale, '--accent': hexChannels(ACCENT.light) },
+        '.dark': { '--accent': hexChannels(ACCENT.dark) },
+    });
+});
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -21,62 +32,65 @@ export default {
                 ink: 'rgb(var(--ink) / <alpha-value>)',
                 accent: 'rgb(var(--accent) / <alpha-value>)',
                 accent2: 'rgb(var(--accent-2) / <alpha-value>)',
+                // Color de la app (src/lib/brand.js). `teal` es alias: las clases teal-* antiguas lo siguen.
+                brand: BRAND,
+                teal: BRAND,
                 tremor: {
                     brand: {
-                        faint: "#e8e6ff", // surface-container
-                        muted: "#d8caff", // secondary-container
-                        subtle: "#809bff", // primary-container
-                        DEFAULT: "#004be2", // primary
-                        emphasis: "#001b61", // on-primary-container
+                        faint: BRAND[50], // surface-container
+                        muted: BRAND[100], // secondary-container
+                        subtle: BRAND[400], // primary-container
+                        DEFAULT: BRAND[700], // primary
+                        emphasis: BRAND[800], // on-primary-container
                         inverted: "#ffffff", // surface-container-lowest
                     },
                     background: {
-                        muted: "#f8f5ff", // background
-                        subtle: "#f2efff", // surface-container-low
+                        muted: "#fbfbfc", // background
+                        subtle: "#f4f5f8", // surface-container-low
                         DEFAULT: "#ffffff", // surface-container-lowest
-                        emphasis: "#575881", // on-surface-variant
+                        emphasis: "#62666d",
                     },
                     border: {
                         DEFAULT: "transparent", // remove borders to match UI
                     },
                     ring: {
-                        DEFAULT: "#809bff", // primary-container
+                        DEFAULT: BRAND[400], // primary-container
                     },
                     content: {
-                        subtle: "#9999c6", // inverse-on-surface
-                        DEFAULT: "#575881", // on-surface-variant
-                        emphasis: "#2a2b51", // on-surface
-                        strong: "#08082f", // inverse-surface
+                        subtle: "#8a8f98", // inverse-on-surface
+                        DEFAULT: "#62666d",
+                        emphasis: "#1b1c1f", // on-surface
+                        strong: "#0b0c0e", // inverse-surface
                         inverted: "#ffffff", // surface-container-lowest
                     },
                 },
                 "dark-tremor": {
                     brand: {
-                        faint: "rgba(94,234,212,0.06)",
-                        muted: "rgba(94,234,212,0.15)",
-                        subtle: "#2dd4bf",
-                        DEFAULT: "#5eead4",
-                        emphasis: "#99f6e4",
-                        inverted: "#07090d",
+                        faint: `rgb(${hexChannels(BRAND[600])} / 0.08)`,
+                        muted: `rgb(${hexChannels(BRAND[600])} / 0.18)`,
+                        subtle: BRAND[500],
+                        DEFAULT: BRAND[300],
+                        emphasis: BRAND[200],
+                        inverted: "#08090a",
                     },
                     background: {
-                        muted: "#07090d",
-                        subtle: "rgba(255,255,255,0.06)",
-                        DEFAULT: "#0c0e12",
+                        muted: "#08090a",
+                        subtle: "#18191a",
+                        DEFAULT: "#0f1011",
                         emphasis: "rgba(255,255,255,0.75)",
                     },
                     border: {
-                        DEFAULT: "rgba(255,255,255,0.1)",
+                        DEFAULT: "#23252a",
                     },
                     ring: {
-                        DEFAULT: "rgba(255,255,255,0.1)",
+                        DEFAULT: "#23252a",
                     },
                     content: {
                         subtle: "rgba(255,255,255,0.4)",
                         DEFAULT: "rgba(255,255,255,0.55)",
                         emphasis: "#ffffff",
                         strong: "#ffffff",
-                        inverted: "#07090d",
+                        inverted: "#08090a",
                     },
                 },
             },
@@ -103,14 +117,14 @@ export default {
                 "full": "0.75rem",
             },
             fontFamily: {
-                "headline": ["Inter"],
-                "body": ["Inter"],
-                "label": ["Inter"],
+                "headline": ["Inter", "ui-sans-serif", "system-ui"],
+                "body": ["Inter", "ui-sans-serif", "system-ui"],
+                "label": ["Inter", "ui-sans-serif", "system-ui"],
             },
             fontSize: {
                 // Etiqueta en mayúsculas (cabeceras de dato, chips, encabezados de tabla):
                 // 11px es el suelo legible para versales; en minúscula el mínimo es text-xs.
-                "label": ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.06em" }],
+                "label": ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.02em" }],
                 "tremor-label": ["0.75rem", { lineHeight: "1rem" }],
                 "tremor-default": ["0.875rem", { lineHeight: "1.25rem" }],
                 "tremor-title": ["1.125rem", { lineHeight: "1.75rem" }],
@@ -147,5 +161,5 @@ export default {
                 /^(fill-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|100|200|300|400|500|600|700|800|900|950))$/,
         },
     ],
-    plugins: [headlessui, forms],
+    plugins: [headlessui, forms, brandVars],
 };

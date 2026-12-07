@@ -12,7 +12,6 @@ import useAIInsights from '../hooks/useAIInsights';
 import { computeStats, loadPhase } from '../lib/statusStats';
 import { coachSessionFrom } from '../lib/todaySession';
 import { toISODate } from '../lib/planSchedule';
-import { formatTs } from '../lib/aiInsights';
 import { getPrimaryTargetRace, getTargetRaces, TARGET_RACES_EVENT } from '../lib/targetRaces';
 import { karvonenBounds } from '../lib/hrZones';
 import {
@@ -35,7 +34,7 @@ import PushInvite from './today/PushInvite';
 import YearOverYearPanel from './today/YearOverYearPanel';
 import { raceWeekPhase } from '../lib/raceWeek';
 import { yearOverYear } from '../lib/yearOverYear';
-import { PRESS } from './today/todayTheme';
+import TodayProperties from './today/TodayProperties';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Hoy. La portada contesta "¿cómo voy y qué hago?" de un vistazo, de lo
@@ -68,7 +67,7 @@ function useTargetRaces() {
 }
 
 export default function TodayView({ activities, runningActivities, hrParams, onNavigate, onOpenChat, onSync, isSyncing }) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lang = i18n.language || 'es';
 
   const runs = useMemo(
@@ -193,37 +192,31 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
     : <DetailLink onClick={() => onNavigate('planner')}>Planificador</DetailLink>;
 
   return (
-    <div className="today-stagger space-y-4">
+    <div className="space-y-5">
 
-      {/* ── Acciones: sincronizar, coach y calibración ──────────────────────── */}
-      <div className="flex flex-wrap items-center justify-end gap-2">
-        {(ai.usedProvider || activeAiModel) && (
-          <span className="mr-auto inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-white/55">
-            <span className={`w-1.5 h-1.5 rounded-full bg-emerald-500 ${ai.loading ? 'animate-pulse' : ''}`} />
-            Coach IA con {ai.usedProvider || activeAiModel}
-            {ai.cacheTs && !ai.loading ? `, análisis ${formatTs(ai.cacheTs)}` : ''}
-          </span>
-        )}
-        {recalcAt && !busy && (
-          <span className="text-xs text-emerald-600 dark:text-emerald-400 tabular-nums">
-            Actualizado a las {new Date(recalcAt).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}
-          </span>
-        )}
-        <CoachSettings ai={ai} />
-        <button
-          type="button"
-          onClick={() => onNavigate('calibration')}
-          className={`px-3 py-1.5 rounded border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 dark:border-white/20 dark:bg-transparent dark:text-white/80 dark:hover:bg-white/10 cursor-pointer focus-visible:outline-blue-500 ${PRESS}`}
-        >
-          Calibrar FC
-        </button>
-        <button
-          type="button"
-          onClick={recalculate}
-          disabled={busy || ai.loading}
-          title="Sincronizar Strava y Garmin, recalcular las métricas y pedir un análisis nuevo al coach"
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-700 dark:bg-white dark:text-slate-950 dark:hover:bg-teal-100 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 text-xs font-semibold text-white cursor-pointer focus-visible:outline-blue-500 ${PRESS}`}
-        >
+      {/* ── Cabecera de página: título, fecha y acciones, como en Linear ──── */}
+      <div className="flex flex-wrap items-end gap-x-4 gap-y-3 pb-4 border-b border-[#eef0f2] dark:border-[#1f2023]">
+        <div className="min-w-0 mr-auto">
+          <h1 className="text-[22px] font-semibold tracking-[-0.025em] leading-tight text-[#1b1c1f] dark:text-[#f7f8f8]">{t('nav.categories.today', 'Hoy')}</h1>
+          <p className="mt-0.5 text-[13px] text-[#8a8f98] first-letter:uppercase">
+            {new Date(nowMs).toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })}
+            {recalcAt && !busy && (
+              <> · actualizado a las {new Date(recalcAt).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}</>
+            )}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <CoachSettings ai={ai} />
+          <button type="button" onClick={() => onNavigate('calibration')} className="btn">
+            Calibrar FC
+          </button>
+          <button
+            type="button"
+            onClick={recalculate}
+            disabled={busy || ai.loading}
+            title="Sincronizar Strava y Garmin, recalcular las métricas y pedir un análisis nuevo al coach"
+            className="btn-primary"
+          >
           <ArrowPathIcon className={`w-3.5 h-3.5 ${busy || ai.loading ? 'animate-spin' : ''}`} />
           {/* Las tres etiquetas apiladas en la misma celda: el botón toma el ancho de la más larga y no salta. */}
           <span className="inline-grid">
@@ -231,14 +224,19 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
               <span key={l} className={`[grid-area:1/1] ${l === recalcLabel ? '' : 'invisible'}`} aria-hidden={l !== recalcLabel}>{l}</span>
             ))}
           </span>
-        </button>
+          </button>
+        </div>
       </div>
+
+      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_19rem] gap-6 items-start">
+      <div className="today-stagger space-y-4 min-w-0">
 
       <PushInvite />
 
       {raceWeek
         ? <Suspense fallback={<RaceStrip races={upcomingRaces} targetRace={targetRace} onNavigate={onNavigate} />}><RaceWeekCard race={targetRace} phase={raceWeek} activities={runs} onNavigate={onNavigate} /></Suspense>
-        : <RaceStrip races={upcomingRaces} targetRace={targetRace} onNavigate={onNavigate} />}
+        // En pantallas anchas las carreras viven en la columna lateral: no se repiten aquí.
+        : <div className="2xl:hidden"><RaceStrip races={upcomingRaces} targetRace={targetRace} onNavigate={onNavigate} /></div>}
 
       <ReadinessHero
         state={state}
@@ -253,6 +251,8 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
       />
 
       <LoadPanel
+        series={pmc?.series}
+        runs={runs}
         stats={stats}
         load={load}
         briefing={briefing}
@@ -267,7 +267,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
 
       {/* ═══════════ SESIÓN DE HOY Y ÚLTIMA CARRERA ═══════════ */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-4 flex flex-col min-w-0">
+        <div className="lg:col-span-5 flex flex-col min-w-0">
           {todaySession.source === 'auto' ? (
             <SuggestedSession
               suggested={suggested}
@@ -327,6 +327,24 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
         askCoach={askCoach}
       />
 
+      </div>
+
+      {/* Columna lateral: lo que viene y lo último. Solo en pantallas anchas. */}
+      <div className="hidden 2xl:block sticky top-0 max-h-[calc(100dvh-8rem)] overflow-y-auto no-scrollbar">
+        <TodayProperties
+          races={upcomingRaces}
+          targetRace={targetRace}
+          recentRuns={recentRuns}
+          lastActivity={lastActivity}
+          garminLastDate={state.garminStats?.lastDate ?? null}
+          ai={ai}
+          aiModel={activeAiModel}
+          nowMs={nowMs}
+          lang={lang}
+          onNavigate={onNavigate}
+        />
+      </div>
+      </div>
     </div>
   );
 }

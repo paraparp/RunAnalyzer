@@ -16,7 +16,7 @@ import WeatherSource from './WeatherSource';
 const INTENSITY_CLS = {
   1: 'bg-cyan-100 text-cyan-900 dark:bg-cyan-950 dark:text-cyan-200',
   2: 'bg-sky-200 text-sky-900 dark:bg-sky-900 dark:text-sky-100',
-  3: 'bg-blue-500 text-white',
+  3: 'bg-teal-500 text-white',
   4: 'bg-orange-500 text-white',
   5: 'bg-rose-600 text-white',
 };
@@ -70,21 +70,20 @@ function WeekStrip({ week, todayISO, days }) {
         const isToday = d.date === todayISO;
         const wx = days?.[d.date];
         const rest = !w || w.status === 'skipped' || isRestWorkout(w);
-        const tone = !w
-          ? 'bg-slate-50 text-slate-400 dark:bg-white/[0.06] dark:text-white/45'
+        // Neutros: solo lo hecho lleva color (verde) y lo pendiente va en texto primario.
+        const tone = !w || rest
+          ? 'text-[#8a8f98]'
           : w.status === 'done'
-            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-            : rest
-              ? 'bg-slate-50 text-slate-500 dark:bg-white/[0.06] dark:text-white/55'
-              : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300';
+            ? 'text-emerald-600 dark:text-emerald-400'
+            : 'text-[#1b1c1f] dark:text-[#f7f8f8]';
         return (
           <div
             key={d.date}
             title={`${w ? `${w.type}${w.summary ? ` — ${w.summary}` : ''}` : 'Descanso'}${wx ? ` · ${COND_LABEL[wx.cond]} ${wx.lo}–${wx.hi}°${wx.p >= 30 ? `, ${wx.p} % lluvia` : ''}` : ''}`}
-            className={`flex flex-col items-center gap-0.5 px-1 py-1.5 rounded text-center ${tone} ${isToday ? 'ring-2 ring-blue-500' : ''}`}
+            className={`flex flex-col items-center gap-0.5 px-1 py-1.5 rounded-md text-center border ${tone} ${isToday ? 'border-[#d0d3d9] bg-[#f4f5f8] dark:border-[#34343a] dark:bg-[#1f2023]' : 'border-transparent'}`}
           >
-            <span className="text-label font-bold uppercase">{WEEKDAYS[i]}</span>
-            <span className="text-[10px] font-semibold leading-tight truncate w-full">
+            <span className="text-xs font-medium">{WEEKDAYS[i]}</span>
+            <span className="text-[11px] font-medium tabular-nums leading-tight truncate w-full">
               {w ? (w.status === 'done' ? '✓' : rest ? '—' : (Number.isFinite(w.distance_km) ? `${w.distance_km}k` : w.type)) : '—'}
             </span>
             {wx && <span aria-hidden className="text-[10px] leading-none opacity-60">{COND_ICON[wx.cond]}</span>}
@@ -99,14 +98,14 @@ function CoachNote({ note }) {
   if (!note) return null;
   return (
     <div className="p-3 rounded bg-amber-50 border border-amber-200 text-xs text-amber-900 dark:bg-amber-950/40 dark:border-amber-900 dark:text-amber-200">
-      <span className="font-bold">Nota del coach: </span>{note}
+      <span className="font-medium">Nota del coach: </span>{note}
     </div>
   );
 }
 
 function Card({ children }) {
   return (
-    <div className="lg:col-span-7 flex flex-col gap-4 p-5 sm:p-6 rounded border border-slate-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-white/[0.03]">
+    <div className="lg:col-span-7 card flex flex-col gap-4 p-5 sm:p-6 rounded-lg">
       {children}
     </div>
   );
@@ -121,12 +120,12 @@ function Header({ session, day, action }) {
   return (
     <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 flex items-center justify-center">
-          <span className="material-symbols-outlined text-[20px]">{session.rest ? 'bedtime' : session.isRace ? 'flag' : session.done ? 'task_alt' : 'event_available'}</span>
+        <div className="w-8 h-8 rounded-md border border-[#e6e7ea] dark:border-[#23252a] text-[#62666d] dark:text-[#8a8f98] flex items-center justify-center shrink-0">
+          <span className="material-symbols-outlined text-[18px]">{session.rest ? 'bedtime' : session.isRace ? 'flag' : session.done ? 'task_alt' : 'event_available'}</span>
         </div>
         <div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">{title}</h3>
-          <span className="block text-xs text-slate-500">{day} • {sourceLabel(session)}</span>
+          <h3 className="text-[15px] font-medium text-[#1b1c1f] dark:text-[#f7f8f8]">{title}</h3>
+          <span className="block text-xs text-[#8a8f98]">{day} · {sourceLabel(session)}</span>
         </div>
       </div>
       {action}
@@ -138,7 +137,7 @@ function Conflict({ session, adapted }) {
   if (!session.conflict || adapted) return null;
   return (
     <div className="p-3 rounded bg-amber-50 border border-amber-200 text-xs text-amber-800 dark:bg-amber-950/40 dark:border-amber-900 dark:text-amber-200">
-      <span className="font-bold">Tu estado pide descargar</span> (readiness baja o TSB en sobrecarga) y
+      <span className="font-medium">Tu estado pide descargar</span> (readiness baja o TSB en sobrecarga) y
       {session.isRace ? ' hoy tienes una carrera' : ' la sesión de hoy es de intensidad alta'}.
       {session.isRace ? ' Sal más conservador de lo previsto.' : ' Valora cambiarla por un rodaje regenerativo y moverla a otro día.'}
     </div>
@@ -157,19 +156,19 @@ function PlanBody({ session }) {
       ) : (
         <>
           <div>
-            <p className="text-lg font-black text-slate-900 dark:text-white">{session.type}</p>
+            <p className="text-lg font-semibold text-slate-900 dark:text-white">{session.type}</p>
             {session.summary && <p className="text-xs text-slate-500 dark:text-white/55">{session.summary}</p>}
           </div>
 
           {(session.dist || session.time || session.totalMin > 0) && (
             <div className="grid grid-cols-2 gap-2 p-3 rounded bg-slate-50 dark:bg-white/[0.06] text-center border border-slate-100 dark:border-white/10">
               <div className="flex flex-col">
-                <span className="text-label font-bold uppercase text-slate-500">Distancia</span>
-                <span className="text-sm sm:text-base font-black text-slate-900 dark:text-white">{session.dist ?? '—'}</span>
+                <span className="text-xs font-medium text-slate-500">Distancia</span>
+                <span className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">{session.dist ?? '—'}</span>
               </div>
               <div className="flex flex-col border-l border-slate-200 dark:border-white/10">
-                <span className="text-label font-bold uppercase text-slate-500">Duración</span>
-                <span className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+                <span className="text-xs font-medium text-slate-500">Duración</span>
+                <span className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
                   {session.time ?? (session.totalMin > 0 ? `${session.totalMin} min` : '—')}
                 </span>
               </div>
@@ -184,7 +183,7 @@ function PlanBody({ session }) {
                   <div
                     key={i}
                     title={`${b.phase} · ${b.totalMin} min`}
-                    className={`h-full flex items-center justify-center px-1 text-label font-bold uppercase truncate ${INTENSITY_CLS[b.intensity] ?? INTENSITY_CLS[2]}`}
+                    className={`h-full flex items-center justify-center px-1 text-xs font-medium truncate ${INTENSITY_CLS[b.intensity] ?? INTENSITY_CLS[2]}`}
                     style={{ width: `${(b.totalMin / session.totalMin) * 100}%` }}
                   >
                     {b.totalMin / session.totalMin > 0.12 ? b.phase : ''}
@@ -221,7 +220,7 @@ function AdaptedBanner({ session, showing, onToggle, onSend, sendState }) {
   return (
     <div className="p-3 rounded bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-900 dark:text-emerald-200 flex flex-col gap-2">
       <p>
-        <span className="font-bold">{showing ? 'Sesión adaptada.' : 'Tu estado pide descargar.'}</span>{' '}
+        <span className="font-medium">{showing ? 'Sesión adaptada.' : 'Tu estado pide descargar.'}</span>{' '}
         {showing
           ? <>Hoy va un regenerativo en lugar de <span className="font-semibold">{original}</span>. La original se puede reprogramar desde el plan.</>
           : <>Hay una versión regenerativa de <span className="font-semibold">{original}</span> lista.</>}
@@ -254,12 +253,12 @@ export function UpcomingSession({ upcoming, className = '' }) {
   const weekday = WEEKDAY_LONG[new Date(y, m - 1, d).getDay()];
   const when = AHEAD_LABEL[upcoming.daysAhead] ? `${AHEAD_LABEL[upcoming.daysAhead]} (${weekday})` : `El ${weekday}`;
   return (
-    <div className={`p-3 rounded bg-blue-50 border border-blue-200 dark:bg-blue-950/40 dark:border-blue-900 ${className}`}>
-      <p className="text-label font-bold uppercase text-blue-700 dark:text-blue-300">Siguiente sesión planificada · {when}</p>
-      <p className="text-sm font-bold text-slate-900 dark:text-white">{upcoming.isRace ? `🏁 ${upcoming.type}` : upcoming.type}</p>
+    <div className={`px-3 py-2.5 rounded-md border border-[#e6e7ea] bg-[#f7f8f8] dark:border-[#23252a] dark:bg-[#0f1011] ${className}`}>
+      <p className="text-xs text-[#8a8f98]">Siguiente sesión · {when}</p>
+      <p className="mt-0.5 text-[13px] font-medium text-[#1b1c1f] dark:text-[#f7f8f8]">{upcoming.isRace ? `Carrera · ${upcoming.type}` : upcoming.type}</p>
       {upcoming.summary && <p className="text-xs text-slate-500 dark:text-white/55">{upcoming.summary}</p>}
       {(upcoming.dist || upcoming.time) && (
-        <p className="text-xs font-mono text-slate-500 mt-0.5">{[upcoming.dist, upcoming.time].filter(Boolean).join(' · ')}</p>
+        <p className="text-xs tabular-nums text-[#8a8f98] mt-0.5">{[upcoming.dist, upcoming.time].filter(Boolean).join(' · ').replace(/(\d)\.(\d)/g, '$1,$2')}</p>
       )}
     </div>
   );
@@ -309,7 +308,7 @@ export default function TodayPlannedSession({
         {reviewSlot}
         {wx}
         <div>
-          <p className="text-lg font-black text-slate-900 dark:text-white">{session.title}</p>
+          <p className="text-lg font-semibold text-slate-900 dark:text-white">{session.title}</p>
           <p className="text-xs text-slate-500 dark:text-white/55">
             Agendado en tu calendario de Garmin
             {session.extra > 0 ? ` (y ${session.extra} más para hoy)` : ''}. La estructura y los objetivos los tienes en el reloj.
@@ -331,10 +330,10 @@ export default function TodayPlannedSession({
       {session.source === 'training_plan' && session.workout ? (
         <>
           <div>
-            <p className="text-lg font-black text-slate-900 dark:text-white">{session.type}</p>
+            <p className="text-lg font-semibold text-slate-900 dark:text-white">{session.type}</p>
             {session.summary && <p className="text-xs text-slate-500 dark:text-white/55">{session.summary}</p>}
             {(session.dist || session.time) && (
-              <p className="text-xs font-mono text-slate-500 mt-0.5">{[session.dist, session.time].filter(Boolean).join(' · ')}</p>
+              <p className="text-xs tabular-nums text-[#8a8f98] mt-0.5">{[session.dist, session.time].filter(Boolean).join(' · ')}</p>
             )}
           </div>
           {(session.workout.structured_workout?.length > 0 || session.workout.key_rule) && (
@@ -347,7 +346,8 @@ export default function TodayPlannedSession({
       <UpcomingSession upcoming={session.upcoming} />
       {session.source === 'training_plan' && <CoachNote note={session.coachNote} />}
       <Conflict session={session} adapted={quietConflict} />
-      {session.source === 'training_plan' && <WeekStrip week={session.week} todayISO={todayISO} days={forecast?.days} />}
+      {/* En pantallas anchas la semana ya está en la columna lateral (Próximos 7 días). */}
+      {session.source === 'training_plan' && <div className="2xl:hidden"><WeekStrip week={session.week} todayISO={todayISO} days={forecast?.days} /></div>}
     </Card>
   );
 }

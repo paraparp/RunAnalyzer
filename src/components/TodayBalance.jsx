@@ -52,7 +52,7 @@ const PHASE_CLS = {
   // Mismos colores que la tarjeta de estado del PMC.
   transition: 'bg-sky-50 dark:bg-sky-400/10 text-sky-700 dark:text-sky-300 ring-sky-200',
   fresh:      'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-300 ring-emerald-200',
-  optimal:    'bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300 ring-blue-200',
+  optimal:    'bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300 ring-teal-200',
   loaded:     'bg-amber-50 dark:bg-amber-400/10 text-amber-700 dark:text-amber-300 ring-amber-200',
   overloaded: 'bg-rose-50 dark:bg-rose-400/10 text-rose-700 dark:text-rose-300 ring-rose-200',
 };
@@ -66,7 +66,7 @@ const hoursStr = (sec) => {
 // ─── átomos ──────────────────────────────────────────────────────────────────
 
 function Pill({ children, cls }) {
-  return <span className={`shrink-0 px-2 py-0.5 rounded ring-1 text-xs font-bold ${cls}`}>{children}</span>;
+  return <span className={`shrink-0 px-2 py-0.5 rounded ring-1 text-xs font-medium ${cls}`}>{children}</span>;
 }
 
 function PanelHead({ icon: Icon, title, scope, badge, onOpen, openLabel }) {
@@ -75,7 +75,7 @@ function PanelHead({ icon: Icon, title, scope, badge, onOpen, openLabel }) {
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <Icon className="w-4 h-4 text-slate-500 dark:text-white/55 shrink-0" />
-          <h3 className="text-sm font-bold text-slate-800 dark:text-white truncate">{title}</h3>
+          <h3 className="text-sm font-medium text-slate-800 dark:text-white truncate">{title}</h3>
         </div>
         <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{scope}</p>
       </div>
@@ -84,7 +84,7 @@ function PanelHead({ icon: Icon, title, scope, badge, onOpen, openLabel }) {
         {onOpen && (
           <button
             onClick={onOpen}
-            className="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-teal-700 dark:text-teal-300 hover:text-teal-800 dark:hover:text-teal-200"
+            className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:text-teal-800 dark:hover:text-teal-200"
           >
             {openLabel}
             <ArrowRightIcon className="w-3 h-3" />
@@ -104,7 +104,7 @@ function ScaleBar({ label, value, pct, bar, note }) {
       <div className="flex items-baseline justify-between gap-2 mb-1">
         <span className="text-xs font-semibold text-slate-600 dark:text-white/75">{label}</span>
         <span className="text-xs text-slate-500 dark:text-white/55">
-          <span className="font-black text-slate-800 dark:text-white text-sm tabular-nums">{value}</span>
+          <span className="font-semibold text-slate-800 dark:text-white text-sm tabular-nums">{value}</span>
           {note && <span className="ml-1.5">{note}</span>}
         </span>
       </div>
@@ -179,7 +179,7 @@ export default function TodayBalance({ activities, runActivities, hrParams, onOp
           <>
             <div className="flex items-end justify-between gap-3 mb-3">
               <div className="flex items-baseline gap-2">
-                <span className="text-4xl font-black leading-none text-emerald-600 dark:text-emerald-300 tabular-nums">
+                <span className="text-4xl font-semibold leading-none text-emerald-600 dark:text-emerald-300 tabular-nums">
                   {Math.round(groups.low)}%
                 </span>
                 <span className="text-xs font-semibold text-slate-500 dark:text-white/55">fácil (Z1–Z2)</span>
@@ -222,9 +222,9 @@ export default function TodayBalance({ activities, runActivities, hrParams, onOp
                 <div key={z.key} className="min-w-0">
                   <div className="flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: z.color }} />
-                    <span className="text-xs font-bold text-slate-500 dark:text-white/55 truncate">{z.name}</span>
+                    <span className="text-xs font-medium text-slate-500 dark:text-white/55 truncate">{z.name}</span>
                   </div>
-                  <div className="text-sm font-black text-slate-700 dark:text-white/75 tabular-nums leading-tight">{mix.pct[i]}%</div>
+                  <div className="text-sm font-semibold text-slate-700 dark:text-white/75 tabular-nums leading-tight">{mix.pct[i]}%</div>
                   <div className="text-xs text-slate-500 dark:text-white/55 tabular-nums">{hoursStr(mix.times[i])}</div>
                 </div>
               ))}
@@ -233,7 +233,7 @@ export default function TodayBalance({ activities, runActivities, hrParams, onOp
             <div className="flex items-center gap-x-4 gap-y-1 flex-wrap mt-3 pt-3 border-t border-slate-100 dark:border-white/10">
               {GROUPS.map((g) => (
                 <span key={g.key} className="text-xs text-slate-500 dark:text-white/55">
-                  {g.label} <span className={`font-black tabular-nums ${g.text}`}>{groups[g.key]}%</span>
+                  {g.label} <span className={`font-semibold tabular-nums ${g.text}`}>{groups[g.key]}%</span>
                 </span>
               ))}
               <span className="text-xs text-slate-500 dark:text-white/55 ml-auto">
@@ -265,7 +265,7 @@ export default function TodayBalance({ activities, runActivities, hrParams, onOp
                 label="Forma física (CTL)"
                 value={fmt1(cur.ctl)}
                 pct={(cur.ctl / scale) * 100}
-                bar="bg-blue-500"
+                bar="bg-teal-500"
                 note={`${cur.pctPeak}% de tu pico ${fmt1(cur.peak)}`}
               />
               <ScaleBar
@@ -282,7 +282,7 @@ export default function TodayBalance({ activities, runActivities, hrParams, onOp
             <div className="mt-4">
               <div className="flex items-baseline justify-between gap-2 mb-1">
                 <span className="text-xs font-semibold text-slate-600 dark:text-white/75">Frescura (TSB)</span>
-                <span className="text-sm font-black text-slate-800 dark:text-white tabular-nums">
+                <span className="text-sm font-semibold text-slate-800 dark:text-white tabular-nums">
                   {cur.tsb >= 0 ? '+' : ''}{fmt1(cur.tsb)}
                 </span>
               </div>
@@ -301,7 +301,7 @@ export default function TodayBalance({ activities, runActivities, hrParams, onOp
                     </div>
                     <div className="absolute top-0 bottom-0 w-px bg-slate-300" style={{ left: '50%' }} />
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white dark:bg-[#0c0e12] ring-2 ring-slate-700 shadow"
+                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white dark:bg-[#0f1011] ring-2 ring-slate-700 shadow"
                       style={{ left: `${left}%` }}
                       title={`TSB ${fmt1(cur.tsb)}`}
                     />
@@ -315,13 +315,13 @@ export default function TodayBalance({ activities, runActivities, hrParams, onOp
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 pt-3 border-t border-slate-100 dark:border-white/10 text-xs">
               <span className="text-slate-500 dark:text-white/55">
-                ACWR <span className={`font-black tabular-nums ${acwrCls}`}>{acwr == null ? '—' : acwr.toFixed(2)}</span>
+                ACWR <span className={`font-semibold tabular-nums ${acwrCls}`}>{acwr == null ? '—' : acwr.toFixed(2)}</span>
               </span>
               <span className="text-slate-500 dark:text-white/55">
-                Rampa <span className={`font-black tabular-nums ${rampCls}`}>{ramp >= 0 ? '+' : ''}{fmt1(ramp)}</span> CTL/sem
+                Rampa <span className={`font-semibold tabular-nums ${rampCls}`}>{ramp >= 0 ? '+' : ''}{fmt1(ramp)}</span> CTL/sem
               </span>
               <span className="text-slate-500 dark:text-white/55">
-                7 d <span className="font-black tabular-nums text-slate-600 dark:text-white/75">{cur.ctlTrend7 >= 0 ? '+' : ''}{fmt1(cur.ctlTrend7)}</span>
+                7 d <span className="font-semibold tabular-nums text-slate-600 dark:text-white/75">{cur.ctlTrend7 >= 0 ? '+' : ''}{fmt1(cur.ctlTrend7)}</span>
               </span>
               <span className="text-slate-500 dark:text-white/55 ml-auto hidden xl:inline">{phase?.description}</span>
             </div>

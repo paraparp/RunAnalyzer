@@ -33,16 +33,16 @@ export default function SessionReviewCard({ review, effect, advice, onNavigate }
   return (
     <div className={`p-3 rounded border text-xs flex flex-col gap-2 ${v.cls}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 font-bold text-sm">
+        <span className="flex items-center gap-1.5 font-medium text-sm">
           <span className="material-symbols-outlined text-[18px]">{v.icon}</span>
           Revisión de hoy
         </span>
-        <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${v.pill}`}>{v.label}</span>
+        <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${v.pill}`}>{v.label}</span>
       </div>
 
       <p className="text-sm">
         <span className="opacity-70">Planificado</span> <span className="font-semibold">{plannedText(review.planned) || 'sesión'}</span>
-        {' → '}<span className="opacity-70">hecho</span> <span className="font-bold tabular-nums">{done}</span>
+        {' → '}<span className="opacity-70">hecho</span> <span className="font-medium tabular-nums">{done}</span>
         {review.ratio != null && <span className="opacity-70 tabular-nums"> ({Math.round(review.ratio * 100)} %)</span>}
       </p>
 

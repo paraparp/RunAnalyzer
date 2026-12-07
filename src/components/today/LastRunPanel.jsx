@@ -36,7 +36,7 @@ export default function LastRunPanel({ lastRun, runCount, lastActivity, ai, lang
   const open = () => onNavigate(`activity/${lastRun.id}`);
   return (
     <Panel
-      className="lg:col-span-8"
+      className="lg:col-span-7"
       title="Última carrera"
       sub={`${runCount} carreras en total`}
       link={lastRun && (
@@ -60,7 +60,7 @@ export default function LastRunPanel({ lastRun, runCount, lastActivity, ai, lang
               tabIndex={0}
               onClick={open}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }}
-              className={`sm:col-span-3 cursor-pointer rounded overflow-hidden hover:opacity-90 focus-visible:outline-blue-500 ${PRESS}`}
+              className={`sm:col-span-3 cursor-pointer rounded overflow-hidden hover:opacity-90 focus-visible:outline-teal-500 ${PRESS}`}
               title="Abrir la sesión"
             >
               <Suspense fallback={<div className="w-full aspect-square max-h-48 bg-slate-900/[0.06] dark:bg-white/[0.06]" />}>
@@ -70,7 +70,7 @@ export default function LastRunPanel({ lastRun, runCount, lastActivity, ai, lang
 
             <div className="sm:col-span-5 flex flex-col gap-3 min-w-0">
               <div className="min-w-0">
-                <p className={`${DISPLAY} text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate`}>{lastRun.name}</p>
+                <p className={`${DISPLAY} text-2xl font-semibold tracking-tight text-slate-900 dark:text-white truncate`}>{lastRun.name}</p>
                 <p className="text-xs text-slate-500 first-letter:uppercase">
                   {lastRun.date.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })}, {lastRun.date.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}
                 </p>
@@ -83,7 +83,7 @@ export default function LastRunPanel({ lastRun, runCount, lastActivity, ai, lang
                   {
                     label: 'FC media',
                     value: lastRun.hr ?? DASH,
-                    unit: lastRun.hr != null ? `ppm${lastRun.zoneIdx >= 0 ? `, Z${lastRun.zoneIdx + 1}` : ''}` : null,
+                    unit: lastRun.hr != null ? 'ppm' : null, // la zona ya la dice el punto de color
                     dot: lastRun.zoneIdx >= 0 ? ZONES[lastRun.zoneIdx].color : null,
                   },
                   { label: 'Desnivel', value: lastRun.elev != null ? `+${lastRun.elev}` : DASH, unit: lastRun.elev != null ? 'm' : null },
@@ -93,7 +93,7 @@ export default function LastRunPanel({ lastRun, runCount, lastActivity, ai, lang
                     <dt className="text-xs text-slate-500">{m.label}</dt>
                     <dd className="flex items-baseline gap-1 min-w-0">
                       {m.dot && <span className="w-2 h-2 rounded-full shrink-0 self-center" style={{ background: m.dot }} />}
-                      <span className={`${DISPLAY} text-lg font-extrabold tabular-nums text-slate-900 dark:text-white`}>{m.value}</span>
+                      <span className={`${DISPLAY} text-lg font-semibold tabular-nums text-slate-900 dark:text-white`}>{m.value}</span>
                       {m.unit && <span className="text-xs text-slate-500 truncate">{m.unit}</span>}
                     </dd>
                   </div>

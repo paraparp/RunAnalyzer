@@ -464,6 +464,7 @@ export default {
       weight: "Weight"
     },
     dashboard: {
+      runs_unit: 'runs',
       distance: "Distance",
       activities: "Activities",
       time: "Time",

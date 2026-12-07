@@ -59,7 +59,7 @@ const DISTANCE_RANGES = RACE_DISTANCES.map(({ key, m, label }) => ({
 function CustomTooltip({ active, payload, label }) {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white dark:bg-[#0c0e12] p-3 border border-slate-200 dark:border-white/10 shadow-xl rounded-xl min-w-[140px]">
+      <div className="bg-white dark:bg-[#0f1011] p-3 border border-slate-200 dark:border-white/10 shadow-xl rounded-xl min-w-[140px]">
         <p className="text-xs text-slate-500 dark:text-white/55 mb-2 font-medium">{label}</p>
         <div className="space-y-1.5">
           {payload.map(p => (
@@ -68,7 +68,7 @@ function CustomTooltip({ active, payload, label }) {
                 <div className="w-2.5 h-2.5 rounded-full shadow-sm" style={{ backgroundColor: p.stroke }} />
                 <p className="text-xs font-medium text-slate-600 dark:text-white/75">{p.name || p.dataKey}</p>
               </div>
-              <p className="text-sm font-black tabular-nums" style={{ color: p.stroke }}>{p.value}</p>
+              <p className="text-sm font-semibold tabular-nums" style={{ color: p.stroke }}>{p.value}</p>
             </div>
           ))}
         </div>
@@ -187,7 +187,7 @@ export default function VDOTEstimator({ activities }) {
   if (!activities || activities.length === 0) {
     return (
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
-        <Title className="text-slate-800 dark:text-white font-bold">Estimador VDOT</Title>
+        <Title className="text-slate-800 dark:text-white font-semibold">Estimador VDOT</Title>
         <Text className="text-slate-500 dark:text-white/55 mt-2">No hay actividades disponibles para analizar.</Text>
       </Card>
     );
@@ -199,7 +199,7 @@ export default function VDOTEstimator({ activities }) {
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>
-            <Title className="text-slate-800 dark:text-white font-bold mb-1">Estimador VDOT (Daniels)</Title>
+            <Title className="text-slate-800 dark:text-white font-semibold mb-1">Estimador VDOT (Daniels)</Title>
             <Text className="text-slate-500 dark:text-white/55 text-sm">
               Tu índice de forma aeróbica estimado a partir de tus carreras en 5K, 10K, Media y Maratón.
               Un VDOT más alto = mejor forma. Los ritmos de entrenamiento están en la pestaña Umbrales (LT1/LT2); las predicciones, en Competición.
@@ -211,14 +211,14 @@ export default function VDOTEstimator({ activities }) {
           <div className="flex flex-col sm:flex-row items-center gap-6">
             {/* Big VDOT number */}
             <div className="bg-slate-950 text-white dark:bg-white/[0.06] dark:ring-1 dark:ring-white/10 rounded-2xl p-8 text-center min-w-[160px] shadow-lg flex flex-col justify-center">
-              <p className="text-white/60 text-label font-bold uppercase mb-1">Tu VDOT</p>
-              <p className="text-5xl font-black text-white tabular-nums">{bestVDOT.vdot}</p>
+              <p className="text-white/60 text-xs font-medium mb-1">Tu VDOT</p>
+              <p className="text-5xl font-semibold text-white tabular-nums">{bestVDOT.vdot}</p>
               <div className="mt-3 space-y-1.5 flex flex-col items-center">
                 <p className="text-white/70 text-xs leading-tight">Basado en {bestVDOT.distance}</p>
                 <div className="bg-white/10 px-2 py-1 rounded w-fit border border-white/10 mt-1">
                   <p className="text-xs text-white/80 leading-tight">
                     <span className="opacity-80">Rendimiento (VO₂): </span>
-                    <span className="font-bold">{bestVDOT.vdot} ml/kg/min</span>
+                    <span className="font-semibold">{bestVDOT.vdot} ml/kg/min</span>
                   </p>
                 </div>
               </div>
@@ -230,10 +230,10 @@ export default function VDOTEstimator({ activities }) {
                 const est = vdotEstimates.find(e => e.distance === range.name);
                 return (
                   <div key={range.name} className={`rounded-xl border p-3 ${est ? 'bg-white dark:bg-white/[0.03] border-slate-200 dark:border-white/10' : 'bg-slate-50 dark:bg-white/[0.04] border-slate-100 dark:border-white/10'}`}>
-                    <p className="text-label font-bold text-slate-500 dark:text-white/55 uppercase">{range.name}</p>
+                    <p className="text-label font-semibold text-slate-500 dark:text-white/55 ">{range.name}</p>
                     {est ? (
                       <>
-                        <p className="text-lg font-black text-slate-900 dark:text-white tabular-nums mt-1">{est.vdot}</p>
+                        <p className="text-lg font-semibold text-slate-900 dark:text-white tabular-nums mt-1">{est.vdot}</p>
                         <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{formatDuration(est.normalizedTime)}</p>
                         <p className="text-xs text-slate-500 dark:text-white/55">{new Date(est.date).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: '2-digit' })}</p>
                       </>
@@ -255,7 +255,7 @@ export default function VDOTEstimator({ activities }) {
       {/* VDOT Evolution Timeline */}
       {vdotTimeline.length > 1 && (
         <Card className="shadow-lg border-slate-200 dark:border-white/10">
-          <Title className="text-slate-800 dark:text-white font-bold mb-1">Evolución del VDOT</Title>
+          <Title className="text-slate-800 dark:text-white font-semibold mb-1">Evolución del VDOT</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">
             Tu progresión de VDOT a lo largo del tiempo. 
             <span className="font-semibold text-blue-500 ml-1">Haz clic en la leyenda</span> para filtrar distancias o <span className="font-semibold text-blue-500">clic en un punto</span> para ir a la actividad en Strava.

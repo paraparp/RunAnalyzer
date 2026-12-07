@@ -43,7 +43,7 @@ export function AppSplash({ label }) {
           <div className="splash-bar h-full w-2/5 rounded-full bg-blue-500" />
         </div>
         {label && (
-          <span className="mt-4 text-xs font-medium tracking-wide text-slate-500 dark:text-white/50">{label}</span>
+          <span className="mt-4 text-xs font-medium text-slate-500 dark:text-white/50">{label}</span>
         )}
       </div>
     </div>

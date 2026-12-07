@@ -83,7 +83,7 @@ function SplitBars({ rows, frac, color, axis, bands = [], refLine, tooltip, aria
                 <div className="relative flex-1 min-w-0 h-44 border-b border-slate-200 dark:border-white/10" onMouseLeave={() => setHover(null)}>
                     {bands.map(b => (
                         <div key={b.label} className="absolute inset-x-0" style={{ bottom: `${100 * b.from}%`, height: `${100 * (b.to - b.from)}%`, background: b.color }}>
-                            <span className="absolute right-1 top-0.5 text-xs font-bold" style={{ color: b.text }}>{b.label}</span>
+                            <span className="absolute right-1 top-0.5 text-xs font-semibold" style={{ color: b.text }}>{b.label}</span>
                         </div>
                     ))}
                     {!bands.length && [0.5, 1].map(f => (
@@ -110,7 +110,7 @@ function SplitBars({ rows, frac, color, axis, bands = [], refLine, tooltip, aria
                         )}
                     </svg>
                     {refLine && (
-                        <span className="absolute left-1 -translate-y-full text-xs font-semibold tabular-nums text-slate-600 dark:text-white/75 bg-white dark:bg-[#0c0e12] px-1 rounded"
+                        <span className="absolute left-1 -translate-y-full text-xs font-semibold tabular-nums text-slate-600 dark:text-white/75 bg-white dark:bg-[#0f1011] px-1 rounded"
                             style={{ top: `${100 * (1 - refLine.frac)}%` }}>
                             {refLine.label}
                         </span>
@@ -119,7 +119,7 @@ function SplitBars({ rows, frac, color, axis, bands = [], refLine, tooltip, aria
                     <div className="absolute inset-0 flex">
                         {rows.map((r, i) => (
                             <button key={i} type="button"
-                                className="h-full cursor-crosshair focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
+                                className="h-full cursor-crosshair focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                                 style={{ width: `${cols[i].w}%` }}
                                 aria-label={t('splits.split_aria', { n: r.lap_index, value: ariaValue(r) })}
                                 aria-pressed={hover === i}
@@ -139,7 +139,7 @@ function SplitBars({ rows, frac, color, axis, bands = [], refLine, tooltip, aria
             </div>
             <div className="flex ml-10 mt-1">
                 {rows.map((r, i) => (
-                    <div key={i} className={`text-center text-xs tabular-nums truncate ${hover === i ? 'font-bold text-slate-700 dark:text-white/75' : 'text-slate-500 dark:text-white/55'}`} style={{ width: `${cols[i].w}%` }}>
+                    <div key={i} className={`text-center text-xs tabular-nums truncate ${hover === i ? 'font-semibold text-slate-700 dark:text-white/75' : 'text-slate-500 dark:text-white/55'}`} style={{ width: `${cols[i].w}%` }}>
                         {cols[i].w > 3.5 ? r.lap_index : ''}
                     </div>
                 ))}
@@ -186,7 +186,7 @@ const PaceChart = ({ rows, avgPaceS, scale, hover, setHover }) => {
                 tooltip={h => (
                     <>
                         <div className="font-semibold text-slate-300 dark:text-white/40 mb-0.5">{t('splits.split_n', { n: h.lap_index })} · {h.distKm} km</div>
-                        <div className="tabular-nums"><span className="text-sm font-bold">{h.pace}</span>/km <span className="text-slate-300 dark:text-white/40">· GAP {h.gap}</span></div>
+                        <div className="tabular-nums"><span className="text-sm font-semibold">{h.pace}</span>/km <span className="text-slate-300 dark:text-white/40">· GAP {h.gap}</span></div>
                         <div className="tabular-nums text-slate-300 dark:text-white/40">
                             {h.timeStr}
                             {Math.abs(h.elevation) > 2 ? ` · ${h.elevation > 0 ? '▲' : '▼'}${Math.abs(Math.round(h.elevation))} m` : ''}
@@ -236,8 +236,8 @@ const HrChart = ({ rows, bounds, hover, setHover }) => {
                     <>
                         <div className="font-semibold text-slate-300 dark:text-white/40 mb-0.5">{t('splits.split_n', { n: h.lap_index })} · {h.distKm} km</div>
                         <div className="tabular-nums">
-                            <span className="text-sm font-bold">{h.average_heartrate ? Math.round(h.average_heartrate) : '—'}</span> {t('session.u_bpm')}
-                            {h.hrZone > 0 && <span className="ml-1 font-bold" style={{ color: ZONES[h.hrZone].color }}>{ZONES[h.hrZone].label}</span>}
+                            <span className="text-sm font-semibold">{h.average_heartrate ? Math.round(h.average_heartrate) : '—'}</span> {t('session.u_bpm')}
+                            {h.hrZone > 0 && <span className="ml-1 font-semibold" style={{ color: ZONES[h.hrZone].color }}>{ZONES[h.hrZone].label}</span>}
                         </div>
                         <div className="tabular-nums text-slate-300 dark:text-white/40">{h.pace}/km · {h.timeStr}</div>
                     </>
@@ -251,7 +251,7 @@ const HrChart = ({ rows, bounds, hover, setHover }) => {
 
 const SplitsTable = ({ rows, avgPaceS, scale, hover, setHover }) => {
     const { t } = useTranslation();
-    const th = 'py-2 px-2 text-label font-bold uppercase text-slate-500 dark:text-white/55 whitespace-nowrap';
+    const th = 'py-2 px-2 text-xs font-medium text-slate-500 dark:text-white/55 whitespace-nowrap';
     return (
         <div className="overflow-x-auto -mx-1">
             <table className="w-full text-sm tabular-nums" onMouseLeave={() => setHover(null)}>
@@ -276,13 +276,13 @@ const SplitsTable = ({ rows, avgPaceS, scale, hover, setHover }) => {
                                 onMouseEnter={() => setHover(i)}
                                 className={`border-b border-slate-100 dark:border-white/10 last:border-0 transition-colors ${hover === i ? 'bg-teal-50 dark:bg-teal-400/10' : ''} ${row.isPartial ? 'text-slate-500 dark:text-white/55' : 'text-slate-700 dark:text-white/75'}`}>
                                 <td className="py-2 px-2 text-left">
-                                    <span className={`inline-flex items-center gap-0.5 text-xs font-bold ${row.isBest ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-white/55'}`}>
+                                    <span className={`inline-flex items-center gap-0.5 text-xs font-semibold ${row.isBest ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-white/55'}`}>
                                         {row.isBest && <TrophyIcon className="w-3 h-3" aria-label={t('splits.best_efforts')} />}{row.lap_index}
                                     </span>
                                 </td>
                                 <td className="py-2 px-2 text-right">{row.distKm}<span className="text-slate-500 dark:text-white/55 text-xs"> km</span></td>
                                 <td className="py-2 px-2 text-right whitespace-nowrap">
-                                    <span className={`font-bold ${row.isPartial ? '' : row.isFaster ? 'text-teal-700 dark:text-teal-300' : 'text-slate-900 dark:text-white'}`}>{row.pace}</span>
+                                    <span className={`font-semibold ${row.isPartial ? '' : row.isFaster ? 'text-teal-700 dark:text-teal-300' : 'text-slate-900 dark:text-white'}`}>{row.pace}</span>
                                     {!row.isPartial && (
                                         <span className={`ml-1.5 text-xs font-semibold ${delta < -1 ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-500 dark:text-white/55'}`}>{signedSec(delta)}</span>
                                     )}
@@ -305,7 +305,7 @@ const SplitsTable = ({ rows, avgPaceS, scale, hover, setHover }) => {
                                     {row.average_heartrate ? (
                                         <span className="inline-flex items-center justify-end gap-1.5">
                                             {zone && row.hrZone > 0 && (
-                                                <span className="text-xs font-black px-1 py-px rounded" style={{ background: zone.bg, color: zone.text }}>{zone.label}</span>
+                                                <span className="text-xs font-semibold px-1 py-px rounded" style={{ background: zone.bg, color: zone.text }}>{zone.label}</span>
                                             )}
                                             <span className="font-semibold text-slate-700 dark:text-white/75">{Math.round(row.average_heartrate)}</span>
                                         </span>
@@ -378,7 +378,7 @@ const BestEffortsSection = ({ efforts }) => {
 
     return (
         <div>
-            <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-2">
+            <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-2">
                 {t('splits.best_efforts')} <span className="normal-case tracking-normal font-medium">· /km</span>
             </p>
             <div className="rounded overflow-hidden border border-slate-100 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/10">
@@ -394,11 +394,11 @@ const BestEffortsSection = ({ efforts }) => {
                     return (
                         <div key={effort.id} title={formatDuration(effort.elapsed_time)}
                             className={`flex items-center gap-1.5 px-3 py-1.5 ${isPR ? 'bg-amber-50 dark:bg-amber-400/10' : isKm ? 'bg-teal-50 dark:bg-teal-400/10' : 'bg-white dark:bg-white/[0.03]'} ${isKm ? 'ring-1 ring-inset ring-blue-300' : ''}`}>
-                            <span className={`text-xs truncate ${isKm ? 'font-bold text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-white/55'}`}>{effort.name}</span>
+                            <span className={`text-xs truncate ${isKm ? 'font-semibold text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-white/55'}`}>{effort.name}</span>
                             {prLabel && (
-                                <span className={`text-label font-bold px-1 rounded ${isPR ? 'bg-amber-400 text-amber-950 dark:text-amber-200' : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 dark:text-white/55'}`}>{prLabel}</span>
+                                <span className={`text-label font-semibold px-1 rounded ${isPR ? 'bg-amber-400 text-amber-950 dark:text-amber-200' : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 dark:text-white/55'}`}>{prLabel}</span>
                             )}
-                            <span className={`ml-auto font-bold tabular-nums ${isKm ? 'text-sm' : 'text-xs'} ${isPR ? 'text-amber-700 dark:text-amber-300' : isKm ? 'text-teal-700 dark:text-teal-300' : 'text-slate-800 dark:text-white'}`}>{paceStr}</span>
+                            <span className={`ml-auto font-semibold tabular-nums ${isKm ? 'text-sm' : 'text-xs'} ${isPR ? 'text-amber-700 dark:text-amber-300' : isKm ? 'text-teal-700 dark:text-teal-300' : 'text-slate-800 dark:text-white'}`}>{paceStr}</span>
                         </div>
                     );
                 })}
@@ -482,7 +482,7 @@ const ActivitySplits = ({ splits, hrParams, bestEfforts, similarActivities, mode
                     type="button"
                     onClick={() => setOpen(o => !o)}
                     aria-expanded={open}
-                    className="w-full flex items-center justify-center gap-1.5 py-2 rounded border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-blue-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                    className="w-full flex items-center justify-center gap-1.5 py-2 rounded border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-600 dark:text-white/75 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                     {open ? t('splits.hide_table') : t('splits.show_table', { count: rows.length })}
                     <ChevronDownIcon className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />

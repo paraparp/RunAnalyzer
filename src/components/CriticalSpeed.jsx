@@ -23,7 +23,7 @@ const labelOf = (id) => CANON_EFFORTS.find((e) => e.id === id)?.label || id;
 const VIOLET = COLORS.seriesViolet;
 const HILLY_M_PER_KM = 10;
 const CARD = 'bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-100 dark:border-white/10 shadow-sm';
-const H3 = 'text-sm font-black text-slate-900 dark:text-white uppercase tracking-tight';
+const H3 = 'text-sm font-semibold text-slate-900 dark:text-white  tracking-tight';
 const MUTED = 'text-slate-500 dark:text-white/55';
 // Clases completas para que Tailwind las vea: la rejilla se adapta al nº de tarjetas.
 const GRID_COLS = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5' };
@@ -32,7 +32,7 @@ const Delta = ({ value, unit, better }) => {
     if (value == null || !Number.isFinite(value) || Math.round(value) === 0) return null;
     const good = better === 'lower' ? value < 0 : value > 0;
     return (
-        <span className={`ml-1.5 text-xs font-bold ${good ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}`}>
+        <span className={`ml-1.5 text-xs font-semibold ${good ? 'text-emerald-600 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}`}>
             {value > 0 ? '+' : ''}{Math.round(value)}{unit}
         </span>
     );
@@ -50,10 +50,10 @@ const lineSwatch = (color, dash) => (
 
 const Metric = ({ label, value, unit, hint, extra, tone = 'text-slate-900 dark:text-white' }) => (
     <div className={`${CARD} p-5`}>
-        <p className={`text-label font-bold uppercase ${MUTED} mb-1.5`}>{label}</p>
-        <p className={`text-3xl font-black tabular-nums leading-none ${tone}`}>
+        <p className={`text-xs font-medium ${MUTED} mb-1.5`}>{label}</p>
+        <p className={`text-3xl font-semibold tabular-nums leading-none ${tone}`}>
             {value}
-            {unit && <span className={`text-sm font-bold ${MUTED} ml-1`}>{unit}</span>}
+            {unit && <span className={`text-sm font-semibold ${MUTED} ml-1`}>{unit}</span>}
             {extra}
         </p>
         {hint && <p className={`text-xs font-medium ${MUTED} mt-2`}>{hint}</p>}
@@ -178,7 +178,7 @@ const CriticalSpeed = ({ activities = [] }) => {
                     <BoltIcon className="w-8 h-8" />
                 </div>
                 <div>
-                    <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-none mb-1.5 uppercase">{t('cs.title')}</h2>
+                    <h2 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none mb-1.5 ">{t('cs.title')}</h2>
                     <p className={`${MUTED} text-sm font-medium`}>{t('cs.subtitle')}</p>
                 </div>
             </div>
@@ -190,10 +190,10 @@ const CriticalSpeed = ({ activities = [] }) => {
             <div className="space-y-6 max-w-6xl mx-auto fade-in">
                 {header}
                 <div className={`${CARD} p-16 text-center`}>
-                    <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight mb-2">{t('cs.no_fit_title')}</h3>
+                    <h3 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight mb-2">{t('cs.no_fit_title')}</h3>
                     <p className={`${MUTED} font-medium max-w-md mx-auto`}>{t('cs.no_fit_desc')}</p>
                     {curve.length > 0 && (
-                        <p className={`text-xs font-bold ${MUTED} mt-4`}>{t('cs.no_fit_found', { count: curve.length })}</p>
+                        <p className={`text-xs font-semibold ${MUTED} mt-4`}>{t('cs.no_fit_found', { count: curve.length })}</p>
                     )}
                 </div>
             </div>
@@ -353,14 +353,14 @@ const CriticalSpeed = ({ activities = [] }) => {
                 {raceInfo && (
                     <div className={`${CARD} p-5 sm:p-6`}>
                         <h3 className={`${H3} mb-1`}>{t('cs.race_title')}</h3>
-                        <p className="text-base font-bold text-slate-900 dark:text-white">
+                        <p className="text-base font-semibold text-slate-900 dark:text-white">
                             {race.name || race.distance?.toUpperCase()}
                             {race.date && <span className={`${MUTED} font-medium`}> · {race.date}</span>}
                         </p>
                         {raceInfo.goalS ? (
                             <div className="mt-3 space-y-2 text-sm text-slate-700 dark:text-white/75">
-                                <p className="font-bold">{t('cs.race_goal', { time: fmtTime(raceInfo.goalS), pace: fmtPace(raceInfo.goalPace) })}</p>
-                                <p className="font-bold text-amber-700 dark:text-amber-300">{t('cs.race_pct_cs', { pct: raceInfo.pctCs.toFixed(0) })}</p>
+                                <p className="font-semibold">{t('cs.race_goal', { time: fmtTime(raceInfo.goalS), pace: fmtPace(raceInfo.goalPace) })}</p>
+                                <p className="font-semibold text-amber-700 dark:text-amber-300">{t('cs.race_pct_cs', { pct: raceInfo.pctCs.toFixed(0) })}</p>
                                 <p>{raceVerdict}</p>
                             </div>
                         ) : (
@@ -382,17 +382,17 @@ const CriticalSpeed = ({ activities = [] }) => {
                         <div className="space-y-3">
                             <div className="flex flex-wrap gap-8">
                                 <div>
-                                    <p className={`text-label font-bold uppercase ${MUTED}`}>{t('cs.lt_hr_pace')}</p>
-                                    <p className="text-2xl font-black tabular-nums text-slate-900 dark:text-white">
-                                        {fmtPace(lt.hr.lt2)}<span className={`text-sm font-bold ${MUTED} ml-1`}>/km</span>
+                                    <p className={`text-xs font-medium ${MUTED}`}>{t('cs.lt_hr_pace')}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+                                        {fmtPace(lt.hr.lt2)}<span className={`text-sm font-semibold ${MUTED} ml-1`}>/km</span>
                                     </p>
                                     <p className={`text-xs ${MUTED}`}>{t('cs.lt_diff', { diff: `${ltDiff > 0 ? '+' : ''}${Math.round(ltDiff)}` })}</p>
                                 </div>
                                 {lt.lt2Hr && (
                                     <div>
-                                        <p className={`text-label font-bold uppercase ${MUTED}`}>{t('cs.lt_hr')}</p>
-                                        <p className="text-2xl font-black tabular-nums text-slate-900 dark:text-white">
-                                            {lt.lt2Hr}<span className={`text-sm font-bold ${MUTED} ml-1`}>ppm</span>
+                                        <p className={`text-xs font-medium ${MUTED}`}>{t('cs.lt_hr')}</p>
+                                        <p className="text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+                                            {lt.lt2Hr}<span className={`text-sm font-semibold ${MUTED} ml-1`}>ppm</span>
                                         </p>
                                     </div>
                                 )}
@@ -419,8 +419,8 @@ const CriticalSpeed = ({ activities = [] }) => {
                                 key={z.key}
                                 className={`rounded-xl p-3 ring-1 ${isGoal ? 'ring-amber-300 bg-amber-50 dark:bg-amber-400/10 dark:ring-amber-400/30' : 'ring-slate-200 dark:ring-white/10'}`}
                             >
-                                <p className={`text-label font-bold uppercase ${MUTED}`}>{t(`cs.zone_${z.key}`)}</p>
-                                <p className="text-sm font-black tabular-nums text-slate-900 dark:text-white mt-1">{fmtPace(z.slow)}–{fmtPace(z.fast)}</p>
+                                <p className={`text-xs font-medium ${MUTED}`}>{t(`cs.zone_${z.key}`)}</p>
+                                <p className="text-sm font-semibold tabular-nums text-slate-900 dark:text-white mt-1">{fmtPace(z.slow)}–{fmtPace(z.fast)}</p>
                                 <p className={`text-xs ${MUTED}`}>{Math.round(z.lo * 100)}–{Math.round(z.hi * 100)}% CS</p>
                             </div>
                         );
@@ -441,11 +441,11 @@ const CriticalSpeed = ({ activities = [] }) => {
                                 title={`${p.activity_name || ''} · ${p.date}`}
                                 className={`inline-flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-full ring-1 ${used ? 'bg-violet-50 dark:bg-violet-400/10 ring-violet-200 text-violet-700 dark:text-violet-300' : 'bg-white dark:bg-white/[0.03] ring-slate-200 dark:ring-white/10 text-slate-500 dark:text-white/55'}`}
                             >
-                                <span className="text-label font-bold uppercase">{labelOf(p.id)}</span>
-                                <span className="text-xs font-bold tabular-nums">{fmtTime(p.time_s)}</span>
-                                <span className="text-xs font-bold tabular-nums opacity-60">{fmtPace(p.pace_min_km)}/km</span>
+                                <span className="text-xs font-medium">{labelOf(p.id)}</span>
+                                <span className="text-xs font-semibold tabular-nums">{fmtTime(p.time_s)}</span>
+                                <span className="text-xs font-semibold tabular-nums opacity-60">{fmtPace(p.pace_min_km)}/km</span>
                                 {hillyIds.has(p.activity_id) && (
-                                    <span className="text-label font-bold uppercase text-amber-600 dark:text-amber-300">{t('cs.hilly_tag')}</span>
+                                    <span className="text-xs font-medium text-amber-600 dark:text-amber-300">{t('cs.hilly_tag')}</span>
                                 )}
                             </span>
                         );

@@ -92,8 +92,8 @@ const HRZonesCard = ({ sci }) => {
     <details className="group">
       <summary className="flex items-center gap-2.5 mb-3 px-0.5 cursor-pointer list-none">
         <span className="w-2 h-2 rounded shrink-0 bg-rose-500" />
-        <span className="font-mono text-xs font-bold text-slate-500 dark:text-white/40 tabular-nums shrink-0">FC</span>
-        <span className="text-label font-bold uppercase text-slate-700 dark:text-white shrink-0">
+        <span className="font-mono text-xs font-semibold text-slate-500 dark:text-white/40 tabular-nums shrink-0">FC</span>
+        <span className="text-xs font-medium text-slate-700 dark:text-white shrink-0">
           Zonas de Entrenamiento
         </span>
         <span className="font-mono text-xs text-slate-500 dark:text-white/55 shrink-0">
@@ -102,24 +102,24 @@ const HRZonesCard = ({ sci }) => {
           <span>reserva {fcmax - (fcRest || DEFAULT_REST_HR)} ppm</span>
         </span>
         <span className="flex-1 h-px bg-slate-200/80 dark:bg-white/[0.06]" />
-        <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55 shrink-0 group-open:hidden">
+        <span className="text-xs font-medium text-slate-500 dark:text-white/55 shrink-0 group-open:hidden">
           Ver zonas
         </span>
-        <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55 shrink-0 hidden group-open:inline">
+        <span className="text-xs font-medium text-slate-500 dark:text-white/55 shrink-0 hidden group-open:inline">
           Ocultar
         </span>
       </summary>
 
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] shadow-sm p-4 sm:p-5">
+      <div className="card rounded-lg relative overflow-hidden p-4 sm:p-5">
         {/* Anclajes: FCmax y reposo definen las zonas; LT1/LT2 anclan los ritmos */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3 text-xs font-mono text-slate-500 dark:text-white/55">
           <span className="flex items-center gap-1">
             <HeartIcon className="w-3 h-3 text-rose-400" />
-            <span className="font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">FCmax</span> {fcmax} ppm
+            <span className="font-semibold text-slate-500 dark:text-white/55">FCmax</span> {fcmax} ppm
           </span>
-          {fcRest && <span><span className="font-bold uppercase tracking-wider text-slate-500 dark:text-white/55">Reposo</span> {fcRest} ppm</span>}
-          {lt1 && <span className="text-sky-600 dark:text-sky-400"><span className="font-bold uppercase tracking-wider opacity-70">LT1</span> {lt1} ppm</span>}
-          {lt2 && <span className="text-rose-500 dark:text-rose-400"><span className="font-bold uppercase tracking-wider opacity-70">LT2</span> {lt2} ppm</span>}
+          {fcRest && <span><span className="font-semibold text-slate-500 dark:text-white/55">Reposo</span> {fcRest} ppm</span>}
+          {lt1 && <span className="text-sky-600 dark:text-sky-400"><span className="font-semibold opacity-70">LT1</span> {lt1} ppm</span>}
+          {lt2 && <span className="text-rose-500 dark:text-rose-400"><span className="font-semibold opacity-70">LT2</span> {lt2} ppm</span>}
         </div>
 
         {/* Zonas */}
@@ -131,8 +131,8 @@ const HRZonesCard = ({ sci }) => {
                 <span className={`w-1 rounded-full shrink-0 ${z.bar}`} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className={`text-xs font-black ${z.text}`}>{z.name}</span>
-                    <span className="font-mono text-xs font-bold tabular-nums text-slate-700 dark:text-white">
+                    <span className={`text-xs font-semibold ${z.text}`}>{z.name}</span>
+                    <span className="font-mono text-xs font-semibold tabular-nums text-slate-700 dark:text-white">
                       {ppm(i)} <span className="text-xs font-medium text-slate-500 dark:text-white/55">ppm</span>
                       {p && <span className="ml-2 text-xs font-medium text-slate-500 dark:text-white/55">{p}</span>}
                     </span>
@@ -146,17 +146,17 @@ const HRZonesCard = ({ sci }) => {
 
         {/* Lectura polarizada: es la agrupación con la que se juzga el 80/20 */}
         <p className="mt-3 text-xs leading-snug text-slate-500 dark:text-white/55">
-          <span className="font-bold text-slate-600 dark:text-white/75">80/20</span> se cuenta agrupando:{' '}
-          <span className="font-bold text-emerald-600 dark:text-emerald-400">fácil</span> = Z1+Z2 (≤{easyCeil} ppm) ·{' '}
-          <span className="font-bold text-amber-600 dark:text-amber-400">gris</span> = Z3 ·{' '}
-          <span className="font-bold text-rose-500 dark:text-rose-400">duro</span> = Z4+Z5 (≥{bounds[3].lo} ppm).
+          <span className="font-semibold text-slate-600 dark:text-white/75">80/20</span> se cuenta agrupando:{' '}
+          <span className="font-semibold text-emerald-600 dark:text-emerald-400">fácil</span> = Z1+Z2 (≤{easyCeil} ppm) ·{' '}
+          <span className="font-semibold text-amber-600 dark:text-amber-400">gris</span> = Z3 ·{' '}
+          <span className="font-semibold text-rose-500 dark:text-rose-400">duro</span> = Z4+Z5 (≥{bounds[3].lo} ppm).
         </p>
 
         {/* Banda fáctica: la FC fácil observada manda sobre el techo teórico */}
         {easyHr != null && (
           <p className="mt-2 text-xs leading-snug text-slate-500 dark:text-white/55">
-            <span className="font-bold text-emerald-600 dark:text-emerald-400">Tu rodaje fácil real</span> promedia{' '}
-            <span className="font-mono font-bold">{easyHr} ppm</span>
+            <span className="font-semibold text-emerald-600 dark:text-emerald-400">Tu rodaje fácil real</span> promedia{' '}
+            <span className="font-mono font-semibold">{easyHr} ppm</span>
             {easyHr > easyCeil
               ? ` — supera el techo de Z2, así que tu banda fáctica de fácil es ≈ ${easyHr - 4}–${easyHr + 6} ppm. No frenes por debajo: ya es fácil.`
               : ` — dentro de Z2, coherente con el techo de volumen fácil (${easyCeil} ppm).`}

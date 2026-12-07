@@ -293,12 +293,12 @@ function CustomTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
-    <div className="bg-white dark:bg-[#0c0e12] border border-slate-200 dark:border-white/10 rounded-lg shadow-lg p-3 text-xs max-w-[260px]">
-      <p className="font-bold text-slate-700 dark:text-white/75 mb-1">{d.name || d.week}</p>
+    <div className="bg-white dark:bg-[#0f1011] border border-slate-200 dark:border-white/10 rounded-lg shadow-lg p-3 text-xs max-w-[260px]">
+      <p className="font-semibold text-slate-700 dark:text-white/75 mb-1">{d.name || d.week}</p>
       {d.dateLabel && <p className="text-slate-500 dark:text-white/55">{d.dateLabel} — {d.km} km — {d.duration} min</p>}
       {d.paceLabel && <p className="text-slate-500 dark:text-white/55">Ritmo: {d.paceLabel}/km | FC: {d.hr} bpm</p>}
       {d.vo2max !== undefined && (
-        <p className="text-teal-700 dark:text-teal-300 font-bold">
+        <p className="text-teal-700 dark:text-teal-300 font-semibold">
           VO2max: {d.vo2max} ml/kg/min
           {d.confidence !== undefined && <span className="text-slate-500 dark:text-white/55 font-normal ml-1">({Math.round(d.confidence * 100)}% conf.)</span>}
         </p>
@@ -313,7 +313,7 @@ function CustomTooltip({ active, payload }) {
           ))}
         </div>
       )}
-      {d.avgVO2 !== undefined && <p className="text-teal-700 dark:text-teal-300 font-bold">Media: {d.avgVO2}</p>}
+      {d.avgVO2 !== undefined && <p className="text-teal-700 dark:text-teal-300 font-semibold">Media: {d.avgVO2}</p>}
       {d.bestVO2 !== undefined && <p className="text-emerald-600 dark:text-emerald-300">Mejor: {d.bestVO2}</p>}
       {d.sessions !== undefined && <p className="text-slate-500 dark:text-white/55">{d.sessions} sesiones</p>}
     </div>
@@ -614,36 +614,36 @@ export default function VO2MaxTracker({ activities }) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Big VO2max card */}
         <div className="bg-slate-900 rounded-3xl p-8 text-center shadow-2xl flex flex-col justify-center relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-8 opacity-10 transition-transform group-hover:scale-125">
+          <div className="absolute top-0 right-0 p-8 opacity-10">
             <SparklesIcon className="w-24 h-24 text-white" />
           </div>
-          <p className="text-blue-400 text-label font-bold uppercase mb-3 relative z-10">
+          <p className="text-blue-400 text-xs font-medium mb-3 relative z-10">
             {stats.currentSource === 'vdot' ? t('vo2.anchored') : t('vo2.estimated')}
           </p>
           <div className="relative z-10">
-            <p className="text-7xl font-black text-white tabular-nums tracking-tighter leading-none">{stats.current}</p>
-            <p className="text-blue-300 text-xs font-bold mt-2 uppercase tracking-widest">{t('vo2.ml_kg_min')}</p>
+            <p className="text-7xl font-semibold text-white tabular-nums tracking-tighter leading-none">{stats.current}</p>
+            <p className="text-blue-300 text-xs font-semibold mt-2">{t('vo2.ml_kg_min')}</p>
           </div>
 
           {/* Procedencia: qué rendimiento sostiene la cifra, o por qué no hay ancla */}
-          <p className="text-blue-300/70 text-xs font-bold mt-3 relative z-10 px-4 leading-snug">
+          <p className="text-blue-300/70 text-xs font-semibold mt-3 relative z-10 px-4 leading-snug">
             {stats.anchor
               ? `${t('vo2.anchor_from')} ${stats.anchor.label} ${stats.anchor.timeLabel} · ${stats.anchor.paceLabel}/km · ${stats.anchor.date}`
               : t('vo2.anchor_missing')}
           </p>
 
           <div className="mt-8 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm relative z-10">
-            <div className="w-2.5 h-2.5 rounded-full animate-pulse shadow-[0_0_10px_rgba(255,255,255,0.5)]" style={{ backgroundColor: stats.category.color }} />
-            <span className="text-white text-xs font-black uppercase tracking-wider">{t(`vo2.categories.${stats.category.label}`, stats.category.label)}</span>
-            <span className="text-blue-300 text-xs font-bold">(P{stats.category.percentile})</span>
+            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: stats.category.color }} />
+            <span className="text-white text-xs font-semibold">{t(`vo2.categories.${stats.category.label}`, stats.category.label)}</span>
+            <span className="text-blue-300 text-xs font-semibold">(P{stats.category.percentile})</span>
           </div>
 
           <div className="mt-6 flex flex-col gap-2 relative z-10">
             <div className="flex items-center justify-between px-2 pt-4 border-t border-white/5">
-              <p className={`text-label font-bold uppercase ${stats.trendDir > 0 ? 'text-emerald-400' : stats.trendDir < -1 ? 'text-rose-400' : 'text-blue-400'}`}>
+              <p className={`text-xs font-medium ${stats.trendDir > 0 ? 'text-emerald-400' : stats.trendDir < -1 ? 'text-rose-400' : 'text-blue-400'}`}>
                 {stats.trendDir > 0 ? t('vo2.tendency') : stats.trendDir < -1 ? t('vo2.drop') : t('vo2.stable')}
               </p>
-              <p className="text-white font-black text-xs">
+              <p className="text-white font-semibold text-xs">
                 {stats.trendDir > 0 ? '+' : ''}{stats.trendDir}
               </p>
             </div>
@@ -688,19 +688,19 @@ export default function VO2MaxTracker({ activities }) {
             },
             { label: t('vo2.sessions'), value: stats.totalSessions, unit: t('vo2.analyzed'), color: "text-slate-900 dark:text-white", icon: PlayCircleIcon },
           ].map((card, idx) => (
-            <div key={idx} className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-100 dark:border-white/10 p-6 shadow-sm transition-all hover:shadow-md group">
+            <div key={idx} className="card rounded-lg p-6 transition-colors group">
               <div className="flex justify-between items-start mb-3">
                 <div className="p-2 bg-slate-50 dark:bg-white/[0.04] rounded-xl text-slate-500 dark:text-white/55 group-hover:text-slate-600 transition-colors">
                   {card.icon && <card.icon className="w-5 h-5" />}
                 </div>
-                <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55 text-right">{card.label}</div>
+                <div className="text-xs font-medium text-slate-500 dark:text-white/55 text-right">{card.label}</div>
               </div>
               <div className="flex items-baseline gap-1.5">
-                <p className={`text-2xl font-black tabular-nums transition-transform group-hover:translate-x-1 ${card.color}`}>{card.value}</p>
-                <p className="text-label font-bold text-slate-500 dark:text-white/55 uppercase tracking-tighter">{card.unit}</p>
+                <p className={`text-2xl font-semibold tabular-nums transition-transform group-hover:translate-x-1 ${card.color}`}>{card.value}</p>
+                <p className="text-label font-semibold text-slate-500 dark:text-white/55 tracking-tighter">{card.unit}</p>
               </div>
               {card.sub && (
-                <div className="mt-2 text-xs font-bold text-slate-500 dark:text-white/55 flex items-center gap-1">
+                <div className="mt-2 text-xs font-semibold text-slate-500 dark:text-white/55 flex items-center gap-1">
                   <div className="w-1 h-1 rounded-full bg-slate-200 dark:bg-white/10" />
                   {card.sub}
                 </div>
@@ -718,13 +718,13 @@ export default function VO2MaxTracker({ activities }) {
           { key: 'Firstbeat', label: 'Regresión Lineal', desc: 'Patrón Firstbeat Analytics', color: 'bg-slate-900' },
           { key: '%HRmax', label: 'Swain Fallback', desc: 'Basado en %FCmax 1994', color: 'bg-slate-400' },
         ].map(m => (
-          <div key={m.key} className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-100 dark:border-white/10 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all">
+          <div key={m.key} className="card rounded-lg p-5 flex items-center gap-4 transition-colors">
             <div className={`w-12 h-12 ${m.color} rounded-2xl flex items-center justify-center text-white shrink-0 shadow-lg`}>
-              <span className="font-black text-lg leading-none">{stats.methodCounts[m.key] || 0}</span>
+              <span className="font-semibold text-lg leading-none">{stats.methodCounts[m.key] || 0}</span>
             </div>
             <div>
-              <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-0.5">{m.label}</p>
-              <p className="text-xs font-bold text-slate-600 dark:text-white/75">{m.desc}</p>
+              <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-0.5">{m.label}</p>
+              <p className="text-xs font-semibold text-slate-600 dark:text-white/75">{m.desc}</p>
             </div>
           </div>
         ))}
@@ -737,9 +737,9 @@ export default function VO2MaxTracker({ activities }) {
           <div className="flex-1">
             <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full mb-4 ${garminRestHR ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300' : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 dark:text-white/55'}`}>
               <CpuChipIcon className="w-4 h-4" />
-              <span className="text-label font-bold uppercase">{garminRestHR ? 'Bio-Sincronización Activa' : 'Sin datos fisiológicos'}</span>
+              <span className="text-xs font-medium">{garminRestHR ? 'Bio-Sincronización Activa' : 'Sin datos fisiológicos'}</span>
             </div>
-            <h4 className="font-black text-2xl text-slate-900 dark:text-white tracking-tight mb-2">
+            <h4 className="font-semibold text-2xl text-slate-900 dark:text-white tracking-tight mb-2">
               {garminRestHR ? 'Usando tus datos reales de Garmin' : 'Sincroniza Garmin para mayor precisión'}
             </h4>
             <p className="text-sm text-slate-500 dark:text-white/55 max-w-2xl leading-relaxed font-medium">
@@ -752,8 +752,8 @@ export default function VO2MaxTracker({ activities }) {
 
           {garminRestHR && (
             <div className="flex items-center gap-3 px-5 py-3 bg-emerald-50 dark:bg-emerald-400/10 rounded-2xl border border-emerald-100 dark:border-emerald-300/25">
-              <span className="text-3xl font-black text-emerald-600 dark:text-emerald-300 tabular-nums">{garminRestHR}</span>
-              <div className="text-label font-bold uppercase text-emerald-500 leading-tight">FC Reposo<br />Garmin</div>
+              <span className="text-3xl font-semibold text-emerald-600 dark:text-emerald-300 tabular-nums">{garminRestHR}</span>
+              <div className="text-xs font-medium text-emerald-500 leading-tight">FC Reposo<br />Garmin</div>
             </div>
           )}
         </div>
@@ -772,7 +772,7 @@ export default function VO2MaxTracker({ activities }) {
       {/* Main evolution chart — serie SUBMÁXIMA, no la cifra de cabecera */}
       {trendData.length > 0 && (
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
-        <Title className="text-slate-800 dark:text-white font-bold mb-1">VO2max submáximo (proxy de eficiencia)</Title>
+        <Title className="text-slate-800 dark:text-white font-semibold mb-1">VO2max submáximo (proxy de eficiencia)</Title>
         <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">
           Multi-método por FC: HRR (70–88 % HRR) + regresión Firstbeat + %FCmax. Mide el punto de
           trabajo de cada sesión, no la forma: la cifra de cabecera sale del VDOT sobre tus mejores
@@ -824,7 +824,7 @@ export default function VO2MaxTracker({ activities }) {
       {/* Weekly breakdown */}
       {weeklyData.length > 2 && (
         <Card className="shadow-lg border-slate-200 dark:border-white/10">
-          <Title className="text-slate-800 dark:text-white font-bold mb-1">VO2max Semanal</Title>
+          <Title className="text-slate-800 dark:text-white font-semibold mb-1">VO2max Semanal</Title>
           <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">Media ponderada por confianza y mejor estimación por semana</Text>
           <div className="h-[280px] w-full min-h-[280px]">
             <ResponsiveContainer width="100%" height="100%" minHeight={280}>
@@ -861,7 +861,7 @@ export default function VO2MaxTracker({ activities }) {
 
       {/* VO2max classification */}
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
-        <Title className="text-slate-800 dark:text-white font-bold mb-3">Clasificación VO2max (ACSM)</Title>
+        <Title className="text-slate-800 dark:text-white font-semibold mb-3">Clasificación VO2max (ACSM)</Title>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
           {[
             { label: 'Superior', range: '56+', color: COLORS.good },
@@ -875,16 +875,16 @@ export default function VO2MaxTracker({ activities }) {
             return (
               <div
                 key={tier.label}
-                className={`text-center p-3 rounded-xl border-2 transition-all ${isActive ? 'scale-105 shadow-md' : 'opacity-60'}`}
+                className={`text-center p-3 rounded-xl border-2 transition-all ${isActive ? '' : 'opacity-60'}`}
                 style={{
                   borderColor: isActive ? tier.color : COLORS.hairline,
                   backgroundColor: isActive ? tier.color + '15' : 'white',
                 }}
               >
-                <p className="text-xs font-bold" style={{ color: tier.color }}>{tier.label}</p>
-                <p className="text-lg font-black text-slate-800 dark:text-white tabular-nums mt-1">{tier.range}</p>
+                <p className="text-xs font-semibold" style={{ color: tier.color }}>{tier.label}</p>
+                <p className="text-lg font-semibold text-slate-800 dark:text-white tabular-nums mt-1">{tier.range}</p>
                 <p className="text-xs text-slate-500 dark:text-white/55">ml/kg/min</p>
-                {isActive && <p className="text-xs font-bold mt-1" style={{ color: tier.color }}>Tu nivel</p>}
+                {isActive && <p className="text-xs font-semibold mt-1" style={{ color: tier.color }}>Tu nivel</p>}
               </div>
             );
           })}
@@ -893,10 +893,10 @@ export default function VO2MaxTracker({ activities }) {
 
       {/* Methodology */}
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
-        <Title className="text-slate-800 dark:text-white font-bold mb-3">Motor de Estimación (3 métodos)</Title>
+        <Title className="text-slate-800 dark:text-white font-semibold mb-3">Motor de Estimación (3 métodos)</Title>
         <div className="space-y-4 text-sm text-slate-600 dark:text-white/75">
           <div>
-            <p className="font-bold text-slate-700 dark:text-white/75 mb-1">A) Método HRR — Swain & Leutholtz (1997)</p>
+            <p className="font-semibold text-slate-700 dark:text-white/75 mb-1">A) Método HRR — Swain & Leutholtz (1997)</p>
             <p className="text-xs">El más preciso. Usa la Reserva de FC (no el %FCmax) que tiene relación 1:1 con la Reserva de VO2.</p>
             <div className="bg-slate-50 dark:bg-white/[0.04] rounded-lg p-2 mt-1 text-xs font-mono text-slate-500 dark:text-white/55">
               %HRR = (FC - FC_reposo) / (FC_max - FC_reposo)<br />
@@ -904,7 +904,7 @@ export default function VO2MaxTracker({ activities }) {
             </div>
           </div>
           <div>
-            <p className="font-bold text-slate-700 dark:text-white/75 mb-1">B) Regresión lineal tipo Firstbeat/Garmin</p>
+            <p className="font-semibold text-slate-700 dark:text-white/75 mb-1">B) Regresión lineal tipo Firstbeat/Garmin</p>
             <p className="text-xs">Regresiona VO2 teórico vs FC a través de los splits de cada sesión. Extrapola a FC_max para estimar VO2max. Requiere variación de ritmo dentro de la sesión.</p>
             <div className="bg-slate-50 dark:bg-white/[0.04] rounded-lg p-2 mt-1 text-xs font-mono text-slate-500 dark:text-white/55">
               VO2 = slope × FC + intercept (regresión ponderada)<br />
@@ -912,14 +912,14 @@ export default function VO2MaxTracker({ activities }) {
             </div>
           </div>
           <div>
-            <p className="font-bold text-slate-700 dark:text-white/75 mb-1">C) %FCmax — Swain (1994) (fallback)</p>
+            <p className="font-semibold text-slate-700 dark:text-white/75 mb-1">C) %FCmax — Swain (1994) (fallback)</p>
             <p className="text-xs">Menos preciso pero siempre disponible. Relación lineal entre %FCmax y %VO2max.</p>
             <div className="bg-slate-50 dark:bg-white/[0.04] rounded-lg p-2 mt-1 text-xs font-mono text-slate-500 dark:text-white/55">
               %VO2max = 1.5286 × %FCmax − 0.5286
             </div>
           </div>
           <div className="border-t border-slate-100 dark:border-white/10 pt-3">
-            <p className="font-bold text-slate-700 dark:text-white/75 mb-1">Coste de O2 (3 modelos promediados)</p>
+            <p className="font-semibold text-slate-700 dark:text-white/75 mb-1">Coste de O2 (3 modelos promediados)</p>
             <div className="bg-slate-50 dark:bg-white/[0.04] rounded-lg p-2 text-xs font-mono text-slate-500 dark:text-white/55 space-y-0.5">
               <p>Daniels-Gilbert (30%): −4.60 + 0.182v + 0.000104v²</p>
               <p>Léger-Mercier outdoor (50%): 2.209 + 3.163v + 0.000526v³</p>
@@ -927,7 +927,7 @@ export default function VO2MaxTracker({ activities }) {
             </div>
           </div>
           <div className="border-t border-slate-100 dark:border-white/10 pt-3">
-            <p className="font-bold text-slate-700 dark:text-white/75 mb-1">Correcciones aplicadas</p>
+            <p className="font-semibold text-slate-700 dark:text-white/75 mb-1">Correcciones aplicadas</p>
             <ul className="text-xs space-y-0.5 list-disc list-inside text-slate-500 dark:text-white/55">
               <li><span className="font-semibold text-slate-600 dark:text-white/75">Drift cardíaco:</span> corrección lineal −3%/hora en FC de cada split</li>
               <li><span className="font-semibold text-slate-600 dark:text-white/75">FC reposo:</span> estimada por regresión VO2-FC multi-sesión (tu estimación: {stats.estimatedRestHR} bpm)</li>

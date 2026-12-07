@@ -557,20 +557,35 @@ const Dashboard = ({ user, handleLogout }) => {
     const activeCatId = navCategories.find(cat => cat.itemIds.includes(navView))?.id;
     return (
       <>
-        {/* Logo */}
-        <div className="h-14 px-4 flex items-center gap-2.5 shrink-0">
-          <Logo className="w-7 h-7 rounded-md" />
-          <span className="text-[15px] font-semibold text-slate-950 dark:text-white">RunAnalyzer</span>
+        {/* Espacio de trabajo: logo y nombre, como el selector de workspace de Linear */}
+        <div className="h-12 px-3 flex items-center gap-2 shrink-0">
+          <Logo className="w-5 h-5 rounded-[5px]" />
+          <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#1b1c1f] dark:text-[#f7f8f8]">RunAnalyzer</span>
+        </div>
+
+        {/* Búsqueda y comandos: la primera acción del sidebar, como en Linear */}
+        <div className="px-2 pb-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => { setMobileMenuOpen(false); setPaletteOpen(true); }}
+            className="w-full h-7 flex items-center gap-2 px-2 rounded-md text-[13px] text-[#62666d] dark:text-[#8a8f98] border border-[#e0e1e5] dark:border-[#23252a] bg-white dark:bg-[#0f1011] hover:border-[#d0d3d9] dark:hover:border-[#34343a] hover:text-[#1b1c1f] dark:hover:text-[#f7f8f8] transition-colors cursor-pointer"
+          >
+            <MagnifyingGlassIcon className="w-3.5 h-3.5 shrink-0" />
+            <span className="flex-1 text-left truncate">{t('topbar.search')}</span>
+            <kbd className="font-sans text-[11px] text-[#8a8f98] dark:text-[#62666d]">Ctrl K</kbd>
+          </button>
         </div>
 
         {/* Navegación: la categoría activa despliega sus secciones */}
-        <nav aria-label={t('topbar.main_nav')} className="flex-1 min-h-0 px-2 py-2 space-y-0.5 overflow-y-auto">
-          {navCategories.map(cat => {
+        <nav aria-label={t('topbar.main_nav')} className="flex-1 min-h-0 px-2 pb-2 space-y-px overflow-y-auto">
+          {navCategories.map((cat, catIdx) => {
             const Icon = cat.icon;
             const isActive = cat.id === activeCatId;
             const hasChildren = cat.itemIds.length > 1;
             return (
               <div key={cat.id}>
+                {/* Tras la portada, el resto de áreas van bajo una cabecera de grupo */}
+                {catIdx === 1 && <div className="section-label px-2 pt-4 pb-1">{t('topbar.sections_nav')}</div>}
                 <button
                   type="button"
                   aria-current={isActive && !hasChildren ? 'page' : undefined}
@@ -580,12 +595,12 @@ const Dashboard = ({ user, handleLogout }) => {
                     // Con secciones, el menú móvil sigue abierto para poder elegir una.
                     if (!hasChildren) setMobileMenuOpen(false);
                   }}
-                  className={`group w-full h-9 flex items-center gap-2.5 px-2.5 rounded-md text-[13px] cursor-pointer transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${isActive
-                    ? `font-medium text-slate-950 dark:text-white ${hasChildren ? '' : 'bg-slate-900/[0.06] dark:bg-white/[0.08]'}`
-                    : 'text-slate-600 dark:text-white/60 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.05]'
+                  className={`group w-full h-8 flex items-center gap-2.5 px-2 rounded-md text-[13px] cursor-pointer transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${isActive
+                    ? `font-medium text-[#1b1c1f] dark:text-[#f7f8f8] ${hasChildren ? '' : 'bg-[#1b1c1f]/[0.06] dark:bg-white/[0.06]'}`
+                    : 'font-medium text-[#3c3f45] dark:text-[#d0d6e0] hover:bg-[#1b1c1f]/[0.04] dark:hover:bg-white/[0.04]'
                     }`}
                 >
-                  <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'text-accent' : ''}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#1b1c1f] dark:text-[#f7f8f8]' : 'text-[#8a8f98] dark:text-[#8a8f98]'}`} />
                   <span className="flex-1 min-w-0 truncate text-left">{t(`nav.categories.${cat.id}`)}</span>
                   {hasChildren && (
                     <ChevronRightIcon className={`w-3.5 h-3.5 shrink-0 transition-[transform,opacity] duration-150 ${isActive ? 'rotate-90 opacity-50' : 'opacity-0 group-hover:opacity-50'}`} />
@@ -593,7 +608,7 @@ const Dashboard = ({ user, handleLogout }) => {
                 </button>
 
                 {isActive && hasChildren && (
-                  <div className="ml-[19px] my-0.5 pl-2 border-l border-slate-900/10 dark:border-white/10 space-y-px">
+                  <div className="ml-[15px] my-0.5 pl-2 border-l border-[#e0e1e5] dark:border-[#23252a] space-y-px">
                     {cat.itemIds.map(itemId => {
                       const item = navItems.find(i => i.id === itemId);
                       if (!item) return null;
@@ -607,12 +622,11 @@ const Dashboard = ({ user, handleLogout }) => {
                             setCurrentView(itemId);
                             setMobileMenuOpen(false);
                           }}
-                          className={`relative w-full h-8 flex items-center px-2.5 rounded-md text-[13px] text-left cursor-pointer transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${isItemActive
-                            ? 'font-medium text-slate-950 dark:text-white bg-slate-900/[0.06] dark:bg-white/[0.08]'
-                            : 'text-slate-500 dark:text-white/55 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.05]'
+                          className={`relative w-full h-7 flex items-center px-2 rounded-md text-[13px] text-left cursor-pointer transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${isItemActive
+                            ? 'font-medium text-[#1b1c1f] dark:text-[#f7f8f8] bg-[#1b1c1f]/[0.06] dark:bg-white/[0.06]'
+                            : 'text-[#62666d] dark:text-[#8a8f98] hover:text-[#1b1c1f] dark:hover:text-[#f7f8f8] hover:bg-[#1b1c1f]/[0.04] dark:hover:bg-white/[0.04]'
                             }`}
                         >
-                          {isItemActive && <span aria-hidden="true" className="absolute -left-[9px] inset-y-1.5 w-0.5 rounded-full bg-accent" />}
                           <span className="truncate">{t(`nav.${item.id}`)}</span>
                         </button>
                       );
@@ -625,7 +639,7 @@ const Dashboard = ({ user, handleLogout }) => {
         </nav>
 
         {/* User section */}
-        <div className="shrink-0 p-2 border-t border-slate-900/10 dark:border-white/10">
+        <div className="shrink-0 p-2">
           <UserMenu
             user={user}
             handleLogout={handleLogout}
@@ -648,9 +662,9 @@ const Dashboard = ({ user, handleLogout }) => {
   const lastSyncLabel = lastSyncAt ? t('topbar.last_sync', { when: relativeTime(lastSyncAt, i18n.language) }) : null;
 
   return (
-    <div className="flex h-screen h-dvh overflow-hidden bg-bg">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-60 bg-white dark:bg-[#07090d] border-r border-slate-900/10 dark:border-white/10 shrink-0 h-screen h-dvh z-50">
+    <div className="flex h-screen h-dvh overflow-hidden bg-[#f4f5f8] dark:bg-[#08090a]">
+      {/* Desktop Sidebar: sobre el canvas, sin borde; el contenido es el panel elevado */}
+      <aside className="hidden lg:flex lg:flex-col w-60 shrink-0 h-screen h-dvh z-50">
         {SidebarContent()}
       </aside>
 
@@ -664,44 +678,55 @@ const Dashboard = ({ user, handleLogout }) => {
             role="dialog"
             aria-modal="true"
             aria-label={t('topbar.main_nav')}
-            className="sidebar-enter fixed inset-y-0 left-0 w-[260px] pt-[env(safe-area-inset-top)] bg-white dark:bg-[#07090d] shadow-2xl flex flex-col z-50 focus:outline-none"
+            className="sidebar-enter fixed inset-y-0 left-0 w-[260px] pt-[env(safe-area-inset-top)] bg-[#f4f5f8] dark:bg-[#08090a] border-r border-[#e0e1e5] dark:border-[#23252a] shadow-2xl flex flex-col z-50 focus:outline-none"
           >
             {SidebarContent()}
           </aside>
         </div>
       )}
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      {/* Main Content: en escritorio, un panel elevado con borde fino y esquinas
+          redondeadas sobre el canvas, como el área de trabajo de Linear. */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-bg lg:my-2 lg:mr-2 lg:rounded-lg lg:border lg:border-[#e6e7ea] dark:lg:border-[#23252a] lg:shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:lg:shadow-none">
         {/* Top Bar */}
         {(() => {
           return (
-            <header className="sticky top-0 z-40 flex justify-between items-center px-4 sm:px-8 w-full bg-white dark:bg-[#07090d] border-b border-slate-200 dark:border-white/10 h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] shrink-0 gap-3 sm:gap-6">
+            <header className="sticky top-0 z-40 flex justify-between items-center px-3 sm:px-5 w-full bg-bg border-b border-[#e6e7ea] dark:border-[#23252a] h-[calc(3rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] shrink-0 gap-3 sm:gap-4">
               {/* Mobile menu */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label={t('topbar.open_menu', 'Abrir el menú')}
-                className="lg:hidden p-2 -ml-2 rounded-sm text-slate-500 hover:bg-slate-900/5 hover:text-slate-950 dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white transition-colors"
+                className="lg:hidden btn-ghost w-7 px-0 -ml-1"
               >
                 <Bars3Icon className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center space-x-8 min-w-0">
-                {/* Section title */}
-                <h2 className="text-lg sm:text-xl font-black text-slate-950 dark:text-white tracking-tighter truncate md:shrink-0">{activeCat ? t(`nav.categories.${activeCat.id}`) : pageTitle}</h2>
+              <div className="flex items-center gap-3 min-w-0">
+                {/* Breadcrumb: área › vista, a 13px como la cabecera de Linear */}
+                <h2 className="flex items-center gap-1.5 min-w-0 text-[13px] font-medium md:shrink-0">
+                  {activeCat && (() => { const CatIcon = activeCat.icon; return <CatIcon className="w-4 h-4 shrink-0 text-[#8a8f98]" />; })()}
+                  <span className={`truncate ${hasTabs ? 'text-[#62666d] dark:text-[#8a8f98]' : 'text-[#1b1c1f] dark:text-[#f7f8f8]'}`}>{activeCat ? t(`nav.categories.${activeCat.id}`) : pageTitle}</span>
+                  {hasTabs && currentNavItem && (
+                    <>
+                      <ChevronRightIcon className="w-3 h-3 shrink-0 text-[#8a8f98] md:hidden" />
+                      <span className="truncate text-[#1b1c1f] dark:text-[#f7f8f8] md:hidden">{t(`nav.${currentNavItem.id}`)}</span>
+                    </>
+                  )}
+                </h2>
 
-                {/* Sub-navigation tabs — con un solo ítem no hay nada que elegir */}
-                <nav aria-label={t('topbar.sections_nav')} className="hidden md:flex items-center space-x-6">
+                {/* Vistas del área como pestañas-píldora — con un solo ítem no hay nada que elegir */}
+                {hasTabs && <span aria-hidden="true" className="hidden md:block w-px h-4 bg-[#e6e7ea] dark:bg-[#23252a]" />}
+                <nav aria-label={t('topbar.sections_nav')} className="hidden md:flex items-center gap-1 min-w-0 overflow-x-auto no-scrollbar">
                   {(hasTabs ? subItems : []).map(item => (
                     <button
                       key={item.id}
                       type="button"
                       aria-current={navView === item.id ? 'page' : undefined}
                       onClick={() => setCurrentView(item.id)}
-                      className={`text-sm font-medium whitespace-nowrap pb-1 transition-colors ${navView === item.id
-                        ? 'text-slate-950 dark:text-white border-b-2 border-accent'
-                        : 'text-slate-500 dark:text-white/55 hover:text-slate-950 dark:hover:text-white border-b-2 border-transparent'
+                      className={`h-7 px-2.5 rounded-md text-[13px] font-medium whitespace-nowrap border transition-colors cursor-pointer ${navView === item.id
+                        ? 'text-[#1b1c1f] dark:text-[#f7f8f8] bg-white dark:bg-[#18191a] border-[#e0e1e5] dark:border-[#2a2c31] shadow-[0_1px_1px_rgba(0,0,0,0.03)] dark:shadow-none'
+                        : 'text-[#62666d] dark:text-[#8a8f98] border-transparent hover:text-[#1b1c1f] dark:hover:text-[#f7f8f8] hover:bg-[#1b1c1f]/[0.04] dark:hover:bg-white/[0.04]'
                         }`}
                     >
                       {t(`nav.${item.id}`)}
@@ -719,11 +744,9 @@ const Dashboard = ({ user, handleLogout }) => {
                   onClick={() => setPaletteOpen(true)}
                   aria-label={t('palette.title')}
                   title={`${t('palette.title')} (Ctrl+K)`}
-                  className="inline-flex items-center gap-2 h-8 px-2 xl:pl-2.5 xl:pr-2 rounded-sm border border-transparent xl:border-slate-200 xl:dark:border-white/15 text-slate-500 hover:text-slate-950 hover:bg-slate-900/5 dark:text-white/60 dark:hover:text-white dark:hover:bg-white/10 transition-colors"
+                  className="lg:hidden btn-ghost w-7 px-0"
                 >
                   <MagnifyingGlassIcon className="w-4 h-4" />
-                  <span className="hidden xl:inline text-xs font-medium">{t('topbar.search')}</span>
-                  <kbd className="hidden xl:inline text-label font-semibold text-slate-400 dark:text-white/40">Ctrl K</kbd>
                 </button>
                 {/* Período global: uno para toda la app, visible donde la vista lo usa. */}
                 {SCOPED_VIEWS.has(currentView) && <TimeScopeSelector className="hidden md:inline-flex" />}
@@ -731,22 +754,20 @@ const Dashboard = ({ user, handleLogout }) => {
                   <span
                     role="status"
                     title={t('topbar.enriching_hint')}
-                    className="hidden sm:inline text-xs font-medium text-slate-500 dark:text-white/55 tabular-nums whitespace-nowrap"
+                    className="hidden sm:inline text-xs text-[#8a8f98] tabular-nums whitespace-nowrap"
                   >
                     {t('topbar.enriching', enrich)}
                   </span>
                 ) : lastSyncLabel && !isSyncing && (
-                  <span className="hidden xl:inline text-xs text-slate-500 dark:text-white/45 whitespace-nowrap">{lastSyncLabel}</span>
+                  <span className="hidden xl:inline text-xs text-[#8a8f98] whitespace-nowrap">{lastSyncLabel}</span>
                 )}
                 <button
                   type="button"
                   onClick={() => runSync({ force: true })}
                   disabled={isSyncing}
                   title={isSyncing ? t('topbar.syncing') : [t('topbar.sync'), lastSyncLabel].filter(Boolean).join(' · ')}
-                  className={`inline-flex items-center gap-2 text-xs font-bold px-2.5 sm:px-4 py-2 rounded-sm transition-colors ${isSyncing
-                    ? 'bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-white/40 cursor-not-allowed'
-                    : 'bg-accent text-white hover:bg-accent/90 dark:text-slate-950'
-                    }`}
+                  // En la portada ya está "Recalcular" (sincroniza y además recalcula): no se repite.
+                  className={`btn ${currentView === 'dashboard' && stravaData ? 'hidden' : ''}`}
                 >
                   <ArrowPathIcon className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
                   <span className="hidden sm:inline">{isSyncing ? t('topbar.syncing') : t('topbar.sync')}</span>
@@ -780,7 +801,7 @@ const Dashboard = ({ user, handleLogout }) => {
           <nav
             ref={mobileTabsRef}
             aria-label={t('topbar.sections_nav')}
-            className="md:hidden shrink-0 flex items-center gap-1 px-3 h-11 overflow-x-auto no-scrollbar bg-white dark:bg-[#07090d] border-b border-slate-200 dark:border-white/10"
+            className="md:hidden shrink-0 flex items-center gap-1 px-3 h-10 overflow-x-auto no-scrollbar bg-bg border-b border-[#e6e7ea] dark:border-[#23252a]"
           >
             {subItems.map(item => (
               <button
@@ -788,9 +809,9 @@ const Dashboard = ({ user, handleLogout }) => {
                 type="button"
                 aria-current={navView === item.id ? 'page' : undefined}
                 onClick={() => setCurrentView(item.id)}
-                className={`shrink-0 h-8 px-3 rounded-md text-[13px] whitespace-nowrap transition-colors ${navView === item.id
-                  ? 'font-semibold text-slate-950 dark:text-white bg-slate-900/[0.06] dark:bg-white/[0.08]'
-                  : 'font-medium text-slate-500 dark:text-white/55'
+                className={`shrink-0 h-7 px-2.5 rounded-md text-[13px] font-medium whitespace-nowrap border transition-colors ${navView === item.id
+                  ? 'text-[#1b1c1f] dark:text-[#f7f8f8] bg-white dark:bg-[#18191a] border-[#e0e1e5] dark:border-[#2a2c31]'
+                  : 'text-[#62666d] dark:text-[#8a8f98] border-transparent'
                   }`}
               >
                 {t(`nav.${item.id}`)}
@@ -800,8 +821,8 @@ const Dashboard = ({ user, handleLogout }) => {
         )}
 
         {/* Scrollable Content */}
-        <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-bg text-ink dark:shell-glow">
-          <div className={`mx-auto w-full p-4 lg:p-8 space-y-6 ${currentView === 'dashboard' ? 'max-w-[2200px]' : 'max-w-[1400px]'}`}>
+        <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-bg text-ink">
+          <div className={`mx-auto w-full px-4 py-5 lg:px-8 lg:py-6 space-y-6 ${currentView === 'dashboard' ? 'max-w-[1680px]' : 'max-w-[1400px]'}`}>
 
             {currentView === 'dashboard' && !stravaData && (
               <section className="card rounded-md max-w-md mx-auto mt-6 sm:mt-12 p-8 text-center">
@@ -814,7 +835,7 @@ const Dashboard = ({ user, handleLogout }) => {
                 <button
                   type="button"
                   onClick={connectToStrava}
-                  className="w-full py-3 px-6 bg-[#fc4c02] hover:bg-[#e34402] text-white text-sm font-bold rounded-sm transition-colors"
+                  className="w-full py-3 px-6 bg-[#fc4c02] hover:bg-[#e34402] text-white text-sm font-semibold rounded-sm transition-colors"
                 >
                   {t('auth.connect_btn')}
                 </button>
@@ -842,7 +863,7 @@ const Dashboard = ({ user, handleLogout }) => {
             {/* En móvil la barra superior no tiene sitio: el período baja aquí. */}
             {SCOPED_VIEWS.has(currentView) && (
               <div className="md:hidden flex flex-wrap items-center justify-end gap-2">
-                <span className="text-label font-bold uppercase text-slate-500">{t('time_scope.label')}</span>
+                <span className="text-xs font-medium text-slate-500">{t('time_scope.label')}</span>
                 <TimeScopeSelector />
               </div>
             )}
@@ -905,7 +926,7 @@ const Dashboard = ({ user, handleLogout }) => {
         <nav
           data-bottom-nav=""
           aria-label={t('topbar.main_nav')}
-          className="lg:hidden shrink-0 grid grid-cols-5 bg-white dark:bg-[#07090d] border-t border-slate-200 dark:border-white/10 pb-[env(safe-area-inset-bottom)]"
+          className="lg:hidden shrink-0 grid grid-cols-5 bg-bg border-t border-[#e6e7ea] dark:border-[#23252a] pb-[env(safe-area-inset-bottom)]"
         >
           {BOTTOM_NAV_IDS.map(catId => {
             const cat = navCategories.find(c => c.id === catId);
@@ -954,7 +975,7 @@ const Dashboard = ({ user, handleLogout }) => {
           title={t('nav.qa')}
           aria-label={t('nav.qa')}
           style={{ bottom: 'calc(1.25rem + var(--bottom-nav, 0px) + env(safe-area-inset-bottom))' }}
-          className="fixed right-5 z-40 h-12 w-12 rounded-full bg-[#07090d] ring-1 ring-white/15 hover:ring-teal-300/60 text-teal-300 shadow-lg flex items-center justify-center transition-colors"
+          className="fixed right-5 z-40 h-10 w-10 rounded-full bg-white dark:bg-[#18191a] border border-[#e0e1e5] dark:border-[#2a2c31] hover:border-brand-600/60 text-brand-600 dark:text-brand-300 shadow-[0_4px_16px_rgba(0,0,0,0.12)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.5)] flex items-center justify-center transition-colors"
         >
           <ChatBubbleLeftRightIcon className="w-5 h-5" />
         </button>
@@ -973,12 +994,12 @@ const Dashboard = ({ user, handleLogout }) => {
             role="dialog"
             aria-modal="true"
             aria-label={t('nav.qa')}
-            className="fixed inset-y-0 right-0 z-50 w-full sm:max-w-xl lg:max-w-3xl pt-[env(safe-area-inset-top)] bg-slate-100 dark:bg-[#07090d] border-l border-slate-200 dark:border-white/10 shadow-2xl flex flex-col focus:outline-none"
+            className="fixed inset-y-0 right-0 z-50 w-full sm:max-w-xl lg:max-w-3xl pt-[env(safe-area-inset-top)] bg-slate-100 dark:bg-[#08090a] border-l border-slate-200 dark:border-white/10 shadow-2xl flex flex-col focus:outline-none"
           >
-            <div className="flex items-center justify-between gap-3 px-4 h-14 shrink-0 bg-white dark:bg-[#07090d] border-b border-slate-900/10 dark:border-white/10">
+            <div className="flex items-center justify-between gap-3 px-4 h-14 shrink-0 bg-white dark:bg-[#08090a] border-b border-slate-900/10 dark:border-white/10">
               <div className="flex items-center gap-2 min-w-0">
                 <ChatBubbleLeftRightIcon className="w-4 h-4 text-teal-600 dark:text-teal-300 shrink-0" />
-                <h2 className="text-sm font-black tracking-tight text-slate-950 dark:text-white truncate">{t('nav.qa')}</h2>
+                <h2 className="text-sm font-semibold tracking-tight text-slate-950 dark:text-white truncate">{t('nav.qa')}</h2>
                 {currentNavItem && (
                   <span className="hidden sm:inline text-xs text-slate-500 dark:text-white/50 truncate">
                     · {t(`nav.${currentNavItem.id}`)}

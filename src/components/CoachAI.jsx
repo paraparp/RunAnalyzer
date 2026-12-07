@@ -14,7 +14,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 // ── Markdown en línea (negritas + viñetas), el formato que devuelve el coach ─
-export const CoachMD = ({ text, accent = 'text-blue-500', isDark = false, lg = false }) => {
+export const CoachMD = ({ text, isDark = false, lg = false }) => {
   if (!text) return null;
   const inline = (str) => {
     const parts = []; let rem = str, k = 0;
@@ -23,7 +23,7 @@ export const CoachMD = ({ text, accent = 'text-blue-500', isDark = false, lg = f
       if (m?.index !== undefined) {
         if (m.index > 0) parts.push(<span key={k++}>{rem.slice(0, m.index)}</span>);
         parts.push(
-          <strong key={k++} className={`font-semibold ${isDark ? 'text-white font-extrabold' : 'text-slate-800 dark:text-white'}`}>
+          <strong key={k++} className={`font-medium ${isDark ? 'text-white' : 'text-slate-800 dark:text-white'}`}>
             {m[1]}
           </strong>
         );
@@ -33,7 +33,8 @@ export const CoachMD = ({ text, accent = 'text-blue-500', isDark = false, lg = f
     }
     return parts;
   };
-  const dot = accent.replace('text-', 'bg-');
+  // Viñetas neutras: el color se reserva para el estado, no para la puntuación.
+  const dot = 'bg-[#8a8f98]/70';
   return (
     <ul className={lg ? 'space-y-2.5' : 'space-y-2'}>
       {text.split('\n').map(l => l.trim()).filter(l => l && !/^\**bloque\s*\d+/i.test(l)).map((l, i) => (
@@ -49,7 +50,7 @@ export const CoachMD = ({ text, accent = 'text-blue-500', isDark = false, lg = f
 // ── Disclosure: lo que es referencia o detalle largo no compite con el foco ──
 export const CoachDisclosure = ({ label, children, className = '' }) => (
   <details className={`group rounded-xl border border-slate-200/65 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.06] ${className}`}>
-    <summary className="flex items-center gap-1.5 px-3.5 py-2 cursor-pointer list-none text-label font-bold uppercase text-slate-500 hover:text-slate-600 dark:hover:text-white transition-colors">
+    <summary className="flex items-center gap-1.5 px-3.5 py-2 cursor-pointer list-none text-xs font-medium text-slate-500 hover:text-slate-600 dark:hover:text-white transition-colors">
       <span className="transition-transform group-open:rotate-90 text-slate-300 dark:text-white/40">▸</span>
       {label}
     </summary>
@@ -68,8 +69,8 @@ export const CoachPulse = () => (
 
 // Badge sobrio: punto de color en lugar de emoji (mapas en lib/aiInsights)
 export const CoachBadge = ({ badge, className = '' }) => (
-  <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-bold border ${badge.color} ${className}`}>
-    <span className="w-1.5 h-1.5 rounded-full bg-current opacity-60 shrink-0" />
+  <span className={`inline-flex items-center gap-1.5 h-6 px-2 rounded-full text-xs font-medium border border-[#e0e1e5] text-[#3c3f45] dark:border-[#2a2c31] dark:text-[#d0d6e0] ${className}`}>
+    <span className={`w-1.5 h-1.5 rounded-full bg-current shrink-0 ${badge.color.split(' ').filter((c) => /^(dark:)?text-/.test(c)).join(' ')}`} />
     {badge.text}
   </span>
 );
@@ -129,7 +130,7 @@ export function CoachSettings({ ai }) {
           type="button"
           onClick={copyPrompt}
           title="Copiar el prompt enviado a la IA"
-          className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+          className="btn-ghost w-7 px-0"
         >
           {copied ? <CheckIcon className="w-3.5 h-3.5 text-emerald-500" /> : <ClipboardDocumentIcon className="w-3.5 h-3.5" />}
         </button>
@@ -141,24 +142,24 @@ export function CoachSettings({ ai }) {
           disabled={loading}
           aria-expanded={open}
           aria-haspopup="dialog"
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${open ? 'text-blue-600 bg-blue-50/50 border-blue-200' : 'text-slate-500 dark:text-white/55 bg-white dark:bg-white/[0.06] border-slate-200 dark:border-white/10 hover:bg-slate-50'}`}
+          className="btn tabular-nums"
         >
-          <Cog6ToothIcon className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-45' : ''}`} />
+          <Cog6ToothIcon className="w-3.5 h-3.5 text-[#8a8f98]" />
           <span>{weeklyTarget}×/sem</span>
-          {goal && <span className="text-slate-300">·</span>}
-          {goal && <span>🎯 {goal.distance}</span>}
+          {goal && <span className="text-[#8a8f98]">·</span>}
+          {goal && <span>{goal.distance}</span>}
         </button>
 
         {open && (
-          <div role="dialog" aria-label="Ajustes del análisis IA" className="absolute right-0 top-full mt-2 w-60 z-30 bg-white dark:bg-[#0c0e12] rounded-xl border border-slate-200 dark:border-white/10 shadow-md p-4 space-y-3">
+          <div role="dialog" aria-label="Ajustes del análisis IA" className="absolute right-0 top-full mt-2 w-60 z-30 bg-white dark:bg-[#0f1011] rounded-xl border border-slate-200 dark:border-white/10 shadow-md p-4 space-y-3">
             <div>
-              <label htmlFor="ai-weekly-target" className="text-label font-bold uppercase text-slate-500 block mb-1.5">Correr / semana</label>
+              <label htmlFor="ai-weekly-target" className="text-xs font-medium text-slate-500 block mb-1.5">Correr / semana</label>
               <select
                 id="ai-weekly-target"
                 value={weeklyTarget}
                 disabled={loading}
                 onChange={e => changeWeeklyTarget(e.target.value)}
-                className="w-full text-xs text-slate-600 dark:text-white/75 bg-slate-50 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 rounded-lg px-2.5 py-1.5 pr-8 font-bold hover:border-blue-300 focus:outline-none focus:border-blue-400 transition-colors cursor-pointer appearance-none"
+                className="w-full text-xs text-slate-600 dark:text-white/75 bg-slate-50 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 rounded-lg px-2.5 py-1.5 pr-8 font-semibold hover:border-slate-300 focus:outline-none focus:border-accent transition-colors cursor-pointer appearance-none"
                 style={SELECT_ARROW}
               >
                 {[2, 3, 4, 5, 6].map(n => (
@@ -171,7 +172,7 @@ export function CoachSettings({ ai }) {
             </p>
             {goal && (
               <div className="flex items-center gap-1.5 text-xs text-slate-500 font-semibold pt-2 border-t border-slate-100 dark:border-white/10">
-                🎯 Objetivo:&nbsp;<span className="font-bold text-slate-700 dark:text-white/75">{goal.distance}{goal.pace ? ` · ${goal.pace}` : ''}</span>
+                Objetivo:&nbsp;<span className="font-semibold text-slate-700 dark:text-white/75">{goal.distance}{goal.pace ? ` · ${goal.pace}` : ''}</span>
               </div>
             )}
           </div>
@@ -194,7 +195,7 @@ export function CoachBanners({ ai }) {
           <button
             type="button"
             onClick={dismissRestoreWarning}
-            className="ml-auto text-amber-400 hover:text-amber-600 dark:hover:text-amber-300 transition-colors font-bold leading-none cursor-pointer"
+            className="ml-auto text-amber-400 hover:text-amber-600 dark:hover:text-amber-300 transition-colors font-semibold leading-none cursor-pointer"
           >✕</button>
         </div>
       )}
@@ -205,7 +206,7 @@ export function CoachBanners({ ai }) {
         <div className="rounded-xl border border-amber-200/70 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/20 px-4 py-3">
           <div className="flex items-center gap-2 mb-1.5">
             <ShieldExclamationIcon className="w-4 h-4 text-amber-500 shrink-0" />
-            <span className="text-label font-bold uppercase text-amber-700 dark:text-amber-400">
+            <span className="text-xs font-medium text-amber-700 dark:text-amber-400">
               Revisa la prescripción
             </span>
           </div>

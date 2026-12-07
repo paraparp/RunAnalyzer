@@ -85,7 +85,7 @@ const AIInsights = ({ activities, ai, onOpenChat }) => {
         {onOpenChat && (cur || trend || nextWork) && (
           <button
             onClick={() => openInChat()}
-            className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border border-blue-100/50 dark:border-blue-900/50 hover:bg-blue-100/80 hover:text-teal-800 dark:hover:text-teal-200 transition-all"
+            className="shrink-0 self-start sm:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border border-blue-100/50 dark:border-blue-900/50 hover:bg-slate-50/80 hover:text-teal-800 dark:hover:text-teal-200 transition-all"
           >
             <ChatBubbleLeftRightIcon className="w-3.5 h-3.5" />
             <span>Consultar Coach Virtual</span>
@@ -109,7 +109,7 @@ const AIInsights = ({ activities, ai, onOpenChat }) => {
                 <span className="font-mono text-xs text-slate-500 dark:text-white/55 font-medium border-r border-slate-200 dark:border-white/10 pr-1.5">
                   {new Date(a.start_date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}
                 </span>
-                <span className="text-xs font-bold text-slate-700 dark:text-white flex items-center gap-1">
+                <span className="text-xs font-semibold text-slate-700 dark:text-white flex items-center gap-1">
                   <span>{activityEmoji(a.type)}</span>
                   <span className="font-mono tabular-nums">
                     {a.distance > 0 ? `${(a.distance / 1000).toFixed(1)}k` : `${Math.round((a.moving_time || 0) / 60)}min`}

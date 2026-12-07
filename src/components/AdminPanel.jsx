@@ -68,8 +68,8 @@ const Pill = ({ children, className = '' }) => (
 
 const Stat = ({ label, value }) => (
   <div className="bg-white dark:bg-white/[0.03] rounded-2xl ring-1 ring-slate-200 dark:ring-white/10 px-4 py-3">
-    <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{label}</div>
-    <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">{value}</div>
+    <div className="text-xs font-medium text-slate-500 dark:text-white/55">{label}</div>
+    <div className="text-xl font-semibold text-slate-900 dark:text-white mt-0.5">{value}</div>
   </div>
 );
 
@@ -108,7 +108,7 @@ const UsersTab = ({ data, reload }) => {
       <div className="bg-white dark:bg-white/[0.03] rounded-2xl ring-1 ring-slate-200 dark:ring-white/10 overflow-x-auto">
         <table className="w-full text-sm min-w-[720px]">
           <thead>
-            <tr className="text-label uppercase text-slate-500 dark:text-white/55 border-b border-slate-100 dark:border-white/10">
+            <tr className="text-label text-slate-500 dark:text-white/55 border-b border-slate-100 dark:border-white/10">
               <th className="text-left font-semibold px-4 py-3">Usuario</th>
               <th className="text-left font-semibold px-4 py-3">Último acceso</th>
               <th className="text-left font-semibold px-4 py-3">Alta</th>
@@ -153,7 +153,7 @@ const UsersTab = ({ data, reload }) => {
                       onClick={() => act(u.id, () => post('set_admin', { user_id: u.id, admin: !u.is_admin }))}
                       className={`text-xs font-semibold px-2.5 py-1.5 rounded-lg ring-1 disabled:opacity-50 ${u.is_admin
                         ? 'ring-rose-200 text-rose-600 dark:text-rose-300 hover:bg-rose-50'
-                        : 'ring-blue-200 text-teal-700 dark:text-teal-300 hover:bg-blue-50'}`}
+                        : 'ring-blue-200 text-teal-700 dark:text-teal-300 hover:bg-slate-50'}`}
                     >
                       {u.is_admin ? 'Revocar' : 'Hacer admin'}
                     </button>
@@ -203,7 +203,7 @@ const IssuesTab = ({ data, reload, usersById }) => {
             key={id}
             onClick={() => setFilter(id)}
             className={`text-xs font-semibold px-3 py-1.5 rounded-lg ring-1 transition ${filter === id
-              ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 ring-blue-600'
+              ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 ring-accent'
               : 'bg-white dark:bg-white/[0.03] text-slate-600 dark:text-white/75 ring-slate-200 dark:ring-white/10 hover:bg-slate-50 dark:hover:bg-white/[0.05]'}`}
           >
             {label} <span className="opacity-70">{n}</span>
@@ -291,7 +291,7 @@ const SystemTab = ({ data }) => {
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {groups.map(([title, flags]) => (
           <div key={title} className="bg-white dark:bg-white/[0.03] rounded-2xl ring-1 ring-slate-200 dark:ring-white/10 p-4 space-y-2">
-            <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{title}</div>
+            <div className="text-xs font-medium text-slate-500 dark:text-white/55">{title}</div>
             {flags.map(([label, on]) => <Flag key={label} label={label} on={on} />)}
           </div>
         ))}
@@ -352,7 +352,7 @@ export default function AdminPanel() {
             <ShieldCheckIcon className="w-5 h-5 text-teal-700 dark:text-teal-300" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Administración</h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Administración</h2>
             <p className="text-sm text-slate-500 dark:text-white/55">Usuarios, buzón del agente y estado del servidor.</p>
           </div>
         </div>

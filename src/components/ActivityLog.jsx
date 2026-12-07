@@ -63,10 +63,10 @@ const parsePaceToMinutes = (paceStr) => {
 
 const sportBadge = (activity) => {
   const st = activity.sport_type || activity.type;
-  if (activity.workout_type === 1) return <span className="shrink-0 px-1.5 py-px rounded text-label font-bold bg-amber-400 text-amber-950 dark:text-amber-200 uppercase">Race</span>;
-  if (st === 'TrailRun') return <span className="shrink-0 px-1.5 py-px rounded text-label font-bold bg-emerald-500 text-white uppercase">Trail</span>;
+  if (activity.workout_type === 1) return <span className="shrink-0 px-1.5 py-px rounded text-label font-semibold bg-amber-400 text-amber-950 dark:text-amber-200 ">Race</span>;
+  if (st === 'TrailRun') return <span className="shrink-0 px-1.5 py-px rounded text-label font-semibold bg-emerald-500 text-white ">Trail</span>;
   // Con varios deportes en la tabla hace falta distinguirlos de un vistazo.
-  if (!RUNNING_TYPES.includes(st)) return <span className="shrink-0 px-1.5 py-px rounded text-label font-bold bg-violet-500 text-white uppercase">{activityEmoji(st)} {st}</span>;
+  if (!RUNNING_TYPES.includes(st)) return <span className="shrink-0 px-1.5 py-px rounded text-label font-semibold bg-violet-500 text-white ">{activityEmoji(st)} {st}</span>;
   return null;
 };
 
@@ -110,7 +110,7 @@ const RangeFilter = ({ icon: Icon, tone, title, hint, unit, range, onChange, typ
         <Icon className={`w-3.5 h-3.5 ${tone.icon}`} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold text-slate-700 dark:text-white/75 leading-none">{title}</p>
+        <p className="text-xs font-semibold text-slate-700 dark:text-white/75 leading-none">{title}</p>
         <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">{hint}</p>
       </div>
     </div>
@@ -124,7 +124,7 @@ const RangeFilter = ({ icon: Icon, tone, title, hint, unit, range, onChange, typ
 );
 
 const TONES = {
-  indigo:  { bg: 'bg-indigo-50 dark:bg-indigo-400/10',  icon: 'text-indigo-600 dark:text-indigo-300',  ring: 'focus:ring-indigo-500/20 focus:border-indigo-300' },
+  indigo:  { bg: 'bg-indigo-50 dark:bg-indigo-400/10',  icon: 'text-indigo-600 dark:text-indigo-300',  ring: 'focus:ring-accent/20 focus:border-indigo-300' },
   rose:    { bg: 'bg-rose-50 dark:bg-rose-400/10',    icon: 'text-rose-600 dark:text-rose-300',    ring: 'focus:ring-rose-500/20 focus:border-rose-300' },
   emerald: { bg: 'bg-emerald-50 dark:bg-emerald-400/10', icon: 'text-emerald-600 dark:text-emerald-300', ring: 'focus:ring-emerald-500/20 focus:border-emerald-300' },
 };
@@ -274,12 +274,12 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
 
   const header = (key, label, { align = 'right', title } = {}) => (
     <TableHeaderCell onClick={() => handleSort(key)} title={title}
-      className={`cursor-pointer hover:text-indigo-600 transition-colors px-2 whitespace-nowrap ${align === 'right' ? 'text-right' : ''}`}>
+      className={`cursor-pointer hover:text-accent transition-colors px-2 whitespace-nowrap ${align === 'right' ? 'text-right' : ''}`}>
       {label} {sortIcon(key)}
     </TableHeaderCell>
   );
 
-  const pillClass = (on) => `px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${on ? 'bg-white dark:bg-white/[0.03] text-teal-700 dark:text-teal-300 shadow-sm' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`;
+  const pillClass = (on) => `px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${on ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`;
 
   return (
     <div className="fade-in space-y-6">
@@ -295,7 +295,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
               {fmtNum(summary.distance / 1000)} km · {formatDurationHm(summary.time)} · +{fmtNum(summary.elevation)} m
             </p>
             {activeFilterCount > 0 && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-400/10 text-indigo-600 dark:text-indigo-300 text-xs font-bold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-400/10 text-indigo-600 dark:text-indigo-300 text-xs font-semibold">
                 {t('activity_log.active_filters', { count: activeFilterCount })}
               </span>
             )}
@@ -324,18 +324,18 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
                 placeholder={t('activity_log.search')}
                 value={searchQuery}
                 onChange={(e) => update({ q: e.target.value })}
-                className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-300 transition-all placeholder:text-slate-400"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-indigo-300 transition-all placeholder:text-slate-400"
               />
             </div>
           </div>
         </div>
 
         {showFilters && (
-          <div className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-gradient-to-b from-white to-slate-50/50 dark:from-white/[0.03] dark:to-white/[0.01] shadow-sm overflow-hidden">
+          <div className="card rounded-lg overflow-hidden">
             <div className="flex items-center justify-between px-5 py-3 border-b border-slate-100 dark:border-white/10 bg-white dark:bg-white/[0.03]">
               <div className="flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-indigo-500"></div>
-                <span className="text-label font-bold text-slate-700 dark:text-white/75 uppercase">{t('activity_log.range_filters')}</span>
+                <span className="text-label font-semibold text-slate-700 dark:text-white/75 ">{t('activity_log.range_filters')}</span>
               </div>
               {activeFilterCount > 0 && (
                 <button
@@ -354,7 +354,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
                     <span className="text-xs">🏅</span>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-slate-700 dark:text-white/75 leading-none">{t('activity_log.sports')}</p>
+                    <p className="text-xs font-semibold text-slate-700 dark:text-white/75 leading-none">{t('activity_log.sports')}</p>
                     <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">
                       {selectedSports === null ? t('activity_log.sports_default') : t('activity_log.activities', { count: dashboardActivities.length })}
                     </p>
@@ -384,7 +384,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleSport(type)}
-                          className="w-3 h-3 rounded border-slate-300 dark:border-white/10 text-violet-600 dark:text-violet-300 focus:ring-violet-500/30 cursor-pointer"
+                          className="w-3 h-3 rounded border-slate-300 dark:border-white/10 text-violet-600 dark:text-violet-300 focus:ring-accent/30 cursor-pointer"
                         />
                         <span>{activityEmoji(type)}</span>
                         <span>{type}</span>
@@ -414,10 +414,10 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
       </div>
 
       {/* Gráfico de volumen */}
-      <div className="bg-white dark:bg-white/[0.03] rounded-xl border border-slate-200 dark:border-white/10 p-5 shadow-sm flex flex-col">
+      <div className="card rounded-lg p-5 flex flex-col">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
           <div>
-            <h3 className="text-sm font-bold text-slate-800 dark:text-white">{t('dashboard.monthly_progress')}</h3>
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-white">{t('dashboard.monthly_progress')}</h3>
             <p className="text-xs text-slate-500 dark:text-white/55">{t('dashboard.annual_distribution')}</p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -504,7 +504,7 @@ export default function ActivityLog({ activities, runningActivities, hrParams, o
                     <TableCell className="px-2">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <button type="button" onClick={(e) => { e.stopPropagation(); onOpenActivity?.(activity.id); }}
-                          className="text-left text-sm font-medium text-slate-800 dark:text-white group-hover:text-indigo-600 hover:underline transition-colors truncate max-w-[200px]">
+                          className="text-left text-sm font-medium text-slate-800 dark:text-white group-hover:text-accent hover:underline transition-colors truncate max-w-[200px]">
                           {activity.name}
                         </button>
                         {sportBadge(activity)}

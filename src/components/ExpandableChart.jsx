@@ -69,13 +69,13 @@ export default function ExpandableChart({
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="relative flex flex-col w-full h-full bg-white dark:bg-[#0c0e12] rounded-2xl shadow-2xl overflow-hidden"
+            className="relative flex flex-col w-full h-full bg-white dark:bg-[#0f1011] rounded-2xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className={hideHeader ? "absolute top-2 right-2 z-10" : "flex items-center gap-3 px-4 sm:px-6 py-3 border-b border-slate-100 dark:border-white/10 flex-wrap"}>
               {!hideHeader && (
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-bold text-slate-800 dark:text-white truncate">{title}</h2>
+                  <h2 className="text-base font-semibold text-slate-800 dark:text-white truncate">{title}</h2>
                   {subtitle && <p className="text-xs text-slate-500 dark:text-white/55 truncate">{subtitle}</p>}
                 </div>
               )}

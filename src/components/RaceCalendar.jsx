@@ -67,15 +67,15 @@ const RaceCalendar = ({ races, primaryId, selectedId, onSelect, t }) => {
     };
 
     return (
-        <div className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-100 dark:border-white/10 shadow-sm p-5 sm:p-6 space-y-5">
+        <div className="card rounded-lg p-5 sm:p-6 space-y-5">
             {years.map(({ year, races: yearRaces }) => {
                 const isCurrentYear = year === today.getFullYear();
                 return (
                     <div key={year}>
                         <div className="flex items-baseline gap-3 mb-1.5">
-                            <span className="text-xs font-black text-slate-900 dark:text-white tabular-nums">{year}</span>
+                            <span className="text-xs font-semibold text-slate-900 dark:text-white tabular-nums">{year}</span>
                             {yearRaces.length > 0 && (
-                                <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">
+                                <span className="text-xs font-medium text-slate-500 dark:text-white/55">
                                     {yearRaces.length}
                                 </span>
                             )}
@@ -86,7 +86,7 @@ const RaceCalendar = ({ races, primaryId, selectedId, onSelect, t }) => {
                             <div className="absolute inset-0 grid grid-cols-12">
                                 {months.map((m, i) => (
                                     <div key={i} className={`flex items-end justify-center pb-0.5 ${i ? 'border-l border-slate-200/70 dark:border-white/10' : ''}`}>
-                                        <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{m}</span>
+                                        <span className="text-xs font-medium text-slate-500 dark:text-white/55">{m}</span>
                                     </div>
                                 ))}
                             </div>
@@ -130,12 +130,12 @@ const RaceCalendar = ({ races, primaryId, selectedId, onSelect, t }) => {
                                         >
                                             <span className={`w-2 h-2 rounded-full ${tone.dot}`} />
                                             {r.id === primaryId && <StarSolidIcon className="w-3 h-3 text-amber-500" />}
-                                            <span className="text-xs font-black tabular-nums text-slate-500 dark:text-white/55">
+                                            <span className="text-xs font-semibold tabular-nums text-slate-500 dark:text-white/55">
                                                 {r._d.toLocaleDateString(locale, { day: '2-digit', month: 'short' })}
                                             </span>
-                                            <span className={`text-xs font-bold truncate max-w-[11rem] ${tone.text}`}>{r.name}</span>
+                                            <span className={`text-xs font-semibold truncate max-w-[11rem] ${tone.text}`}>{r.name}</span>
                                             {left != null && left >= 0 && (
-                                                <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">
+                                                <span className="text-xs font-medium text-slate-500 dark:text-white/55">
                                                     {left === 0 ? t('targets.today') : `${left}d`}
                                                 </span>
                                             )}
@@ -150,12 +150,12 @@ const RaceCalendar = ({ races, primaryId, selectedId, onSelect, t }) => {
 
             {undated.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-100 dark:border-white/10">
-                    <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mr-1">{t('targets.no_date')}</span>
+                    <span className="text-xs font-medium text-slate-500 dark:text-white/55 mr-1">{t('targets.no_date')}</span>
                     {undated.map((r) => (
                         <button
                             key={r.id}
                             onClick={() => onSelect(r.id)}
-                            className={`px-2.5 py-1 rounded-full ring-1 ring-slate-200 dark:ring-white/10 text-xs font-bold text-slate-500 dark:text-white/55 transition-colors ${r.id === selectedId ? 'bg-slate-100 dark:bg-white/[0.04]' : 'bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.05]'}`}
+                            className={`px-2.5 py-1 rounded-full ring-1 ring-slate-200 dark:ring-white/10 text-xs font-semibold text-slate-500 dark:text-white/55 transition-colors ${r.id === selectedId ? 'bg-slate-100 dark:bg-white/[0.04]' : 'bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.05]'}`}
                         >
                             {r.name}
                         </button>

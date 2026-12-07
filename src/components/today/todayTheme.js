@@ -22,13 +22,13 @@ export const VERDICT = {
 };
 
 export const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-export const DISPLAY = "font-['Plus_Jakarta_Sans',Inter,sans-serif]";
+export const DISPLAY = "font-['Inter',sans-serif] tracking-[-0.02em]";
 // Respuesta física de los botones: transición, hundirse al pulsar y foco visible.
 export const PRESS = 'transition-all duration-200 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2';
 
 export const TONE = {
   emerald: { icon: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400', stroke: COLORS.good, text: 'text-emerald-600 dark:text-emerald-400', pill: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
-  blue:    { icon: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400',             stroke: COLORS.signal, text: 'text-blue-600 dark:text-blue-400',       pill: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300' },
+  blue:    { icon: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400',             stroke: '#4ea7fc', text: 'text-blue-600 dark:text-blue-400',       pill: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300' },
   orange:  { icon: 'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400',     stroke: '#f97316', text: 'text-orange-600 dark:text-orange-400',   pill: 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300' },
   amber:   { icon: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400',         stroke: COLORS.caution, text: 'text-amber-600 dark:text-amber-400',     pill: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' },
   rose:    { icon: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400',             stroke: COLORS.risk, text: 'text-rose-600 dark:text-rose-400',       pill: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' },
@@ -37,12 +37,12 @@ export const TONE = {
 
 // Tonos de las señales sobre el fondo oscuro de la cabecera.
 export const HERO_TEXT = {
-  emerald: 'text-emerald-300',
-  blue:    'text-sky-300',
-  amber:   'text-amber-300',
-  orange:  'text-orange-300',
-  rose:    'text-rose-300',
-  slate:   'text-slate-500',
+  emerald: 'text-emerald-600 dark:text-emerald-400',
+  blue:    'text-sky-600 dark:text-sky-400',
+  amber:   'text-amber-600 dark:text-amber-400',
+  orange:  'text-orange-600 dark:text-orange-400',
+  rose:    'text-rose-600 dark:text-rose-400',
+  slate:   'text-[#8a8f98]',
 };
 
 /** Tono de una nota de readiness (0-100), con los cortes del anillo. */

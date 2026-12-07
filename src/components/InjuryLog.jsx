@@ -160,14 +160,14 @@ export default function InjuryLog() {
   };
 
   return (
-    <div className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-5 space-y-4">
+    <div className="card rounded-lg p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <ClipboardDocumentListIcon className="w-5 h-5 text-slate-500 dark:text-white/55" />
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">Histórico de lesiones</h3>
+          <h3 className="text-base font-semibold text-slate-900 dark:text-white">Histórico de lesiones</h3>
         </div>
         {!form && (
-          <button type="button" onClick={() => open(blank(todayISO))} className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-sm font-bold hover:bg-slate-800 dark:hover:bg-white/90">
+          <button type="button" onClick={() => open(blank(todayISO))} className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white/90">
             <PlusIcon className="w-4 h-4" /> Añadir lesión
           </button>
         )}
@@ -208,7 +208,7 @@ export default function InjuryLog() {
           </div>
           {error && <p role="alert" className="sm:col-span-2 text-sm font-semibold text-rose-600 dark:text-rose-300">{error}</p>}
           <div className="sm:col-span-2 flex items-center gap-3">
-            <button type="submit" className="px-4 py-2 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-sm font-bold hover:bg-slate-800 dark:hover:bg-white/90">Guardar</button>
+            <button type="submit" className="px-4 py-2 rounded-xl bg-slate-950 text-white dark:bg-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white/90">Guardar</button>
             <button type="button" onClick={() => setForm(null)} className={LINK}>Cancelar</button>
           </div>
         </form>
@@ -253,9 +253,9 @@ export default function InjuryLog() {
           {visible.map((i) => (
             <li key={i.id} id={`injury-${i.id}`} className={`py-3 px-2 -mx-2 rounded-md flex flex-col sm:flex-row sm:items-start sm:justify-between gap-x-4 gap-y-2 ${picked === i.id ? 'bg-slate-50 dark:bg-white/[0.05]' : ''}`}>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
+                <p className="text-sm font-semibold text-slate-900 dark:text-white">
                   {injuryLabel(i)}
-                  {!i.end_date && <span className="ml-2 px-1.5 py-0.5 rounded-md text-xs font-bold bg-rose-50 dark:bg-rose-400/10 text-rose-600 dark:text-rose-300">Activa</span>}
+                  {!i.end_date && <span className="ml-2 px-1.5 py-0.5 rounded-md text-xs font-semibold bg-rose-50 dark:bg-rose-400/10 text-rose-600 dark:text-rose-300">Activa</span>}
                 </p>
                 <p className="text-xs text-slate-500 dark:text-white/55 tabular-nums mt-0.5">
                   {fmtDay(i.start_date)} – {i.end_date ? fmtDay(i.end_date) : 'hoy'} · {plural(injuryDays(i, todayISO), 'día', 'días')}
@@ -265,7 +265,7 @@ export default function InjuryLog() {
               <div className="flex items-center gap-3 shrink-0">
                 {confirmDelete === i.id ? (
                   <>
-                    <button type="button" onClick={() => remove(i.id)} className="text-xs font-bold text-rose-600 dark:text-rose-300">Confirmar borrado</button>
+                    <button type="button" onClick={() => remove(i.id)} className="text-xs font-semibold text-rose-600 dark:text-rose-300">Confirmar borrado</button>
                     <button type="button" onClick={() => setConfirmDelete(null)} className={LINK}>Cancelar</button>
                   </>
                 ) : (

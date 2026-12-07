@@ -118,11 +118,11 @@ const CustomTooltip = ({ active, payload, label }) => {
     <motion.div
       initial={{ opacity: 0, y: 5 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white/90 dark:bg-[#0c0e12]/95 backdrop-blur-xl border border-white/40 rounded-2xl p-4 text-xs shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+      className="bg-white/90 dark:bg-[#0f1011]/95 backdrop-blur-xl border border-white/40 rounded-2xl p-4 text-xs shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
     >
-      <p className="font-bold text-slate-800 dark:text-white mb-3 border-b border-slate-100 dark:border-white/10 pb-2">{label}</p>
+      <p className="font-semibold text-slate-800 dark:text-white mb-3 border-b border-slate-100 dark:border-white/10 pb-2">{label}</p>
       {isNormMode && (
-        <p className="text-label text-blue-500 font-bold mb-2 uppercase">% mín–máx histórico</p>
+        <p className="text-label text-blue-500 font-semibold mb-2 ">% mín–máx histórico</p>
       )}
       {payload.map(p => (
         <div key={p.dataKey} className="flex items-center justify-between gap-4 mb-1.5">
@@ -130,7 +130,7 @@ const CustomTooltip = ({ active, payload, label }) => {
             <span className="w-2.5 h-2.5 rounded-full shadow-sm" style={{ background: p.color }} />
             <span className="text-slate-500 dark:text-white/55 font-medium">{p.name}</span>
           </div>
-          <span className="font-bold text-slate-900 dark:text-white">
+          <span className="font-semibold text-slate-900 dark:text-white">
             {p.value != null ? (isNormMode ? `${p.value}%` : p.value) : '—'}
           </span>
         </div>
@@ -150,7 +150,7 @@ const MiniMetric = ({ label, value, unit, colorClass="text-slate-700 dark:text-w
       const arrow = isPositiveDelta ? '↗' : '↘';
       const color = isGood ? 'text-emerald-600 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-400/10 ring-emerald-500/20' : 'text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-400/10 ring-rose-500/20';
       trendIndicator = (
-        <span className={`text-xs font-bold ml-2 px-1.5 py-0.5 rounded-md ${color} ring-1 flex items-center`}>
+        <span className={`text-xs font-semibold ml-2 px-1.5 py-0.5 rounded-md ${color} ring-1 flex items-center`}>
           {arrow} {Math.abs(t).toFixed(1)}
         </span>
       );
@@ -159,9 +159,9 @@ const MiniMetric = ({ label, value, unit, colorClass="text-slate-700 dark:text-w
 
   return (
     <div className="flex flex-col bg-slate-50/50 dark:bg-white/[0.04] p-2.5 rounded-2xl border border-slate-100/50 dark:border-white/10">
-      <span className="text-label uppercase text-slate-500 dark:text-white/55 font-bold mb-1">{label}</span>
+      <span className="text-label text-slate-500 dark:text-white/55 font-semibold mb-1">{label}</span>
       <div className="flex items-baseline gap-0.5">
-        <span className={`text-xl sm:text-2xl font-extrabold leading-none tracking-tight ${colorClass}`}>{value ?? '—'}</span>
+        <span className={`text-xl sm:text-2xl font-semibold leading-none tracking-tight ${colorClass}`}>{value ?? '—'}</span>
         {value != null && unit && <span className="text-xs text-slate-500 dark:text-white/55 font-semibold ml-0.5">{unit}</span>}
         {trendIndicator}
       </div>
@@ -182,7 +182,7 @@ const HrvStatusBadge = ({ status }) => {
     <motion.span 
       initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      className={`inline-flex items-center px-2.5 py-1 rounded-full text-label font-bold border ring-4 uppercase ${s.color}`}
+      className={`inline-flex items-center px-2.5 py-1 rounded-full text-label font-semibold border ring-4  ${s.color}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full mr-1.5 animate-pulse ${s.dot}`} />
       {s.label}
@@ -504,12 +504,12 @@ export default function GarminCardiac({ onOpenConnections }) {
             <HeartIcon className="w-4 h-4 text-rose-500" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white leading-tight">Monitor Cardíaco · Garmin</h2>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white leading-tight">Monitor Cardíaco · Garmin</h2>
             <p className="text-xs text-slate-500 dark:text-white/55">FC reposo + VFC nocturna</p>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-6 space-y-4">
+        <div className="card rounded-lg p-6 space-y-4">
           <p className="text-sm text-slate-600 dark:text-white/75 leading-relaxed">
             Todavía no hay datos de salud de Garmin. Vincula la cuenta y elige el período a importar
             en <strong className="text-slate-800 dark:text-white">Ajustes › Conexiones</strong>; en cuanto haya
@@ -673,7 +673,7 @@ export default function GarminCardiac({ onOpenConnections }) {
         <button
           onClick={() => setNormalizeChart(v => !v)}
           title="Ver como % del mínimo y máximo histórico de todos los datos"
-          className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border transition-all duration-150 ${
+          className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 ${
             normalizeChart
               ? 'bg-slate-800 text-white border-slate-800 shadow-sm'
               : 'bg-white dark:bg-white/[0.03] text-slate-500 dark:text-white/55 border-slate-200 dark:border-white/10 hover:border-slate-400 hover:text-slate-700 dark:hover:text-white'
@@ -706,7 +706,7 @@ export default function GarminCardiac({ onOpenConnections }) {
             <HeartIcon className="w-4 h-4 text-rose-500" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white leading-tight">Monitor Cardíaco · Garmin</h2>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white leading-tight">Monitor Cardíaco · Garmin</h2>
             {lastSync && <p className="text-xs text-slate-500 dark:text-white/55">Sync: {lastSync}</p>}
           </div>
         </div>
@@ -715,7 +715,7 @@ export default function GarminCardiac({ onOpenConnections }) {
           <button
             onClick={onOpenConnections}
             title="Sincronizar, importar o desconectar la cuenta de Garmin"
-            className="h-8 px-2.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-500 dark:text-white/55 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-blue-600 flex items-center gap-1.5 text-xs font-medium transition-colors"
+            className="h-8 px-2.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-500 dark:text-white/55 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-accent flex items-center gap-1.5 text-xs font-medium transition-colors"
           >
             <ArrowPathIcon className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Gestionar conexión</span>
@@ -756,7 +756,7 @@ export default function GarminCardiac({ onOpenConnections }) {
 
       {/* ── Global Readiness ─────────────────────────────────────── */}
       {latestReadiness != null && (
-        <div className="mb-2 bg-white dark:bg-white/[0.03] shadow-sm border border-slate-100/80 dark:border-white/10 rounded-3xl p-6 transition-all duration-300 relative overflow-hidden">
+        <div className="card rounded-lg mb-2 p-6 transition-colors duration-300 relative overflow-hidden">
           {/* Glowing background bubble matching the status */}
           <div className={`absolute -right-16 -top-16 w-72 h-72 rounded-full blur-[65px] opacity-[0.08] pointer-events-none pointer-events-none ${
             latestReadiness >= 80 ? 'bg-emerald-500' : latestReadiness >= 60 ? 'bg-blue-500' : 'bg-orange-500'
@@ -795,14 +795,14 @@ export default function GarminCardiac({ onOpenConnections }) {
                 </svg>
                 {/* Score Text */}
                 <div className="absolute flex flex-col items-center text-center">
-                  <span className="text-3xl font-black text-slate-800 dark:text-white tracking-tight leading-none">
+                  <span className="text-3xl font-semibold text-slate-800 dark:text-white tracking-tight leading-none">
                     {latestReadiness}
                   </span>
-                  <span className="text-label text-slate-500 dark:text-white/55 font-bold uppercase mt-1">Readiness</span>
+                  <span className="text-label text-slate-500 dark:text-white/55 font-semibold mt-1">Readiness</span>
                 </div>
               </div>
               <div className="mt-3 text-center">
-                <span className={`inline-flex items-center px-3 py-0.5 rounded-full text-label font-bold uppercase border ring-4 ring-slate-50/50 ${
+                <span className={`inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium border ring-4 ring-slate-50/50 ${
                   latestReadiness >= 80 ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-300/25' : latestReadiness >= 60 ? 'bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-300/25' : 'bg-orange-50 dark:bg-orange-400/10 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-300/25'
                 }`}>
                   {latestReadiness >= 80 ? 'Recuperado' : latestReadiness >= 60 ? 'Moderado' : 'Fatigado'}
@@ -813,7 +813,7 @@ export default function GarminCardiac({ onOpenConnections }) {
             {/* Factors breakdown */}
             <div className="flex-1 w-full space-y-4">
               <div>
-                <h3 className="text-sm font-bold text-slate-800 dark:text-white leading-tight">Recovery & Readiness Details</h3>
+                <h3 className="text-sm font-semibold text-slate-800 dark:text-white leading-tight">Recovery & Readiness Details</h3>
                 <p className="text-xs text-slate-500 dark:text-white/55 font-medium mt-0.5">
                   Combinación algorítmica de VFC, FC reposo, Sueño y Body Battery basada en tus datos de las últimas 3 semanas (21 días).
                 </p>
@@ -830,8 +830,8 @@ export default function GarminCardiac({ onOpenConnections }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex justify-between items-center gap-1">
-                        <span className="text-xs font-bold text-slate-700 dark:text-white/75 truncate">VFC</span>
-                        <span className={`text-label font-bold uppercase px-1 rounded ${
+                        <span className="text-xs font-semibold text-slate-700 dark:text-white/75 truncate">VFC</span>
+                        <span className={`text-xs font-medium px-1 rounded ${
                           stats.latestStatus === 'BALANCED' ? 'bg-emerald-100/70 dark:bg-emerald-400/10 text-emerald-800 dark:text-emerald-200' : 'bg-rose-100/70 dark:bg-rose-400/10 text-rose-800 dark:text-rose-200'
                         }`}>
                           {stats.latestStatus === 'BALANCED' ? 'Okey' : 'Baja'}
@@ -854,8 +854,8 @@ export default function GarminCardiac({ onOpenConnections }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex justify-between items-center gap-1">
-                        <span className="text-xs font-bold text-slate-700 dark:text-white/75 truncate">FC Reposo</span>
-                        <span className={`text-label font-bold uppercase px-1 rounded ${
+                        <span className="text-xs font-semibold text-slate-700 dark:text-white/75 truncate">FC Reposo</span>
+                        <span className={`text-xs font-medium px-1 rounded ${
                           stats.latestHR && stats.avg21HR && stats.latestHR <= stats.avg21HR ? 'bg-emerald-100/70 dark:bg-emerald-400/10 text-emerald-800 dark:text-emerald-200' : 'bg-rose-100/70 dark:bg-rose-400/10 text-rose-800 dark:text-rose-200'
                         }`}>
                           {stats.latestHR && stats.avg21HR && stats.latestHR <= stats.avg21HR ? 'Okey' : 'Alta'}
@@ -878,8 +878,8 @@ export default function GarminCardiac({ onOpenConnections }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex justify-between items-center gap-1">
-                        <span className="text-xs font-bold text-slate-700 dark:text-white/75 truncate">Body Bat.</span>
-                        <span className={`text-label font-bold uppercase px-1 rounded ${
+                        <span className="text-xs font-semibold text-slate-700 dark:text-white/75 truncate">Body Bat.</span>
+                        <span className={`text-xs font-medium px-1 rounded ${
                           stats.latestBBHigh && stats.latestBBHigh >= 60 ? 'bg-emerald-100/70 dark:bg-emerald-400/10 text-emerald-800 dark:text-emerald-200' : 'bg-rose-100/70 dark:bg-rose-400/10 text-rose-800 dark:text-rose-200'
                         }`}>
                           {stats.latestBBHigh && stats.latestBBHigh >= 60 ? 'Ok' : 'Bajo'}
@@ -900,8 +900,8 @@ export default function GarminCardiac({ onOpenConnections }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex justify-between items-center gap-1">
-                        <span className="text-xs font-bold text-slate-700 dark:text-white/75 truncate">Sueño</span>
-                        <span className="text-label font-bold uppercase px-1 rounded bg-indigo-100 dark:bg-indigo-400/10 text-indigo-800 dark:text-indigo-200">
+                        <span className="text-xs font-semibold text-slate-700 dark:text-white/75 truncate">Sueño</span>
+                        <span className="text-xs font-medium px-1 rounded bg-indigo-100 dark:bg-indigo-400/10 text-indigo-800 dark:text-indigo-200">
                           Ok
                         </span>
                       </div>
@@ -914,7 +914,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                   <div className="flex items-center gap-2.5 bg-slate-50/30 dark:bg-white/[0.04] p-2.5 rounded-2xl border border-slate-100/50 dark:border-white/10 text-slate-500 dark:text-white/55">
                     <MoonIcon className="w-4 h-4 shrink-0 text-slate-300 dark:text-white/40" />
                     <div className="min-w-0 flex-1">
-                      <span className="text-xs font-bold block truncate">Sueño</span>
+                      <span className="text-xs font-semibold block truncate">Sueño</span>
                       <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5">Sin wearables</p>
                     </div>
                   </div>
@@ -951,9 +951,9 @@ export default function GarminCardiac({ onOpenConnections }) {
 
         {/* VFC + baseline slider */}
         {stats?.hasHRV && (
-          <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl p-5 flex flex-col gap-4">
+          <div className="card rounded-lg p-5 flex flex-col gap-4">
             <div className="flex justify-between items-center">
-              <span className="text-xs text-slate-500 dark:text-white/55 font-semibold tracking-wide uppercase">VFC nocturna</span>
+              <span className="text-xs text-slate-500 dark:text-white/55 font-semibold">VFC nocturna</span>
               {stats.latestStatus && <HrvStatusBadge status={stats.latestStatus} />}
             </div>
             
@@ -994,9 +994,9 @@ export default function GarminCardiac({ onOpenConnections }) {
                 
                 return (
                   <div className="space-y-2">
-                    <div className="flex justify-between text-label text-slate-500 dark:text-white/55 font-bold uppercase">
+                    <div className="flex justify-between text-label text-slate-500 dark:text-white/55 font-semibold ">
                       <span>Zonas VFC</span>
-                      <span className="text-emerald-600 dark:text-emerald-300 font-extrabold">Equilibrio: {balancedLow}–{balancedUpper} ms</span>
+                      <span className="text-emerald-600 dark:text-emerald-300 font-semibold">Equilibrio: {balancedLow}–{balancedUpper} ms</span>
                     </div>
                     {/* Visual Segmented Gauge Bar */}
                     <div className="relative w-full h-3.5 bg-slate-100 dark:bg-white/[0.04] rounded-full overflow-hidden flex shadow-inner">
@@ -1010,7 +1010,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                       {/* Floating glowing cursor indicators */}
                       {hrv && hrv >= min && hrv <= max && (
                         <div 
-                          className="absolute -top-[1.5px] w-[17px] h-[17px] bg-white dark:bg-[#0c0e12] border-[3px] border-slate-800 shadow-md rounded-full flex items-center justify-center transition-all duration-500" 
+                          className="absolute -top-[1.5px] w-[17px] h-[17px] bg-white dark:bg-[#0f1011] border-[3px] border-slate-800 shadow-md rounded-full flex items-center justify-center transition-all duration-500" 
                           style={{ left: `calc(${toX(hrv)} - 8.5px)` }}
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-slate-800" />
@@ -1022,8 +1022,8 @@ export default function GarminCardiac({ onOpenConnections }) {
                     <p className="text-xs text-slate-500 dark:text-white/55 leading-normal">
                       Tu VFC de hoy (<strong className="text-slate-600 dark:text-white/75">{hrv} ms</strong>) se encuentra{' '}
                       {stats.latestStatus === 'BALANCED' 
-                        ? <span className="text-emerald-600 dark:text-emerald-300 font-bold">dentro</span> 
-                        : <span className="text-orange-500 font-bold">por debajo</span>
+                        ? <span className="text-emerald-600 dark:text-emerald-300 font-semibold">dentro</span> 
+                        : <span className="text-orange-500 font-semibold">por debajo</span>
                       } de tu zona de equilibrio.
                     </p>
                   </div>
@@ -1064,9 +1064,9 @@ export default function GarminCardiac({ onOpenConnections }) {
           const balancedWidth = `calc(${toX(balancedUpper)} - ${toX(balancedLow)})`;
           
           return (
-            <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl p-5 flex flex-col gap-4">
+            <div className="card rounded-lg p-5 flex flex-col gap-4">
               <div className="flex justify-between items-center">
-                <span className="text-xs text-slate-500 dark:text-white/55 font-semibold tracking-wide uppercase">FC Reposo</span>
+                <span className="text-xs text-slate-500 dark:text-white/55 font-semibold">FC Reposo</span>
                 {stats.avg21HR && stats.avgHR && (
                   <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${+stats.avg21HR > +stats.avgHR ? 'bg-rose-50 dark:bg-rose-400/10 text-rose-600 dark:text-rose-300' : 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300'}`}>
                     {+stats.avg21HR > +stats.avgHR ? '▲ Alta' : '▼ Baja'} {Math.abs(+stats.avg21HR - +stats.avgHR).toFixed(1)} vs media
@@ -1100,9 +1100,9 @@ export default function GarminCardiac({ onOpenConnections }) {
               {/* Upgraded Premium RHR Baseline Gauge Slider */}
               <div className="space-y-2 pt-2 border-t border-slate-100/60 dark:border-white/10">
                 <div className="space-y-2">
-                  <div className="flex justify-between text-label text-slate-500 dark:text-white/55 font-bold uppercase">
+                  <div className="flex justify-between text-label text-slate-500 dark:text-white/55 font-semibold ">
                     <span>Zonas FC Reposo</span>
-                    <span className="text-emerald-600 dark:text-emerald-300 font-extrabold font-extrabold">Equilibrio: {balancedLow}–{balancedUpper} ppm</span>
+                    <span className="text-emerald-600 dark:text-emerald-300 font-semibold font-semibold">Equilibrio: {balancedLow}–{balancedUpper} ppm</span>
                   </div>
                   {/* Visual Segmented Gauge Bar (for heart rate, lower is better, left is blue/emerald) */}
                   <div className="relative w-full h-3.5 bg-slate-100 dark:bg-white/[0.04] rounded-full overflow-hidden flex shadow-inner">
@@ -1116,7 +1116,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                     {/* Floating glowing cursor indicators */}
                     {hr && hr >= min && hr <= max && (
                       <div 
-                        className="absolute -top-[1.5px] w-[17px] h-[17px] bg-white dark:bg-[#0c0e12] border-[3px] border-slate-800 shadow-md rounded-full flex items-center justify-center transition-all duration-500" 
+                        className="absolute -top-[1.5px] w-[17px] h-[17px] bg-white dark:bg-[#0f1011] border-[3px] border-slate-800 shadow-md rounded-full flex items-center justify-center transition-all duration-500" 
                         style={{ left: `calc(${toX(hr)} - 8.5px)` }}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-slate-800" />
@@ -1128,10 +1128,10 @@ export default function GarminCardiac({ onOpenConnections }) {
                   <p className="text-xs text-slate-500 dark:text-white/55 leading-normal">
                     Tu pulso basal hoy (<strong className="text-slate-600 dark:text-white/75">{hr} ppm</strong>) está{' '}
                     {hr > balancedUpper 
-                      ? <span className="text-rose-500 font-bold">elevado</span> 
+                      ? <span className="text-rose-500 font-semibold">elevado</span> 
                       : hr < balancedLow 
-                        ? <span className="text-sky-600 dark:text-sky-300 font-bold">excelente (muy recuperado)</span> 
-                        : <span className="text-emerald-600 dark:text-emerald-300 font-bold">estable</span>
+                        ? <span className="text-sky-600 dark:text-sky-300 font-semibold">excelente (muy recuperado)</span> 
+                        : <span className="text-emerald-600 dark:text-emerald-300 font-semibold">estable</span>
                     } respecto a tu media histórica.
                   </p>
                 </div>
@@ -1156,9 +1156,9 @@ export default function GarminCardiac({ onOpenConnections }) {
 
         {/* Body Battery + battery gauge */}
         {stats?.hasBB && (
-          <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl p-5 flex flex-col gap-4">
+          <div className="card rounded-lg p-5 flex flex-col gap-4">
             <div className="flex justify-between items-center">
-              <span className="text-xs text-slate-500 dark:text-white/55 font-semibold tracking-wide uppercase">Body Battery (Máx)</span>
+              <span className="text-xs text-slate-500 dark:text-white/55 font-semibold">Body Battery (Máx)</span>
               {stats.latestBBLow != null && (
                 <span className="text-xs font-semibold text-slate-500 dark:text-white/55 bg-slate-100 dark:bg-white/[0.04] px-2 py-0.5 rounded-full">
                   Mín hoy: {stats.latestBBLow}
@@ -1187,7 +1187,7 @@ export default function GarminCardiac({ onOpenConnections }) {
             {/* Upgraded Premium Battery Gauge widget */}
             <div className="space-y-2 pt-2 border-t border-slate-100/60 dark:border-white/10">
               <div className="space-y-1">
-                <span className="text-label text-slate-500 dark:text-white/55 font-bold uppercase block">Carga & Descarga diaria</span>
+                <span className="text-label text-slate-500 dark:text-white/55 font-semibold block">Carga & Descarga diaria</span>
                 <div className="relative w-full h-[18px] bg-slate-100 dark:bg-white/[0.04] rounded-lg border border-slate-200/60 dark:border-white/10 p-0.5 overflow-hidden flex items-center shadow-inner">
                   {/* Filled battery capacity */}
                   <div 
@@ -1198,7 +1198,7 @@ export default function GarminCardiac({ onOpenConnections }) {
                   />
                   
                   {/* Overlay text */}
-                  <span className="absolute inset-0 flex items-center justify-center text-xs font-black text-slate-700 dark:text-white/75 drop-shadow-[0_0_2px_white]">
+                  <span className="absolute inset-0 flex items-center justify-center text-xs font-semibold text-slate-700 dark:text-white/75 drop-shadow-[0_0_2px_white]">
                     Hoy cargó al {stats.latestBBHigh}%
                   </span>
                   
@@ -1236,13 +1236,13 @@ export default function GarminCardiac({ onOpenConnections }) {
       {(stats?.hasHRV || stats?.hasHR) && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {stats?.hasHRV && (
-            <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl p-4 flex flex-col gap-2 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
-              <span className="text-label text-slate-500 dark:text-white/55 font-bold uppercase">Tendencia VFC</span>
+            <div className="card rounded-lg p-4 flex flex-col gap-2 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
+              <span className="text-label text-slate-500 dark:text-white/55 font-semibold ">Tendencia VFC</span>
               <div className="flex items-baseline gap-1">
-                <div className={`text-2xl font-black leading-none ${trendHRVAccent === 'blue' ? 'text-blue-500' : 'text-orange-500'}`}>
+                <div className={`text-2xl font-semibold leading-none ${trendHRVAccent === 'blue' ? 'text-blue-500' : 'text-orange-500'}`}>
                   {trendHRVSign}{stats.trendHRV ?? '—'}
                 </div>
-                {stats.trendHRV && <span className="text-xs font-bold text-slate-500 dark:text-white/55">ms/año</span>}
+                {stats.trendHRV && <span className="text-xs font-semibold text-slate-500 dark:text-white/55">ms/año</span>}
               </div>
               <p className="text-xs text-slate-500 dark:text-white/55 leading-snug mt-0.5">
                 {+stats.trendHRV > 0 
@@ -1253,13 +1253,13 @@ export default function GarminCardiac({ onOpenConnections }) {
             </div>
           )}
           {stats?.hasHR && (
-            <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl p-4 flex flex-col gap-2 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
-              <span className="text-label text-slate-500 dark:text-white/55 font-bold uppercase">Tendencia FC</span>
+            <div className="card rounded-lg p-4 flex flex-col gap-2 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
+              <span className="text-label text-slate-500 dark:text-white/55 font-semibold ">Tendencia FC</span>
               <div className="flex items-baseline gap-1">
-                <div className={`text-2xl font-black leading-none ${trendHRAccent === 'red' ? 'text-red-500' : 'text-blue-500'}`}>
+                <div className={`text-2xl font-semibold leading-none ${trendHRAccent === 'red' ? 'text-red-500' : 'text-blue-500'}`}>
                   {trendHRSign}{stats.trendHR ?? '—'}
                 </div>
-                {stats.trendHR && <span className="text-xs font-bold text-slate-500 dark:text-white/55">ppm/año</span>}
+                {stats.trendHR && <span className="text-xs font-semibold text-slate-500 dark:text-white/55">ppm/año</span>}
               </div>
               <p className="text-xs text-slate-500 dark:text-white/55 leading-snug mt-0.5">
                 {+stats.trendHR > 0 
@@ -1270,9 +1270,9 @@ export default function GarminCardiac({ onOpenConnections }) {
             </div>
           )}
           {stats?.hasHRV && stats?.hasHR && stats.corr && (
-            <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl p-4 flex flex-col gap-2 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
-              <span className="text-label text-slate-500 dark:text-white/55 font-bold uppercase">Correlación VFC↔FC</span>
-              <div className={`text-2xl font-black leading-none ${Math.abs(+stats.corr) > 0.6 ? 'text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-white/55'}`}>
+            <div className="card rounded-lg p-4 flex flex-col gap-2 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
+              <span className="text-label text-slate-500 dark:text-white/55 font-semibold ">Correlación VFC↔FC</span>
+              <div className={`text-2xl font-semibold leading-none ${Math.abs(+stats.corr) > 0.6 ? 'text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-white/55'}`}>
                 r = {stats.corr}
               </div>
               <p className="text-xs text-slate-500 dark:text-white/55 leading-snug mt-0.5">
@@ -1284,15 +1284,15 @@ export default function GarminCardiac({ onOpenConnections }) {
             </div>
           )}
           {stats?.hasHRV && stats?.avg21HRV && stats?.avgHRV && (
-            <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl p-4 flex flex-col gap-2 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
-              <span className="text-label text-slate-500 dark:text-white/55 font-bold uppercase">VFC 21d vs histórica</span>
+            <div className="card rounded-lg p-4 flex flex-col gap-2 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors">
+              <span className="text-label text-slate-500 dark:text-white/55 font-semibold ">VFC 21d vs histórica</span>
               {(() => {
                 const delta = (+stats.avg21HRV - +stats.avgHRV).toFixed(1);
                 const pct   = ((+stats.avg21HRV - +stats.avgHRV) / +stats.avgHRV * 100).toFixed(0);
                 const good  = +delta >= 0;
                 return (
                   <>
-                    <div className={`text-2xl font-black leading-none ${good ? 'text-emerald-500' : 'text-rose-500'}`}>
+                    <div className={`text-2xl font-semibold leading-none ${good ? 'text-emerald-500' : 'text-rose-500'}`}>
                       {good ? '+' : ''}{delta} ms
                     </div>
                     <p className="text-xs text-slate-500 dark:text-white/55 leading-snug mt-0.5">
@@ -1312,13 +1312,13 @@ export default function GarminCardiac({ onOpenConnections }) {
 
       {/* Chart */}
       {chartData.length > 0 && (
-        <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl overflow-hidden">
+        <div className="card rounded-lg overflow-hidden">
 
           {/* ── Chart header ── */}
           <div className="px-6 pt-5 pb-4 border-b border-slate-100/80 dark:border-white/10">
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div>
-                <h3 className="text-sm font-bold text-slate-800 dark:text-white tracking-tight">Tendencias Cardíacas</h3>
+                <h3 className="text-sm font-semibold text-slate-800 dark:text-white tracking-tight">Tendencias Cardíacas</h3>
                 <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5 font-medium">
                   {[showHRV && stats?.hasHRV && 'VFC nocturna', showHR && stats?.hasHR && 'FC reposo', showReadiness && 'Readiness', showSleep && sleepData?.length && 'Sueño', showStress && hasStress && 'Estrés', showRespiration && hasRespiration && 'Respiración nocturna'].filter(Boolean).join(' · ') || 'Selecciona métricas abajo'}
                 </p>
@@ -1669,7 +1669,7 @@ export default function GarminCardiac({ onOpenConnections }) {
           {stats?.hasHRV && stats?.hasHR && stats.corr && (
             <div className="flex items-center justify-center gap-2 mt-3 pt-3 border-t border-slate-100 dark:border-white/10">
               <span className="text-xs text-slate-500 dark:text-white/55">Correlación VFC↔FC:</span>
-              <span className="text-xs font-bold text-teal-700 dark:text-teal-300">r = {stats.corr}</span>
+              <span className="text-xs font-semibold text-teal-700 dark:text-teal-300">r = {stats.corr}</span>
               {+stats.corr < -0.5 && (
                 <span className="text-xs bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-100 dark:border-emerald-300/25">relación inversa — señal fisiológica correcta</span>
               )}
@@ -1689,12 +1689,12 @@ export default function GarminCardiac({ onOpenConnections }) {
 
       {/* ── Índice de Adaptación (VFC - FC) ─────────────────────────────── */}
       {stats?.hasHRV && stats?.hasHR && chartData.length > 0 && (
-        <div className="bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 shadow-sm rounded-3xl overflow-hidden">
+        <div className="card rounded-lg overflow-hidden">
           {/* Header */}
           <div className="px-6 pt-5 pb-4 border-b border-slate-100/80 dark:border-white/10">
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div>
-                <h3 className="text-sm font-bold text-slate-800 dark:text-white tracking-tight">Índice de Adaptación</h3>
+                <h3 className="text-sm font-semibold text-slate-800 dark:text-white tracking-tight">Índice de Adaptación</h3>
                 <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5 font-medium">VFC − FC Reposo · valores altos indican mejor recuperación</p>
               </div>
               <div className="flex items-center gap-2 self-start">
@@ -1734,8 +1734,8 @@ export default function GarminCardiac({ onOpenConnections }) {
                 <Tooltip
                   content={({ active, payload, label }) =>
                     active && payload?.length ? (
-                      <div className="bg-white/90 dark:bg-[#0c0e12]/95 backdrop-blur-xl border border-white/40 rounded-xl p-3 text-xs shadow-lg">
-                        <p className="font-bold text-slate-800 dark:text-white mb-1">{label}</p>
+                      <div className="bg-white/90 dark:bg-[#0f1011]/95 backdrop-blur-xl border border-white/40 rounded-xl p-3 text-xs shadow-lg">
+                        <p className="font-semibold text-slate-800 dark:text-white mb-1">{label}</p>
                         {payload.map((p, idx) => (
                           <p key={idx} className={`${p.dataKey === 'hrvMinusHr' ? 'text-emerald-600 dark:text-emerald-300' : 'text-slate-600 dark:text-white/75'} font-semibold text-sm`}>
                             {p.dataKey === 'hrvMinusHr' ? 'Adaptación:' : 'Media 7d:'} {p.value}

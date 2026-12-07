@@ -30,7 +30,7 @@ import { COLORS, AXIS_TICK } from '../lib/palette';
 // solo repinte la gráfica, no la pestaña entera.
 // Paleta propia del PMC: más viva que la de estado, al estilo Strava.
 const PMC = {
-  fitness: COLORS.seriesIndigo, fitnessTo: COLORS.seriesSky, fatigue: COLORS.seriesPink, load: COLORS.seriesViolet,
+  fitness: COLORS.signalBright, fitnessTo: COLORS.signalBright, fatigue: COLORS.seriesPink, load: COLORS.inkFaint,
   positive: COLORS.seriesTeal, negative: COLORS.elevated,
   transition: COLORS.seriesSky, fresh: COLORS.seriesTeal, loaded: COLORS.caution, overloaded: COLORS.risk,
 };
@@ -120,7 +120,7 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
         {shown.load > 0 ? `${es ? 'Carga del día' : 'Day load'} ${Math.round(shown.load)}` : (es ? 'Descanso' : 'Rest day')}
       </span> },
     { label: es ? 'Forma' : 'Form', abbr: 'TSB', value: fmtSigned(Math.round(shown.Forma)), color: formColor,
-      sub: <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-bold"
+      sub: <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-semibold"
         style={{ background: `${formColor}1a`, color: formColor }}>{t(`fitness.status.${formKey}`)}</span> },
   ];
 
@@ -130,11 +130,11 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
     .filter(z => z.y2 > z.y1);
 
   return (
-    <Card className="shadow-lg border-slate-200 dark:border-white/10 overflow-hidden">
+    <Card className="overflow-hidden">
       {/* Header */}
       <div className="flex justify-between items-start gap-3 mb-5">
         <div>
-          <Title className="text-slate-800 dark:text-white font-bold mb-0.5">{t('fitness.pmc.title')}</Title>
+          <Title className="text-slate-800 dark:text-white font-semibold mb-0.5">{t('fitness.pmc.title')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-xs">{t('fitness.pmc.desc')}</Text>
         </div>
         {months != null && (
@@ -157,7 +157,7 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
 
       {/* Lectura en vivo: sigue al cursor, vuelve a hoy al salir */}
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2 min-h-[20px]">
-        <span className="text-xs font-bold uppercase tracking-wide text-slate-700 dark:text-white/75">{dateLabel}</span>
+        <span className="text-xs font-semibold text-slate-700 dark:text-white/75">{dateLabel}</span>
         {acts.length > 0 ? (
           <span className="text-xs text-slate-500 dark:text-white/55 truncate max-w-full">
             · {acts[0].name} · {(acts[0].distance / 1000).toFixed(1)} km
@@ -169,18 +169,17 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
       </div>
       <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
         {metrics.map((m) => (
-          <div key={m.abbr} className="rounded-2xl px-3 py-3 sm:px-4 border transition-colors"
-            style={{ background: `linear-gradient(135deg, ${m.color}14, ${m.color}05)`, borderColor: `${m.color}2e` }}>
+          <div key={m.abbr} className="rounded-lg px-3 py-3 sm:px-4 border border-[#e6e7ea] dark:border-[#23252a] bg-[#fbfbfc] dark:bg-[#18191a]">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: m.color }} />
-              <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">
+              <span className="text-xs font-medium text-slate-500 dark:text-white/55">
                 {m.label} <span className="hidden sm:inline text-slate-500 dark:text-white/55">· {m.abbr}</span>
               </span>
             </div>
-            <p className="text-2xl sm:text-4xl font-black tabular-nums leading-tight mt-1 transition-colors" style={{ color: m.color }}>
+            <p className="text-2xl sm:text-[32px] font-medium tracking-[-0.02em] tabular-nums leading-tight mt-1 text-[#1b1c1f] dark:text-[#f7f8f8]">
               {m.value}
             </p>
-            <div className="text-xs font-bold tabular-nums mt-0.5 truncate">{m.sub}</div>
+            <div className="text-xs font-semibold tabular-nums mt-0.5 truncate">{m.sub}</div>
           </div>
         ))}
       </div>
@@ -233,7 +232,7 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
 
       {/* Panel 2 — Carga diaria */}
       <div className="relative h-[56px] w-full border-t border-slate-100 dark:border-white/10">
-        <span className="absolute left-0 top-1 text-label font-bold uppercase text-slate-500 dark:text-white/55 pointer-events-none z-10">
+        <span className="absolute left-0 top-1 text-xs font-medium text-slate-500 dark:text-white/55 pointer-events-none z-10">
           {t('fitness.pmc.daily_load')}
         </span>
         <ResponsiveContainer width="100%" height="100%">
@@ -258,7 +257,7 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
 
       {/* Panel 3 — Forma (TSB): verde por encima de 0, rojo por debajo */}
       <div className="relative h-[170px] w-full border-t border-slate-100 dark:border-white/10">
-        <span className="absolute left-0 top-1 text-label font-bold uppercase text-slate-500 dark:text-white/55 pointer-events-none z-10">
+        <span className="absolute left-0 top-1 text-xs font-medium text-slate-500 dark:text-white/55 pointer-events-none z-10">
           {es ? 'Forma · TSB' : 'Form · TSB'}
         </span>
         <ResponsiveContainer width="100%" height="100%">
@@ -300,7 +299,7 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
       {selectedDay?.acts?.length > 0 && (
         <div className="mt-4 border-t border-slate-100 dark:border-white/10 pt-4">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-slate-500 dark:text-white/55 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-500 dark:text-white/55">
               {new Date(selectedDay.date).toLocaleDateString(i18n.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </span>
             <button onClick={() => setSelectedDay(null)} className="p-1 rounded-md text-slate-500 dark:text-white/55 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.05] transition-colors">
@@ -325,7 +324,7 @@ function PMCChart({ data, months, offsetMonths, canGoBack, setOffsetMonths, peak
                   </div>
                 </div>
                 <div className="flex items-center gap-3 shrink-0 ml-3">
-                  <span className="font-bold text-slate-700 dark:text-white/75 text-sm">{(a.distance / 1000).toFixed(1)} km</span>
+                  <span className="font-semibold text-slate-700 dark:text-white/75 text-sm">{(a.distance / 1000).toFixed(1)} km</span>
                   <ArrowTopRightOnSquareIcon className="w-4 h-4 text-slate-300 dark:text-white/40 group-hover:text-orange-400 transition-colors" />
                 </div>
               </a>
@@ -353,14 +352,14 @@ function ScatterTooltip({ active, payload }) {
   const d = payload[0].payload;
   const paceFmt = formatPaceFromMinPerKm(d.pace);
   return (
-    <div className="bg-white/95 dark:bg-[#0c0e12]/95 p-4 border border-slate-200 dark:border-white/10 shadow-xl rounded-xl min-w-[200px]">
-      <p className="font-bold text-slate-800 dark:text-white text-sm mb-2">{d.name}</p>
+    <div className="bg-white/95 dark:bg-[#0f1011]/95 p-4 border border-slate-200 dark:border-white/10 shadow-xl rounded-xl min-w-[200px]">
+      <p className="font-semibold text-slate-800 dark:text-white text-sm mb-2">{d.name}</p>
       <div className="space-y-1">
-        <p className="text-xs text-slate-500 dark:text-white/55">{es ? 'Fecha' : 'Date'}: <span className="font-bold text-slate-900 dark:text-white">{d.dateStrFmt}</span></p>
-        <p className="text-xs text-slate-500 dark:text-white/55">CTL: <span className="font-bold text-slate-900 dark:text-white">{d.Fitness}</span></p>
-        <p className="text-xs text-slate-500 dark:text-white/55">TSB: <span className={`font-bold ${d.Forma > 5 ? 'text-emerald-600 dark:text-emerald-300' : d.Forma < -10 ? 'text-rose-600 dark:text-rose-300' : 'text-slate-900 dark:text-white'}`}>{d.Forma > 0 ? '+' : ''}{d.Forma}</span></p>
-        <p className="text-xs text-slate-500 dark:text-white/55">{es ? 'Ritmo' : 'Pace'}: <span className="font-bold text-teal-700 dark:text-teal-300">{paceFmt} /km</span></p>
-        <p className="text-xs text-slate-500 dark:text-white/55">{es ? 'Distancia' : 'Distance'}: <span className="font-bold text-slate-900 dark:text-white">{d.distance} km</span></p>
+        <p className="text-xs text-slate-500 dark:text-white/55">{es ? 'Fecha' : 'Date'}: <span className="font-semibold text-slate-900 dark:text-white">{d.dateStrFmt}</span></p>
+        <p className="text-xs text-slate-500 dark:text-white/55">CTL: <span className="font-semibold text-slate-900 dark:text-white">{d.Fitness}</span></p>
+        <p className="text-xs text-slate-500 dark:text-white/55">TSB: <span className={`font-semibold ${d.Forma > 5 ? 'text-emerald-600 dark:text-emerald-300' : d.Forma < -10 ? 'text-rose-600 dark:text-rose-300' : 'text-slate-900 dark:text-white'}`}>{d.Forma > 0 ? '+' : ''}{d.Forma}</span></p>
+        <p className="text-xs text-slate-500 dark:text-white/55">{es ? 'Ritmo' : 'Pace'}: <span className="font-semibold text-teal-700 dark:text-teal-300">{paceFmt} /km</span></p>
+        <p className="text-xs text-slate-500 dark:text-white/55">{es ? 'Distancia' : 'Distance'}: <span className="font-semibold text-slate-900 dark:text-white">{d.distance} km</span></p>
       </div>
       <p className="text-xs text-slate-500 dark:text-white/55 mt-2">{es ? '(Clic para abrir en Strava)' : '(Click to open in Strava)'}</p>
     </div>
@@ -522,7 +521,7 @@ export default function FitnessFatigue({ activities }) {
   if (!current) {
     return (
       <Card className="shadow-lg border-slate-200 dark:border-white/10">
-        <Title className="text-slate-800 dark:text-white font-bold">{t('fitness.title')}</Title>
+        <Title className="text-slate-800 dark:text-white font-semibold">{t('fitness.title')}</Title>
         <Text className="text-slate-500 dark:text-white/55 mt-2">{t('fitness.no_data')}</Text>
       </Card>
     );
@@ -561,9 +560,9 @@ export default function FitnessFatigue({ activities }) {
               <span className="p-1.5 rounded-lg" style={{ background: `${it.color}1f`, color: it.color }}>
                 <it.icon className="w-4 h-4" />
               </span>
-              <span className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{it.title}</span>
+              <span className="text-xs font-medium text-slate-500 dark:text-white/55">{it.title}</span>
             </div>
-            <p className="text-sm font-black tabular-nums" style={{ color: it.color }}>{it.value}</p>
+            <p className="text-sm font-semibold tabular-nums" style={{ color: it.color }}>{it.value}</p>
             <p className="text-xs text-slate-600 dark:text-white/75 leading-relaxed mt-1">{it.desc}</p>
           </div>
         ))}
@@ -574,7 +573,7 @@ export default function FitnessFatigue({ activities }) {
       {/* ── Scatter: forma vs rendimiento ────────────────────────────────────── */}
       {topEfforts.length > 0 && (
         <Card className="shadow-lg border-slate-200 dark:border-white/10">
-          <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('fitness.performance_vs_fitness')}</Title>
+          <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('fitness.performance_vs_fitness')}</Title>
           <Text className="text-slate-500 dark:text-white/55 text-xs mb-4">
             {es ? 'Rodajes llanos de 3 km o más: ritmo frente a fitness, coloreados por la forma de ese día.'
                 : 'Flat runs of 3 km or more: pace against fitness, coloured by that day\u2019s form.'}
@@ -593,7 +592,7 @@ export default function FitnessFatigue({ activities }) {
                 <RechartsTooltip cursor={{ strokeDasharray: '3 3' }} content={<ScatterTooltip />} />
                 <Scatter data={topEfforts} onClick={e => window.open(`https://www.strava.com/activities/${e.id}`, '_blank')} className="cursor-pointer">
                   {topEfforts.map((e, i) => (
-                    <Cell key={i} fill={e.Forma > 5 ? PMC.fresh : e.Forma < -10 ? PMC.overloaded : PMC.fitness}
+                    <Cell key={i} fill={e.Forma > 5 ? PMC.fresh : e.Forma < -10 ? PMC.overloaded : PMC.load}
                       fillOpacity={0.65} stroke={COLORS.paper} strokeWidth={1} />
                   ))}
                 </Scatter>
@@ -603,7 +602,7 @@ export default function FitnessFatigue({ activities }) {
           <div className="flex flex-wrap gap-4 mt-3">
             {[
               { color: PMC.fresh,      label: es ? 'Fresco (TSB > 5)' : 'Fresh (TSB > 5)' },
-              { color: PMC.fitness,    label: es ? 'Neutro' : 'Neutral' },
+              { color: PMC.load,    label: es ? 'Neutro' : 'Neutral' },
               { color: PMC.overloaded, label: es ? 'Con fatiga (TSB < −10)' : 'Fatigued (TSB < −10)' },
             ].map(l => (
               <div key={l.label} className="flex items-center gap-1.5">

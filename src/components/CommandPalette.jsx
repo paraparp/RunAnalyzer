@@ -132,7 +132,7 @@ export default function CommandPalette({ categories, activities, actions = [], o
         role="dialog"
         aria-modal="true"
         aria-label={t('palette.title')}
-        className="relative w-full max-w-xl overflow-hidden rounded-md border border-slate-900/10 dark:border-white/10 bg-white dark:bg-[#0c0e12] shadow-2xl"
+        className="relative w-full max-w-xl overflow-hidden rounded-md border border-slate-900/10 dark:border-white/10 bg-white dark:bg-[#0f1011] shadow-2xl"
       >
         <div className="flex items-center gap-2.5 px-4 border-b border-slate-900/10 dark:border-white/10">
           <MagnifyingGlassIcon className="w-4 h-4 shrink-0 text-slate-400 dark:text-white/40" aria-hidden="true" />
@@ -161,7 +161,7 @@ export default function CommandPalette({ categories, activities, actions = [], o
           )}
           {sections.map((section) => (
             <div key={section.id} role="group" aria-label={section.title} className="mb-1 last:mb-0">
-              <p aria-hidden="true" className="px-2.5 pt-2 pb-1 text-label font-bold uppercase text-slate-500 dark:text-white/45">{section.title}</p>
+              <p aria-hidden="true" className="px-2.5 pt-2 pb-1 text-xs font-medium text-slate-500 dark:text-white/45">{section.title}</p>
               {section.items.map((item) => {
                 cursor += 1;
                 const idx = cursor;

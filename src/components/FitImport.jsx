@@ -56,8 +56,8 @@ export default function FitImport({ SectionCard }) {
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); importFiles(e.dataTransfer.files); }}
         className={`flex flex-col items-center justify-center gap-1.5 p-6 rounded-xl border-2 border-dashed cursor-pointer text-sm transition-colors ${drag
-          ? 'border-indigo-400 bg-indigo-50 dark:bg-indigo-400/10'
-          : 'border-slate-200 dark:border-white/15 hover:border-indigo-300'}`}
+          ? 'border-accent bg-indigo-50 dark:bg-indigo-400/10'
+          : 'border-slate-200 dark:border-white/15 hover:border-slate-300'}`}
       >
         <ArrowUpTrayIcon className="w-6 h-6 text-slate-400" />
         <span className="font-semibold text-slate-700 dark:text-white/80">{busy ? 'Importando…' : 'Arrastra aquí tus .fit o pulsa para elegirlos'}</span>

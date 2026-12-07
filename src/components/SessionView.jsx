@@ -55,7 +55,7 @@ const NEUTRAL_PILL = 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text
 const EF_NOISE_PCT = 2;
 
 const SHEET = 'bg-white dark:bg-white/[0.03] rounded border border-slate-200 dark:border-white/10 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]';
-const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500';
+const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 const fmt1 = (v) => (v == null ? '—' : v.toFixed(1));
 const signed = (v, d = 1) => (v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(d)}`);
@@ -67,7 +67,7 @@ function Card({ id, title, aside, children, className = '', flush = false }) {
     <section id={id} className={`scroll-mt-20 ${SHEET} ${className}`}>
       {title && (
         <header className="flex items-center justify-between gap-3 px-5 h-11 border-b border-slate-100 dark:border-white/10">
-          <h2 className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{title}</h2>
+          <h2 className="text-xs font-medium text-slate-500 dark:text-white/55">{title}</h2>
           {aside}
         </header>
       )}
@@ -108,12 +108,12 @@ function HrStrip({ avg, max, hrmax, hrrest, t }) {
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-2 text-xs text-slate-500 dark:text-white/55 tabular-nums">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-[50%] border-2 border-white shadow" style={{ background: zone.color }} aria-hidden="true" />
-          {t('session.avg_hr')} <b className="font-bold text-slate-800 dark:text-white">{Math.round(avg)}</b> {bpm}
+          {t('session.avg_hr')} <b className="font-semibold text-slate-800 dark:text-white">{Math.round(avg)}</b> {bpm}
         </span>
         {max && (
           <span className="inline-flex items-center gap-1.5">
             <span className="w-0.5 h-3 bg-slate-500" aria-hidden="true" />
-            {t('session.hr_max')} <b className="font-bold text-slate-800 dark:text-white">{Math.round(max)}</b> {bpm}
+            {t('session.hr_max')} <b className="font-semibold text-slate-800 dark:text-white">{Math.round(max)}</b> {bpm}
           </span>
         )}
       </figcaption>
@@ -130,7 +130,7 @@ function HrStrip({ avg, max, hrmax, hrrest, t }) {
       </div>
       <div className="mt-1 flex justify-between text-xs font-semibold" aria-hidden="true">
         {[1, 2, 3, 4, 5].map((z) => (
-          <span key={z} className={z === avgZone ? 'font-black' : 'text-slate-500 dark:text-white/55'} style={z === avgZone ? { color: ZONES[z].text } : undefined}>{ZONES[z].label}</span>
+          <span key={z} className={z === avgZone ? 'font-semibold' : 'text-slate-500 dark:text-white/55'} style={z === avgZone ? { color: ZONES[z].text } : undefined}>{ZONES[z].label}</span>
         ))}
       </div>
     </figure>
@@ -140,8 +140,8 @@ function HrStrip({ avg, max, hrmax, hrrest, t }) {
 function Kpi({ label, value, hint }) {
   return (
     <div className="min-w-0">
-      <div className="text-label font-bold uppercase text-slate-500 dark:text-white/55">{label}</div>
-      <div className="text-xl leading-tight font-black tabular-nums text-slate-900 dark:text-white truncate">{value}</div>
+      <div className="text-xs font-medium text-slate-500 dark:text-white/55">{label}</div>
+      <div className="text-xl leading-tight font-semibold tabular-nums text-slate-900 dark:text-white truncate">{value}</div>
       {hint && <div className="text-xs text-slate-500 dark:text-white/55">{hint}</div>}
     </div>
   );
@@ -167,14 +167,14 @@ function ZonesBlock({ zones, t }) {
           const dominant = p > 0 && p === top;
           return (
             <div key={i} className="flex items-center gap-3">
-              <span className="w-7 shrink-0 text-xs font-black" style={{ color: ZONES[i + 1].text }}>{ZONES[i + 1].label}</span>
+              <span className="w-7 shrink-0 text-xs font-semibold" style={{ color: ZONES[i + 1].text }}>{ZONES[i + 1].label}</span>
               <div className="relative h-5 flex-1 rounded bg-slate-50 dark:bg-white/[0.04]" aria-hidden="true">
                 <div
                   className="absolute inset-y-0 left-0 rounded motion-safe:transition-[width] motion-safe:duration-500"
                   style={{ width: `${Math.max(p, p > 0 ? 1 : 0)}%`, background: ZONES[i + 1].color, opacity: dominant ? 1 : 0.7 }}
                 />
               </div>
-              <span className={`w-10 shrink-0 text-right text-sm tabular-nums ${dominant ? 'font-black text-slate-900 dark:text-white' : 'font-semibold text-slate-600 dark:text-white/75'}`}>
+              <span className={`w-10 shrink-0 text-right text-sm tabular-nums ${dominant ? 'font-semibold text-slate-900 dark:text-white' : 'font-semibold text-slate-600 dark:text-white/75'}`}>
                 {Math.round(p)}%
               </span>
               <span className="w-14 shrink-0 text-right text-xs tabular-nums text-slate-500 dark:text-white/55">{formatDuration(zones.times[i])}</span>
@@ -184,7 +184,7 @@ function ZonesBlock({ zones, t }) {
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {groups.map(({ key, cls }) => (
-          <span key={key} className={`px-1.5 py-0.5 rounded text-label font-bold uppercase tabular-nums ${cls}`}>
+          <span key={key} className={`px-1.5 py-0.5 rounded text-xs font-medium tabular-nums ${cls}`}>
             {t(`session.group_${key}`)} {Math.round(zones.groups[key])}%
           </span>
         ))}
@@ -253,8 +253,8 @@ function SimilarTooltip({ active, payload, t, locale }) {
   if (!active || !payload?.length) return null;
   const s = payload[0].payload;
   return (
-    <div className="bg-white dark:bg-[#0c0e12] border border-slate-200 dark:border-white/10 rounded shadow-lg p-3 text-xs">
-      <p className="font-bold text-slate-700 dark:text-white/75 truncate max-w-[220px]">{s.current ? t('session.this_session') : s.name}</p>
+    <div className="bg-white dark:bg-[#0f1011] border border-slate-200 dark:border-white/10 rounded shadow-lg p-3 text-xs">
+      <p className="font-semibold text-slate-700 dark:text-white/75 truncate max-w-[220px]">{s.current ? t('session.this_session') : s.name}</p>
       <p className="text-slate-500 dark:text-white/55 mb-1">{new Date(s.date).toLocaleDateString(locale, { dateStyle: 'medium' })}</p>
       <p className="font-semibold tabular-nums text-slate-900 dark:text-white">{s.efficiency.toFixed(2)} {t('session.u_ef')}</p>
       <p className="tabular-nums text-slate-500 dark:text-white/55">{sessionLine({ ...s, distance_m: null }, t)}</p>
@@ -311,20 +311,20 @@ function SimilarRow({ s, onOpenActivity, t, locale }) {
       {...(s.current ? { 'aria-current': 'true' } : { type: 'button', onClick: () => onOpenActivity(s.id) })}
       className={`${base} w-full text-left ${s.current ? 'bg-teal-50 dark:bg-teal-400/10 ring-1 ring-blue-200' : `hover:bg-slate-50 ${FOCUS}`}`}
     >
-      <span className={`w-14 shrink-0 text-xs tabular-nums ${s.current ? 'font-bold text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-white/55'}`}>
+      <span className={`w-14 shrink-0 text-xs tabular-nums ${s.current ? 'font-semibold text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-white/55'}`}>
         {new Date(s.date).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: '2-digit' })}
       </span>
       <span className="min-w-0 flex-1">
-        <span className={`block truncate text-xs font-semibold ${s.current ? 'text-blue-800' : 'text-slate-700 dark:text-white/75 group-hover:text-blue-700'}`}>
+        <span className={`block truncate text-xs font-semibold ${s.current ? 'text-blue-800' : 'text-slate-700 dark:text-white/75 group-hover:text-accent'}`}>
           {s.current ? t('session.this_session') : s.name}
         </span>
         <span className="block truncate text-xs tabular-nums text-slate-500 dark:text-white/55">{sessionLine(s, t)}</span>
       </span>
-      <span className={`shrink-0 text-right text-sm font-black tabular-nums ${s.current ? 'text-teal-700 dark:text-teal-300' : 'text-slate-800 dark:text-white'}`}>
+      <span className={`shrink-0 text-right text-sm font-semibold tabular-nums ${s.current ? 'text-teal-700 dark:text-teal-300' : 'text-slate-800 dark:text-white'}`}>
         {s.efficiency != null ? s.efficiency.toFixed(2) : '—'}
-        <span className="block text-label font-bold uppercase text-slate-500 dark:text-white/55">{t('session.u_ef')}</span>
+        <span className="block text-xs font-medium text-slate-500 dark:text-white/55">{t('session.u_ef')}</span>
       </span>
-      {!s.current && <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 text-slate-400 dark:text-white/40 group-hover:text-blue-500" aria-hidden="true" />}
+      {!s.current && <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 text-slate-400 dark:text-white/40 group-hover:text-accent" aria-hidden="true" />}
     </Tag>
   );
 }
@@ -379,7 +379,7 @@ const DEFAULT_FILTERS = { distanceTolPct: 10, paceTolPct: 10, elevMode: 'similar
 function FilterGroup({ label, options, value, onChange }) {
   return (
     <div role="group" aria-label={label}>
-      <span className="block text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-1">{label}</span>
+      <span className="block text-xs font-medium text-slate-500 dark:text-white/55 mb-1">{label}</span>
       <div className="flex flex-wrap gap-1">
         {options.map((o) => {
           const active = value === o.value;
@@ -469,12 +469,12 @@ function SimilarModal({ isOpen, onClose, activity, activities, gap, onOpenActivi
         role="dialog"
         aria-modal="true"
         aria-labelledby="similar-modal-title"
-        className="flex flex-col w-full max-w-5xl h-[90vh] bg-white dark:bg-[#0c0e12] rounded shadow-2xl overflow-hidden border border-slate-200 dark:border-white/10"
+        className="flex flex-col w-full max-w-5xl h-[90vh] bg-white dark:bg-[#0f1011] rounded shadow-2xl overflow-hidden border border-slate-200 dark:border-white/10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4 px-6 py-3.5 border-b border-slate-100 dark:border-white/10 bg-white dark:bg-white/[0.03] shrink-0">
           <div className="min-w-0">
-            <h2 id="similar-modal-title" className="text-base font-bold text-slate-900 dark:text-white truncate">
+            <h2 id="similar-modal-title" className="text-base font-semibold text-slate-900 dark:text-white truncate">
               {t('session.comparison_modal_title')}
             </h2>
             <p className="text-xs text-slate-500 dark:text-white/55 mt-0.5 truncate tabular-nums">
@@ -547,7 +547,7 @@ function SimilarModal({ isOpen, onClose, activity, activities, gap, onOpenActivi
                 <p className="text-xs text-slate-500 dark:text-white/55 mt-2">{t('session.similar_chart_hint')}</p>
               </div>
               <div className="lg:col-span-2 flex flex-col min-h-0">
-                <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-2">{t('session.modal_all_sessions', { n: rows.length })}</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-2">{t('session.modal_all_sessions', { n: rows.length })}</p>
                 <div className="space-y-1 overflow-y-auto pr-1 flex-1 max-h-[380px]">
                   {rows.map((s) => (
                     <SimilarRow key={s.id} s={s} onOpenActivity={openAndClose} t={t} locale={locale} />
@@ -570,14 +570,14 @@ function Insight({ Icon, tone, valueTone, label, value, unit, sub, extra, title,
     <Tag
       {...(onClick ? { type: 'button', onClick } : {})}
       title={title}
-      className={`flex items-start gap-3 bg-white dark:bg-white/[0.03] px-5 py-4 text-left ${onClick ? `hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 transition-colors` : ''}`}
+      className={`flex items-start gap-3 bg-white dark:bg-white/[0.03] px-5 py-4 text-left ${onClick ? `hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent transition-colors` : ''}`}
     >
       <span className={`mt-1 inline-flex items-center justify-center w-8 h-8 rounded shrink-0 ${tone}`} aria-hidden="true">
         <Icon className="w-4 h-4" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-label font-bold uppercase text-slate-500 dark:text-white/55">{label}</span>
-        <span className={`block ${big ? 'text-4xl' : 'text-2xl'} leading-tight font-black tabular-nums tracking-tight ${valueTone}`}>
+        <span className="block text-xs font-medium text-slate-500 dark:text-white/55">{label}</span>
+        <span className={`block ${big ? 'text-4xl' : 'text-2xl'} leading-tight font-semibold tabular-nums tracking-tight ${valueTone}`}>
           {value}{unit && <span className="ml-1 text-sm font-semibold text-slate-500 dark:text-white/55">{unit}</span>}
         </span>
         <span className="block text-xs font-medium text-slate-600 dark:text-white/75 first-letter:uppercase">{sub}</span>
@@ -596,8 +596,8 @@ function Totals({ items }) {
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-4 px-5 pt-4 pb-3">
         {primary.map((it) => (
           <div key={it.label} className="min-w-0" title={it.title}>
-            <dt className="text-label font-bold uppercase text-slate-500 dark:text-white/55 truncate">{it.label}</dt>
-            <dd className="text-3xl leading-none mt-1 font-black tabular-nums tracking-tight text-slate-900 dark:text-white truncate">
+            <dt className="text-xs font-medium text-slate-500 dark:text-white/55 truncate">{it.label}</dt>
+            <dd className="text-3xl leading-none mt-1 font-semibold tabular-nums tracking-tight text-slate-900 dark:text-white truncate">
               {it.value}{it.unit && <span className="ml-1 text-sm font-semibold text-slate-500 dark:text-white/55">{it.unit}</span>}
             </dd>
             {it.hint && <dd className="mt-0.5 text-xs text-slate-500 dark:text-white/55 truncate">{it.hint}</dd>}
@@ -607,8 +607,8 @@ function Totals({ items }) {
       <dl className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-2 px-5 py-3 border-t border-slate-100 dark:border-white/10">
         {rest.map((it) => (
           <div key={it.label} className="min-w-0" title={it.title}>
-            <dt className="text-label font-bold uppercase text-slate-500 dark:text-white/55 truncate">{it.label}</dt>
-            <dd className="text-sm leading-tight font-bold tabular-nums text-slate-700 dark:text-white/85 truncate">
+            <dt className="text-xs font-medium text-slate-500 dark:text-white/55 truncate">{it.label}</dt>
+            <dd className="text-sm leading-tight font-semibold tabular-nums text-slate-700 dark:text-white/85 truncate">
               {it.value}{it.unit && <span className="ml-0.5 text-xs font-medium text-slate-500 dark:text-white/55">{it.unit}</span>}
             </dd>
             {it.hint && <dd className="text-xs text-slate-500 dark:text-white/55 truncate">{it.hint}</dd>}
@@ -623,7 +623,7 @@ function Totals({ items }) {
 function HowToRead({ t }) {
   return (
     <details className="group border-t border-slate-100 dark:border-white/10">
-      <summary className={`flex items-center gap-1.5 px-5 py-2.5 cursor-pointer list-none text-xs font-semibold text-teal-700 dark:text-teal-300 hover:bg-blue-50/60 [&::-webkit-details-marker]:hidden ${FOCUS}`}>
+      <summary className={`flex items-center gap-1.5 px-5 py-2.5 cursor-pointer list-none text-xs font-semibold text-teal-700 dark:text-teal-300 hover:bg-slate-50/60 [&::-webkit-details-marker]:hidden ${FOCUS}`}>
         <ChevronDownIcon className="w-3.5 h-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
         {t('session.how_to_read')}
       </summary>
@@ -646,13 +646,13 @@ function NextSteps({ actions }) {
           key={key}
           type="button"
           onClick={onClick}
-          className={`group flex items-start gap-3 bg-white dark:bg-white/[0.03] px-5 py-4 text-left hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500`}
+          className={`group flex items-start gap-3 bg-white dark:bg-white/[0.03] px-5 py-4 text-left hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent`}
         >
           <span className={`mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded shrink-0 ${primary ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950' : 'bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300'}`} aria-hidden="true">
             <Icon className="w-4 h-4" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1 text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-700">
+            <span className="flex items-center gap-1 text-sm font-semibold text-slate-900 dark:text-white group-hover:text-accent">
               {label} <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </span>
             <span className="block text-xs text-slate-500 dark:text-white/55">{hint}</span>
@@ -675,7 +675,7 @@ function StepButton({ target, label, dir, onStep, locale }) {
       title={target
         ? `${label} (${key}): ${target.name} · ${new Date(target.start_date).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })}`
         : label}
-      className={`inline-flex items-center gap-1 h-8 px-2.5 rounded border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-xs font-semibold text-slate-600 dark:text-white/75 hover:border-blue-300 hover:text-blue-600 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-slate-200 disabled:hover:text-slate-600 transition-colors ${FOCUS}`}
+      className={`inline-flex items-center gap-1 h-8 px-2.5 rounded border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-xs font-semibold text-slate-600 dark:text-white/75 hover:border-slate-300 hover:text-accent disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-slate-200 disabled:hover:text-slate-600 transition-colors ${FOCUS}`}
     >
       {dir === 'prev' && <Icon className="w-3.5 h-3.5" aria-hidden="true" />}
       <span className="hidden md:inline">{label}</span>
@@ -762,7 +762,7 @@ export default function SessionView({
     return (
       <Card>
         <p className="text-sm text-slate-500 dark:text-white/55 mb-3">{t('session.not_found')}</p>
-        <button onClick={onBack} className={`rounded text-sm font-bold text-teal-700 dark:text-teal-300 hover:underline ${FOCUS}`}>{t('session.back')}</button>
+        <button onClick={onBack} className={`rounded text-sm font-semibold text-teal-700 dark:text-teal-300 hover:underline ${FOCUS}`}>{t('session.back')}</button>
       </Card>
     );
   }
@@ -924,7 +924,7 @@ export default function SessionView({
             onClick={onBack}
             aria-label={t('session.back')}
             title={`${t('session.back')} (Esc)`}
-            className={`inline-flex items-center gap-1.5 h-8 pl-2 pr-3 rounded text-xs font-semibold text-slate-600 dark:text-white/75 hover:bg-white dark:hover:bg-white/[0.05] hover:text-blue-600 transition-colors shrink-0 ${FOCUS}`}
+            className={`inline-flex items-center gap-1.5 h-8 pl-2 pr-3 rounded text-xs font-semibold text-slate-600 dark:text-white/75 hover:bg-white dark:hover:bg-white/[0.05] hover:text-accent transition-colors shrink-0 ${FOCUS}`}
           >
             <ArrowLeftIcon className="w-4 h-4" aria-hidden="true" /> <span className="hidden sm:inline">{t('session.back')}</span>
           </button>
@@ -968,12 +968,12 @@ export default function SessionView({
                   </>
                 )}
                 {race && (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-px rounded text-label font-bold uppercase bg-slate-100 dark:bg-white/[0.04] text-slate-800 dark:text-white ring-1 ring-inset ring-slate-300">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-px rounded text-xs font-medium bg-slate-100 dark:bg-white/[0.04] text-slate-800 dark:text-white ring-1 ring-inset ring-slate-300">
                     <FlagIcon className="w-3 h-3" aria-hidden="true" />{t('session.race')}
                   </span>
                 )}
               </div>
-              <h1 className="mt-1 text-2xl font-black tracking-tight leading-tight text-slate-900 dark:text-white text-balance break-words">{activity.name}</h1>
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight leading-tight text-slate-900 dark:text-white text-balance break-words">{activity.name}</h1>
             </div>
             <div className="flex items-center gap-2 shrink-0">
             <ShareCardButton activity={activity} polyline={polyline} dateLabel={dateLabel} verdict={verdict.join(' ') || null} />
@@ -1042,7 +1042,7 @@ export default function SessionView({
             {splitsBody(<ActivitySplits mode="hr" splits={splits} hrParams={hrParams} />)}
           </div>
           <div className="min-w-0">
-            <h3 className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-3">{t('session.zones_title')}</h3>
+            <h3 className="text-xs font-medium text-slate-500 dark:text-white/55 mb-3">{t('session.zones_title')}</h3>
             <ZonesBlock zones={zones} t={t} />
             <HrStrip avg={activity.average_heartrate} max={activity.max_heartrate} hrmax={hrmax} hrrest={hrrest} t={t} />
           </div>

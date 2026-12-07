@@ -30,7 +30,7 @@ export default function AdjustProposal({ proposal, onAccept, onDismiss }) {
   const [primary, ...rest] = proposal.options;
   return (
     <div className="p-3 rounded bg-amber-50 border border-amber-200 text-xs text-amber-900 dark:bg-amber-950/40 dark:border-amber-900 dark:text-amber-200 flex flex-col gap-2">
-      <p className="font-bold text-sm">Propuesta para hoy</p>
+      <p className="font-medium text-sm">Propuesta para hoy</p>
       <ul className="space-y-1">
         {proposal.reasons.map((r) => (
           <li key={r.key} className="flex items-start gap-1.5">

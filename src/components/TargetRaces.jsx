@@ -50,7 +50,7 @@ const DISTANCE_STYLE = {
 // ── Piezas compartidas ──────────────────────────────────────────────────────
 
 const Chip = ({ className = '', children }) => (
-    <span className={`px-2 py-0.5 rounded-full text-label font-bold uppercase ring-1 ring-inset ${className}`}>
+    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset ${className}`}>
         {children}
     </span>
 );
@@ -63,7 +63,7 @@ const ViewToggle = ({ raw, onChange, t }) => (
                 key={String(mode)}
                 type="button"
                 onClick={() => onChange(mode)}
-                className={`px-2.5 py-1 rounded-md text-label font-bold uppercase transition-colors ${raw === mode ? 'bg-white dark:bg-white/[0.03] text-teal-700 dark:text-teal-300 shadow-sm' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`}
+                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${raw === mode ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`}
             >
                 {mode ? t('targets.view_raw') : t('targets.view_rendered')}
             </button>
@@ -102,7 +102,7 @@ const CopyButton = ({ text, t, label, doneLabel, idleIcon }) => {
         <button
             type="button"
             onClick={copy}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-label font-bold uppercase bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-white/75 hover:bg-slate-200 dark:hover:bg-white/[0.05] transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-white/75 hover:bg-slate-200 dark:hover:bg-white/[0.05] transition-colors"
         >
             {copied ? <CheckIcon className="w-3 h-3" /> : (idleIcon || <ClipboardDocumentIcon className="w-3 h-3" />)}
             {copied ? (doneLabel || t('targets.copied')) : (label || t('targets.copy'))}
@@ -139,19 +139,19 @@ const PlanModal = ({ race, format, raw, onRaw, onClose, t }) => {
     };
 
     return (
-        <div ref={shellRef} className="fixed inset-0 z-50 bg-white dark:bg-[#0c0e12] flex flex-col fade-in">
+        <div ref={shellRef} className="fixed inset-0 z-50 bg-white dark:bg-[#0f1011] flex flex-col fade-in">
             <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3 border-b border-slate-100 dark:border-white/10 shrink-0">
                 <div className="min-w-0 flex items-center gap-3">
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight truncate">{race.name}</h3>
+                    <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white tracking-tight truncate">{race.name}</h3>
                     <Chip className="bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-white/55 ring-slate-100 dark:ring-white/10 hidden sm:inline-block">{t(`targets.fmt_${format}`)}</Chip>
                     {race.date && (
-                        <span className="text-xs font-bold text-slate-500 dark:text-white/55 hidden md:inline shrink-0">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-white/55 hidden md:inline shrink-0">
                             {new Date(race.date + 'T00:00:00').toLocaleDateString()}
                             {race.startTime ? ` · ${race.startTime}` : ''}
                         </span>
                     )}
                     {planUpdatedLabel(race, t) && (
-                        <span className="text-xs font-bold text-slate-500 dark:text-white/55 hidden lg:inline shrink-0">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-white/55 hidden lg:inline shrink-0">
                             · {planUpdatedLabel(race, t)}
                         </span>
                     )}
@@ -196,10 +196,10 @@ const PlanModal = ({ race, format, raw, onRaw, onClose, t }) => {
 /** Dato suelto de la tarjeta: etiqueta pequeña arriba, valor grande abajo. */
 const Stat = ({ label, value, sub, tone = 'text-slate-900 dark:text-white' }) => (
     <div className="min-w-0">
-        <p className="text-label font-bold uppercase text-slate-500 dark:text-white/55 mb-0.5">{label}</p>
-        <p className={`text-sm font-black tabular-nums truncate ${tone}`}>
+        <p className="text-xs font-medium text-slate-500 dark:text-white/55 mb-0.5">{label}</p>
+        <p className={`text-sm font-semibold tabular-nums truncate ${tone}`}>
             {value}
-            {sub && <span className="ml-1 text-xs font-bold text-slate-500 dark:text-white/55">{sub}</span>}
+            {sub && <span className="ml-1 text-xs font-semibold text-slate-500 dark:text-white/55">{sub}</span>}
         </p>
     </div>
 );
@@ -222,39 +222,37 @@ const RaceCard = ({ race, trainingPlan, onOpenTrainingPlan, isPrimary, isSelecte
     // Carril izquierdo: la cuenta atrás es el dato que de verdad se mira.
     const rail = isPast
         ? (result?.achieved === true
-            ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300 border-emerald-100 dark:border-emerald-300/25'
+            ? 'bg-[#fbfbfc] dark:bg-[#18191a] text-emerald-600 dark:text-emerald-300 border-[#e6e7ea] dark:border-[#23252a]'
             : result?.achieved === false
-                ? 'bg-rose-50 dark:bg-rose-400/10 text-rose-500 border-rose-100 dark:border-rose-300/25'
-                : 'bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-white/55 border-slate-100 dark:border-white/10')
-        : isPrimary
-            ? 'bg-amber-50 dark:bg-amber-400/10 text-amber-600 dark:text-amber-300 border-amber-100 dark:border-amber-300/25'
-            : 'bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-300/25';
+                ? 'bg-[#fbfbfc] dark:bg-[#18191a] text-rose-500 border-[#e6e7ea] dark:border-[#23252a]'
+                : 'bg-[#fbfbfc] dark:bg-[#18191a] text-slate-500 dark:text-white/55 border-[#e6e7ea] dark:border-[#23252a]')
+        : 'bg-[#fbfbfc] dark:bg-[#18191a] text-[#1b1c1f] dark:text-[#f7f8f8] border-[#e6e7ea] dark:border-[#23252a]';
 
     return (
         <div
             id={`race-${race.id}`}
-            className={`bg-white dark:bg-white/[0.03] rounded-2xl border shadow-sm transition-all scroll-mt-24 ${isSelected ? 'border-blue-300 ring-2 ring-blue-100 shadow-md' : isPrimary ? 'border-amber-200 dark:border-amber-300/25 ring-1 ring-amber-100' : open ? 'border-teal-200 dark:border-teal-300/25 shadow-md' : 'border-slate-100 dark:border-white/10 hover:shadow-md hover:border-slate-200'} ${isPast ? 'opacity-70' : ''}`}
+            className={`card rounded-lg transition-colors scroll-mt-24 ${isSelected ? '!border-accent' : open ? '!border-slate-300 dark:!border-[#34343a]' : 'hover:!border-slate-300 dark:hover:!border-[#34343a]'} ${isPast ? 'opacity-70' : ''}`}
         >
             <div className="flex flex-col sm:flex-row">
                 {/* Cuenta atrás */}
-                <div className={`sm:w-32 shrink-0 flex sm:flex-col items-center justify-center gap-2 sm:gap-0 px-5 py-3 sm:py-6 border-b sm:border-b-0 sm:border-r rounded-t-2xl sm:rounded-t-none sm:rounded-l-2xl ${rail}`}>
+                <div className={`sm:w-32 shrink-0 flex sm:flex-col items-center justify-center gap-2 sm:gap-0 px-5 py-3 sm:py-6 border-b sm:border-b-0 sm:border-r rounded-t-2xl sm:rounded-t-none sm:rounded-l-lg ${rail}`}>
                     {date ? (
                         <>
-                            <span className="text-3xl sm:text-4xl font-black leading-none tabular-nums">
+                            <span className="text-3xl sm:text-[32px] font-medium tracking-[-0.02em] leading-none tabular-nums">
                                 {days === 0 ? '¡' : Math.abs(days)}
                             </span>
-                            <span className="text-label font-bold uppercase opacity-70 sm:mt-1.5 text-center">
+                            <span className="text-xs font-medium opacity-70 sm:mt-1.5 text-center">
                                 {days === 0 ? t('targets.today') : isPast ? t('targets.past') : t('targets.days_unit')}
                             </span>
-                            <span className="text-xs font-black tabular-nums opacity-60 sm:mt-2">
+                            <span className="text-xs font-semibold tabular-nums opacity-60 sm:mt-2">
                                 {date.toLocaleDateString(locale, { day: '2-digit', month: 'short' })}
                             </span>
                             {race.startTime && (
-                                <span className="text-xs font-black tabular-nums opacity-60">{race.startTime}</span>
+                                <span className="text-xs font-semibold tabular-nums opacity-60">{race.startTime}</span>
                             )}
                         </>
                     ) : (
-                        <span className="text-label font-bold uppercase opacity-60">{t('targets.no_date')}</span>
+                        <span className="text-xs font-medium opacity-60">{t('targets.no_date')}</span>
                     )}
                 </div>
 
@@ -279,7 +277,7 @@ const RaceCard = ({ race, trainingPlan, onOpenTrainingPlan, isPrimary, isSelecte
                                     </Chip>
                                 )}
                             </div>
-                            <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">{race.name}</h3>
+                            <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tracking-tight truncate">{race.name}</h3>
 
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4 pt-4 border-t border-slate-100 dark:border-white/10">
                                 <Stat
@@ -312,7 +310,7 @@ const RaceCard = ({ race, trainingPlan, onOpenTrainingPlan, isPrimary, isSelecte
                             </div>
 
                             {result && (
-                                <div className={`mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 px-3 py-2 rounded-xl text-xs font-bold ${result.achieved === false ? 'bg-rose-50 dark:bg-rose-400/10 text-rose-600 dark:text-rose-300' : result.achieved ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300' : 'bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-white/55'}`}>
+                                <div className={`mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 px-3 py-2 rounded-xl text-xs font-semibold ${result.achieved === false ? 'bg-rose-50 dark:bg-rose-400/10 text-rose-600 dark:text-rose-300' : result.achieved ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-600 dark:text-emerald-300' : 'bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-white/55'}`}>
                                     {result.delta_min != null && (
                                         <span className="inline-flex items-center gap-1.5">
                                             <TrophyIcon className="w-3.5 h-3.5" />
@@ -348,7 +346,7 @@ const RaceCard = ({ race, trainingPlan, onOpenTrainingPlan, isPrimary, isSelecte
                         </button>
                         <button
                             onClick={() => onEdit(race)}
-                            className="p-2 rounded-lg text-slate-500 dark:text-white/55 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                            className="p-2 rounded-lg text-slate-500 dark:text-white/55 hover:text-accent hover:bg-slate-50 transition-colors"
                             title={t('targets.edit')}
                         >
                             <PencilSquareIcon className="w-4 h-4" />
@@ -369,7 +367,7 @@ const RaceCard = ({ race, trainingPlan, onOpenTrainingPlan, isPrimary, isSelecte
                 <div className="border-t border-slate-100 dark:border-white/10">
                     <button
                         onClick={() => setStrategyOpen(o => !o)}
-                        className="w-full flex items-center gap-1.5 px-5 sm:px-6 py-2.5 text-label font-bold uppercase text-slate-500 dark:text-white/55 hover:text-blue-600 transition-colors"
+                        className="w-full flex items-center gap-1.5 px-5 sm:px-6 py-2.5 text-xs font-medium text-slate-500 dark:text-white/55 hover:text-accent transition-colors"
                     >
                         <MapIcon className="w-3.5 h-3.5" />
                         Estrategia de carrera
@@ -387,7 +385,7 @@ const RaceCard = ({ race, trainingPlan, onOpenTrainingPlan, isPrimary, isSelecte
                 <div className="border-t border-slate-100 dark:border-white/10">
                     <button
                         onClick={() => onOpenTrainingPlan(race.id)}
-                        className="w-full flex items-center gap-1.5 px-5 sm:px-6 py-2.5 text-label font-bold uppercase text-slate-500 dark:text-white/55 hover:text-blue-600 transition-colors"
+                        className="w-full flex items-center gap-1.5 px-5 sm:px-6 py-2.5 text-xs font-medium text-slate-500 dark:text-white/55 hover:text-accent transition-colors"
                     >
                         <DocumentTextIcon className="w-3.5 h-3.5" />
                         {t('targets.view_plan')} · {trainingPlan.name}
@@ -527,7 +525,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
     const expandedRace = expandedId ? races.find((r) => r.id === expandedId) : null;
     const expandedFormat = expandedRace ? detectPlanFormat(expandedRace.plan) : 'empty';
     const formFormat = useMemo(() => detectPlanFormat(form.plan), [form.plan]);
-    const inputClass = "w-full px-3 py-2 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-300 focus:bg-white transition-all placeholder:text-slate-400";
+    const inputClass = "w-full px-3 py-2 text-sm bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-blue-300 focus:bg-white transition-all placeholder:text-slate-400";
 
     const renderCard = (r) => (
         <RaceCard
@@ -550,26 +548,26 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
         />
     );
 
-    const tabClass = (name) => `px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${tab === name ? 'bg-white dark:bg-white/[0.03] text-teal-700 dark:text-teal-300 shadow-sm' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`;
+    const tabClass = (name) => `px-4 py-2 rounded-xl text-xs font-semibold   transition-all ${tab === name ? 'bg-white dark:bg-[#232427] text-slate-900 dark:text-white shadow-sm dark:shadow-none' : 'text-slate-500 dark:text-white/55 hover:text-slate-700 dark:hover:text-white'}`;
 
     return (
         <div className="space-y-6 max-w-5xl mx-auto fade-in">
             {/* Cabecera + pestañas */}
-            <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-6 sm:p-8 border border-slate-100 dark:border-white/10 shadow-sm">
+            <div className="card rounded-lg p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                         <div className="p-3 bg-blue-100 text-teal-700 dark:text-teal-300 rounded-2xl">
                             <FlagIcon className="w-8 h-8" />
                         </div>
                         <div>
-                            <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-none mb-1.5 uppercase">{t('targets.title')}</h2>
+                            <h2 className="text-2xl font-semibold text-slate-900 dark:text-white tracking-tight leading-none mb-1.5 ">{t('targets.title')}</h2>
                             <p className="text-slate-500 dark:text-white/55 text-sm font-medium">{t('targets.subtitle')}</p>
                         </div>
                     </div>
                     {tab === 'list' && (
                         <button
                             onClick={startNew}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
                         >
                             <PlusIcon className="w-4 h-4" />
                             {t('targets.add')}
@@ -596,11 +594,11 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
 
             {/* Pestaña: formulario (los inputs solo se ven aquí) */}
             {tab === 'form' && (
-                <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-6 sm:p-8 border border-slate-100 dark:border-white/10 shadow-sm">
+                <div className="card rounded-lg p-6 sm:p-8">
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                             <div className="lg:col-span-2">
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-2">{t('targets.name')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 mb-2">{t('targets.name')}</label>
                                 <input
                                     type="text"
                                     value={form.name}
@@ -610,7 +608,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                                 />
                             </div>
                             <div>
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-2">{t('targets.date')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 mb-2">{t('targets.date')}</label>
                                 <input
                                     type="date"
                                     value={form.date}
@@ -619,7 +617,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                                 />
                             </div>
                             <div>
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-2">{t('targets.start_time')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 mb-2">{t('targets.start_time')}</label>
                                 <input
                                     type="time"
                                     value={form.startTime}
@@ -629,7 +627,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                                 <p className="mt-1.5 text-xs font-medium text-slate-500 dark:text-white/55 leading-snug">{t('targets.start_time_hint')}</p>
                             </div>
                             <div>
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-2">{t('targets.distance')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 mb-2">{t('targets.distance')}</label>
                                 <Select value={form.distance} onValueChange={changeDistance} enableClear={false}>
                                     <SelectItem value="5k">{t('planner.distances.5k')}</SelectItem>
                                     <SelectItem value="10k">{t('planner.distances.10k')}</SelectItem>
@@ -638,7 +636,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                                 </Select>
                             </div>
                             <div>
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-2">{t('targets.goal_time')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 mb-2">{t('targets.goal_time')}</label>
                                 <input
                                     type="text"
                                     value={form.time}
@@ -648,7 +646,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                                 />
                             </div>
                             <div>
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase mb-2">{t('targets.goal_pace')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 mb-2">{t('targets.goal_pace')}</label>
                                 <input
                                     type="text"
                                     value={form.pace}
@@ -662,14 +660,14 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
 
                         <div>
                             <div className="flex items-center justify-between gap-3 mb-2">
-                                <label className="block text-label font-bold text-slate-500 dark:text-white/55 uppercase">{t('targets.plan')}</label>
+                                <label className="block text-label font-semibold text-slate-500 dark:text-white/55 ">{t('targets.plan')}</label>
                                 <div className="flex items-center gap-2">
                                     <Chip className="bg-slate-50 dark:bg-white/[0.04] text-slate-500 dark:text-white/55 ring-slate-100 dark:ring-white/10">{t(`targets.fmt_${formFormat}`)}</Chip>
                                     {isRenderable(formFormat) && (
                                         <button
                                             type="button"
                                             onClick={() => setPreviewForm(v => !v)}
-                                            className="px-2.5 py-1 rounded-lg text-label font-bold uppercase bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-white/75 hover:bg-slate-200 dark:hover:bg-white/[0.05] transition-colors"
+                                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-white/75 hover:bg-slate-200 dark:hover:bg-white/[0.05] transition-colors"
                                         >
                                             {previewForm ? t('targets.view_edit') : t('targets.preview')}
                                         </button>
@@ -697,14 +695,14 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                         <div className="flex items-center gap-3 pt-5 border-t border-slate-100 dark:border-white/10">
                             <button
                                 type="submit"
-                                className="px-6 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
+                                className="px-6 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
                             >
                                 {editingId ? t('targets.save') : t('targets.add')}
                             </button>
                             <button
                                 type="button"
                                 onClick={() => { resetForm(); setTab('list'); }}
-                                className="px-6 py-2.5 bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-white/75 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-white/[0.05] transition-all"
+                                className="px-6 py-2.5 bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-white/75 rounded-xl text-xs font-semibold hover:bg-slate-200 dark:hover:bg-white/[0.05] transition-all"
                             >
                                 {t('targets.cancel')}
                             </button>
@@ -716,15 +714,15 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
             {/* Pestaña: listado */}
             {tab === 'list' && (
                 races.length === 0 ? (
-                    <div className="bg-white dark:bg-white/[0.03] rounded-2xl p-16 border border-slate-100 dark:border-white/10 shadow-sm text-center">
+                    <div className="card rounded-lg p-16 text-center">
                         <div className="w-20 h-20 bg-teal-50 dark:bg-teal-400/10 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
                             <FlagIcon className="w-10 h-10" />
                         </div>
-                        <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight mb-2">{t('targets.empty_title')}</h3>
+                        <h3 className="text-xl font-semibold text-slate-900 dark:text-white tracking-tight mb-2">{t('targets.empty_title')}</h3>
                         <p className="text-slate-500 dark:text-white/55 font-medium max-w-sm mx-auto mb-6">{t('targets.empty_desc')}</p>
                         <button
                             onClick={startNew}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white/90 transition-all shadow-sm"
                         >
                             <PlusIcon className="w-4 h-4" />
                             {t('targets.add')}
@@ -744,7 +742,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                         {upcoming.length > 0 && (
                             <section className="space-y-3">
                                 <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
-                                    <h3 className="text-label font-bold text-slate-500 dark:text-white/55 uppercase">
+                                    <h3 className="text-label font-semibold text-slate-500 dark:text-white/55 ">
                                         {t('targets.upcoming')} · {upcoming.length}
                                     </h3>
                                     <p className="text-xs font-medium text-slate-500 dark:text-white/55">{t('targets.primary_hint')}</p>
@@ -757,7 +755,7 @@ const TargetRaces = ({ activities = [], planRaceId = null }) => {
                             <section className="space-y-3">
                                 <button
                                     onClick={() => setShowPast(v => !v)}
-                                    className="inline-flex items-center gap-1.5 text-label font-bold text-slate-500 dark:text-white/55 uppercase px-1 hover:text-slate-600 dark:hover:text-white transition-colors"
+                                    className="inline-flex items-center gap-1.5 text-label font-semibold text-slate-500 dark:text-white/55 px-1 hover:text-slate-600 dark:hover:text-white transition-colors"
                                 >
                                     {t('targets.past_section')} · {past.length}
                                     <ChevronDownIcon className={`w-3 h-3 transition-transform ${showPast ? 'rotate-180' : ''}`} />

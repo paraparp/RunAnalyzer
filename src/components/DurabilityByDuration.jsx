@@ -33,7 +33,7 @@ export default function DurabilityByDuration({ activities }) {
 
   return (
     <Card className="shadow-sm border-slate-200 dark:border-white/10 rounded-2xl">
-      <Title className="text-slate-800 dark:text-white font-bold mb-1">{t('durability.title')}</Title>
+      <Title className="text-slate-800 dark:text-white font-semibold mb-1">{t('durability.title')}</Title>
       <Text className="text-slate-500 dark:text-white/55 text-sm mb-4">
         {t('durability.subtitle', { n: MIN_PER_CLASS })}
       </Text>
@@ -52,7 +52,7 @@ export default function DurabilityByDuration({ activities }) {
               <span className="text-right tabular-nums min-w-[7.5rem]">
                 {has ? (
                   <>
-                    <span className="font-bold" style={{ color }}>{fmt(c.median_pct)}%</span>
+                    <span className="font-semibold" style={{ color }}>{fmt(c.median_pct)}%</span>
                     <span className="text-xs text-slate-500 dark:text-white/55"> · {t('durability.n', { count: c.n })}</span>
                     {c.delta_pct != null && (
                       <span

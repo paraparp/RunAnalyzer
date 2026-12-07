@@ -28,9 +28,9 @@ const shortDate = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('es-ES
 
 function Tile({ label, value, unit, sub }) {
   return (
-    <div className="bg-white dark:bg-white/[0.03] rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm p-4 flex flex-col gap-1">
-      <span className="text-xs text-slate-500 dark:text-white/55 font-semibold tracking-wider uppercase">{label}</span>
-      <div className="text-2xl font-extrabold text-slate-800 dark:text-white tabular-nums">
+    <div className="card rounded-lg p-4 flex flex-col gap-1">
+      <span className="text-xs text-slate-500 dark:text-white/55 font-semibold">{label}</span>
+      <div className="text-2xl font-semibold text-slate-800 dark:text-white tabular-nums">
         {value}{unit && <span className="text-sm font-semibold text-slate-500 dark:text-white/55 ml-1">{unit}</span>}
       </div>
       {sub && <span className="text-xs text-slate-500 dark:text-white/55">{sub}</span>}
@@ -59,7 +59,7 @@ export default function WeightTrend({ activities, onOpenConnections }) {
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-2">
         <ScaleIcon className="w-5 h-5 text-slate-500 dark:text-white/55" />
-        <h2 className="text-lg font-bold text-slate-800 dark:text-white">Peso y composición</h2>
+        <h2 className="text-lg font-semibold text-slate-800 dark:text-white">Peso y composición</h2>
       </div>
       <div className="flex gap-1 bg-slate-100 dark:bg-white/[0.04] rounded-xl p-1">
         {RANGES.map((r) => (
@@ -127,7 +127,7 @@ export default function WeightTrend({ activities, onOpenConnections }) {
         />
       </div>
 
-      <div className="bg-white dark:bg-white/[0.03] rounded-3xl border border-slate-200 dark:border-white/10 shadow-sm p-5">
+      <div className="card rounded-lg p-5">
         <p className="text-xs text-slate-500 dark:text-white/55 mb-3">
           Puntos: cada pesada. Línea: media móvil de 7 días — el peso de un día suelto oscila
           ±1 kg por agua y glucógeno, la tendencia es lo que cuenta.
@@ -153,8 +153,8 @@ export default function WeightTrend({ activities, onOpenConnections }) {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-white/[0.03] rounded-3xl border border-slate-200 dark:border-white/10 shadow-sm p-5 space-y-3">
-        <h3 className="text-sm font-bold text-slate-800 dark:text-white">Peso y eficiencia aeróbica</h3>
+      <div className="card rounded-lg p-5 space-y-3">
+        <h3 className="text-sm font-semibold text-slate-800 dark:text-white">Peso y eficiencia aeróbica</h3>
         {corr.months.length < 4 ? (
           <p className="text-sm text-slate-500 dark:text-white/55">
             Hacen falta al menos 4 meses con pesadas y 3 rodajes comparables cada uno para cruzar

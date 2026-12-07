@@ -40,7 +40,7 @@ export function Scale({ value, min, max, bands, className = '' }) {
       </div>
       {has && (
         <div
-          className="absolute top-0 bottom-0 w-[3px] -translate-x-1/2 rounded-full bg-slate-900 ring-2 ring-white dark:bg-white dark:ring-[#07090d]"
+          className="absolute top-0 bottom-0 w-[3px] -translate-x-1/2 rounded-full bg-slate-900 ring-2 ring-white dark:bg-white dark:ring-[#141516]"
           style={{ left: `${tOf(value) * 100}%` }}
         />
       )}
@@ -49,7 +49,7 @@ export function Scale({ value, min, max, bands, className = '' }) {
 }
 
 // Anillo de progreso. `children` va centrado dentro.
-export function Ring({ value, max = 100, size = 120, stroke = 10, color, trackClass = 'text-slate-200 dark:text-slate-800', children }) {
+export function Ring({ value, max = 100, size = 120, stroke = 10, color, trackClass = 'text-[#e6e7ea] dark:text-[#23252a]', children }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const t = finite(value) ? clamp01(value / max) : 0;
@@ -76,7 +76,7 @@ export function RouteShape({ encoded, className = '' }) {
   try { pts = encoded ? polyline.decode(encoded) : []; } catch { pts = []; }
   if (pts.length < 2) {
     return (
-      <div className={`flex items-center justify-center rounded bg-slate-50 dark:bg-white/[0.06] text-xs text-slate-500 ${className}`}>
+      <div className={`flex items-center justify-center rounded-md bg-[#f4f5f8] dark:bg-[#0f1011] text-xs text-[#8a8f98] ${className}`}>
         Sin recorrido GPS
       </div>
     );
@@ -92,7 +92,7 @@ export function RouteShape({ encoded, className = '' }) {
   const d = P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
   const [sx, sy] = P[0], [ex, ey] = P[P.length - 1];
   return (
-    <svg viewBox={`0 0 ${S} ${S}`} className={`rounded bg-slate-50 dark:bg-white/[0.06] ${className}`} role="img" aria-label="Recorrido de la carrera">
+    <svg viewBox={`0 0 ${S} ${S}`} className={`rounded-md bg-[#f4f5f8] dark:bg-[#0f1011] ${className}`} role="img" aria-label="Recorrido de la carrera">
       <path d={d} fill="none" stroke={COLORS.signal} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
       <circle cx={sx} cy={sy} r="2.4" fill={COLORS.good} stroke="white" strokeWidth="0.8" />
       <circle cx={ex} cy={ey} r="2.4" fill={COLORS.ink} stroke="white" strokeWidth="0.8" />
@@ -123,18 +123,16 @@ export function WorkoutProfile({ segments }) {
 }
 
 // Enlace a la vista donde vive el detalle de un bloque.
-export function DetailLink({ onClick, children, dark = false }) {
+export function DetailLink({ onClick, children }) {
   if (!onClick) return null;
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`group shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold transition-all duration-200 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 cursor-pointer ${dark
-        ? 'rounded-full px-3 py-1.5 bg-white/10 text-white hover:bg-white hover:text-slate-900 transition-colors'
-        : 'rounded text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300'}`}
+      className={`group shrink-0 inline-flex items-center gap-0.5 h-6 -mr-1.5 px-1.5 rounded-md text-xs font-medium text-[#62666d] hover:text-[#1b1c1f] hover:bg-[#1b1c1f]/[0.05] dark:text-[#8a8f98] dark:hover:text-[#f7f8f8] dark:hover:bg-white/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/60 cursor-pointer`}
     >
       {children}
-      <ChevronRightIcon className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+      <ChevronRightIcon className="w-3 h-3 opacity-60 transition-transform group-hover:translate-x-0.5" />
     </button>
   );
 }
@@ -168,7 +166,7 @@ export function TrendChart({ values, min, max, color, refLine, className = '' })
       </svg>
       {last && (
         <span
-          className="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white dark:ring-[#07090d]"
+          className="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white dark:ring-[#141516]"
           style={{ left: `${(last[0] / n) * 100}%`, top: `${(y(last[1]) / H) * 100}%`, background: color }}
         />
       )}
@@ -179,17 +177,39 @@ export function TrendChart({ values, min, max, color, refLine, className = '' })
   );
 }
 
-// Panel plano: título, enlace al detalle y cuerpo. Sin sombra ni icono: la
-// jerarquía la pone la pista de arriba, no cada caja.
-export function Panel({ title, sub, link, className = '', children }) {
+// Panel estilo Linear: cabecera de 40px con título a 13px y una línea fina que
+// la separa del cuerpo. Sin sombra ni icono: la jerarquía la ponen los escalones
+// de superficie y los bordes, no el color.
+// `flat`: sin caja. Solo la cabecera en texto y el cuerpo tal cual, para cuando
+// el cuerpo ya son tarjetas (Linear no anida cajas dentro de cajas).
+export function Panel({ title, sub, link, flat = false, className = '', children }) {
+  if (flat) {
+    return (
+      <section className={`flex flex-col min-w-0 ${className}`}>
+        <SectionHeader title={title} sub={sub} link={link} />
+        {children}
+      </section>
+    );
+  }
   return (
-    <section className={`flex flex-col min-w-0 rounded border border-slate-200 bg-white dark:border-white/10 dark:bg-white/[0.03] ${className}`}>
-      <header className="flex items-baseline gap-2 px-4 pt-3 pb-2">
-        <h3 className="text-[15px] font-bold text-slate-900 dark:text-white dark:font-black dark:tracking-tight">{title}</h3>
-        {sub && <span className="hidden sm:inline text-xs text-slate-500 dark:text-white/45 truncate">{sub}</span>}
+    <section className={`card flex flex-col min-w-0 rounded-lg ${className}`}>
+      <header className="flex items-center gap-2 h-10 px-4 border-b border-[#eef0f2] dark:border-[#1f2023]">
+        <h3 className="text-[13px] font-medium text-[#1b1c1f] dark:text-[#f7f8f8]">{title}</h3>
+        {sub && <span className="hidden sm:inline text-xs text-[#8a8f98] truncate">{sub}</span>}
         {link && <span className="ml-auto">{link}</span>}
       </header>
-      <div className="flex-1 flex flex-col px-4 pb-4 min-w-0">{children}</div>
+      <div className="flex-1 flex flex-col px-4 pt-3 pb-4 min-w-0">{children}</div>
     </section>
+  );
+}
+
+// Cabecera de sección sin caja: título a 13px, subtítulo apagado y enlace a la derecha.
+export function SectionHeader({ title, sub, link }) {
+  return (
+    <header className="flex items-center gap-2 h-7 mb-2 px-0.5">
+      <h3 className="text-[13px] font-medium text-[#1b1c1f] dark:text-[#f7f8f8]">{title}</h3>
+      {sub && <span className="hidden sm:inline text-xs text-[#8a8f98] truncate">{sub}</span>}
+      {link && <span className="ml-auto">{link}</span>}
+    </header>
   );
 }
