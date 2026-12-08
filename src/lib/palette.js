@@ -2,7 +2,7 @@
 // no puede usar clases de Tailwind (Recharts, Leaflet, SVG, estilos en línea).
 // Los nombres siguen los tokens de DESIGN.md; las zonas viven en zoneColors.js.
 
-import { BRAND } from './brand';
+import { BRAND } from './brand.js';
 
 export const COLORS = {
   // Tinta y superficies: variables CSS que cambian con el tema (src/index.css).

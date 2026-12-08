@@ -559,7 +559,7 @@ const Dashboard = ({ user, handleLogout }) => {
       <>
         {/* Espacio de trabajo: logo y nombre, como el selector de workspace de Linear */}
         <div className="h-12 px-3 flex items-center gap-2 shrink-0">
-          <Logo className="w-5 h-5 rounded-[5px]" />
+          <Logo className="w-5 h-5" />
           <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#1b1c1f] dark:text-[#f7f8f8]">RunAnalyzer</span>
         </div>
 

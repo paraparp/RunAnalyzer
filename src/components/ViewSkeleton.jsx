@@ -38,7 +38,7 @@ export function AppSplash({ label }) {
   return (
     <div role="status" aria-live="polite" className="splash-in min-h-screen flex items-center justify-center bg-bg">
       <div className="flex flex-col items-center">
-        <Logo className="w-11 h-11 rounded-lg shadow-sm" />
+        <Logo className="w-11 h-11" />
         <div className="mt-6 h-[3px] w-40 overflow-hidden rounded-full bg-slate-900/[0.08] dark:bg-white/[0.08]">
           <div className="splash-bar h-full w-2/5 rounded-full bg-accent" />
         </div>

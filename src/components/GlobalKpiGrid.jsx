@@ -67,6 +67,20 @@ export default function GlobalKpiGrid({ activities }) {
     });
     const trend30 = distPrev30 > 0 ? Math.round(((distLast30 - distPrev30) / distPrev30) * 100) : null;
 
+    // Número de Eddington (running): el mayor E tal que hay E días con ≥E km.
+    // Se agrupa por día local, así dobles sesiones suman como un solo día.
+    const dayKm = new Map();
+    runs.forEach(r => {
+      if (!r.start_date) return;
+      const key = (r.start_date_local || r.start_date).slice(0, 10);
+      dayKm.set(key, (dayKm.get(key) || 0) + (r.distance || 0) / 1000);
+    });
+    const kms = [...dayKm.values()].sort((a, b) => b - a);
+    let eddington = 0;
+    while (eddington < kms.length && kms[eddington] >= eddington + 1) eddington++;
+    const next = eddington + 1;
+    const eddingtonToNext = next - kms.filter(k => k >= next).length;
+
     const totalHours = time > 0 ? time / 3600 : null;
     // Semanas REALES con actividad, no una estimación por número de sesiones.
     const weeklyHours = totalHours != null && weeks.size > 0 ? totalHours / weeks.size : null;
@@ -83,13 +97,15 @@ export default function GlobalKpiGrid({ activities }) {
       gapGainSec,
       elevationM: elev > 0 ? elev : null,
       everestEquiv: elev > 0 ? elev / EVEREST_M : null,
+      eddington: kms.length ? eddington : null,
+      eddingtonToNext,
     };
   }, [runs]);
 
   if (!runs.length) return null;
 
   return (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
         {/* Card 1: Distancia */}
         <div className="card rounded-lg flex flex-col justify-between p-4">
           <div className="flex items-center justify-between gap-1">
@@ -207,6 +223,26 @@ export default function GlobalKpiGrid({ activities }) {
             </div>
             <div className="mt-1 text-xs font-medium text-slate-500 dark:text-white/55">
               {fmtNum(globalKpis.everestEquiv)}x Everest Equiv.
+            </div>
+          </div>
+        </div>
+
+        {/* Card 7: Número de Eddington */}
+        <div className="card rounded-lg flex flex-col justify-between p-4" title="Mayor E tal que has corrido al menos E km en E días distintos">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-xs font-medium text-slate-500 dark:text-white/45">Eddington</span>
+          </div>
+          <div className="mt-2">
+            <div className="flex items-baseline gap-1">
+              <span className="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">
+                {globalKpis.eddington ?? DASH}
+              </span>
+              <span className="text-xs text-slate-500 dark:text-white/55 font-semibold">km</span>
+            </div>
+            <div className="mt-1 text-xs font-medium text-slate-500 dark:text-white/55">
+              {globalKpis.eddington != null
+                ? `Faltan ${globalKpis.eddingtonToNext} días de ≥${globalKpis.eddington + 1} km`
+                : 'Sin días registrados'}
             </div>
           </div>
         </div>

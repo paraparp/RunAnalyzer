@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
       // (ver src/components/PWAPrompts.jsx); así no se pierde un chat o un formulario a medias.
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['logo.png', 'apple-touch-icon-180x180.png'],
+      includeAssets: ['logo.svg', 'logo.png', 'apple-touch-icon-180x180.png'],
       manifest: {
         id: '/',
         name: 'RunAnalyzer — AI Running Analytics',

@@ -372,9 +372,9 @@ export default function GearTracker({ activities, stravaData, setStravaData }) {
 
                     {/* Shoe Info */}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-3 mb-1">
-                        <h4 className="font-semibold text-slate-900 dark:text-white truncate tracking-tight">{gear.name}</h4>
-                        <div className={`px-2 py-0.5 rounded-lg text-xs font-medium ${bgColor} ${textColor} border ${borderColor}`}>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
+                        <h4 className="font-semibold text-slate-900 dark:text-white min-w-0 max-w-full truncate">{gear.name}</h4>
+                        <div className={`shrink-0 whitespace-nowrap px-2 py-0.5 rounded-md text-xs font-medium ${bgColor} ${textColor} border ${borderColor}`}>
                           {statusText}
                         </div>
                       </div>

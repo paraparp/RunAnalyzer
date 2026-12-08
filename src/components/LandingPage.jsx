@@ -173,7 +173,7 @@ const LandingPage = () => {
             >
                 <div className="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
                     <div className="flex items-center gap-3">
-                        <Logo className="w-8 h-8 rounded-sm ring-1 ring-white/20" />
+                        <Logo tone="light" className="w-7 h-7" />
                         <span className="font-semibold text-lg tracking-tighter">RunAnalyzer</span>
                         <span className="px-2 py-0.5 rounded-sm bg-teal-300/10 ring-1 ring-teal-300/30 text-teal-200 text-[10px] font-semibold">
                             Beta
@@ -579,7 +579,7 @@ const LandingPage = () => {
             <footer className="border-t border-white/10 py-10">
                 <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="flex items-center gap-3">
-                        <Logo className="w-8 h-8 rounded-sm" />
+                        <Logo tone="light" className="w-7 h-7" />
                         <span className="font-semibold tracking-tighter">RunAnalyzer</span>
                         <span className="text-white/40 text-sm hidden sm:inline">· {tx(lang, 'AI-powered running analytics', 'Analítica de running con IA')}</span>
                     </div>
