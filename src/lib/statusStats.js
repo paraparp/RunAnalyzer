@@ -14,8 +14,7 @@
 import { weekStartKey } from './isoWeek';
 import { dayKey, activityDayKey } from './trainingLoad';
 import { formatPaceFromSpeed, formatDurationHm } from './timeFormat';
-import { efficiencyFactorRun } from './efficiencyFactor';
-import { detectMaxHR } from './hrZones';
+import { efOf } from './efficiencyModel';
 
 export const RUNNING_TYPES = ['Run', 'TrailRun', 'VirtualRun'];
 
@@ -133,9 +132,9 @@ export function computeStats(activities, pmc, { now: nowInput = Date.now() } = {
   // Reciente = mediana de las últimas 4 semanas; récord = el mejor MES (mediana
   // de un mes con al menos 3 sesiones comparables), que es estable frente a un
   // día suelto con viento a favor.
-  const maxObservedHr = detectMaxHR(runActivities).value;
+  // Normalizada por desnivel y velocidad con el modelo del histórico (efficiencyModel).
   const efRuns = runActivities
-    .map((a) => ({ a, ef: efficiencyFactorRun(a, { maxObservedHr, gapAdjust: true }) }))
+    .map((a) => ({ a, ef: efOf(a, activities) }))
     .filter((x) => x.ef != null);
   const medianOf = (arr) => {
     if (!arr.length) return null;

@@ -19,6 +19,7 @@ import polyline from '@mapbox/polyline';
 import { groupRoutes } from './routeSimilarity.js';
 import { activityGapSpeed } from './streamGap.js';
 import { efficiencyMPerBeat, efHrBand } from './efficiencyFactor.js';
+import { efOf } from './efficiencyModel.js';
 import { activityDayKey } from './trainingLoad.js';
 
 const START_CELL_DEG = 0.01; // ~1,1 km en latitud
@@ -56,10 +57,13 @@ function commonName(acts) {
 }
 
 /** Una salida del recorrido con sus medidas comparables. */
-function sessionRow(a, band) {
+function sessionRow(a, band, history) {
   const gap = activityGapSpeed(a);
   const hr = a.average_heartrate || null;
-  const aerobic = !!hr && hr >= band.lo && hr <= band.hi;
+  // Eficiencia normalizada (desnivel + velocidad, efficiencyModel). `aerobic` ahora
+  // significa "comparable": continua, no carrera y a un ritmo que el modelo cubre.
+  const efNorm = efOf(a, history);
+  const aerobic = efNorm != null;
   return {
     id: a.id,
     name: a.name,
@@ -69,7 +73,7 @@ function sessionRow(a, band) {
     speed_ms: a.moving_time ? a.distance / a.moving_time : null,
     gap_ms: gap || null,
     hr,
-    ef: gap && hr ? efficiencyMPerBeat(gap, hr) : null,
+    ef: efNorm ?? (gap && hr ? efficiencyMPerBeat(gap, hr) : null),
     aerobic,
     elevation_m: a.total_elevation_gain ?? null,
   };
@@ -102,7 +106,7 @@ export function repeatedRoutes(activities, { minRuns = 3, maxObservedHr } = {}) 
       if (g.size < minRuns) continue;
       const members = g.memberIds.map((id) => byId.get(id));
       const acts = members.map((m) => m.activity);
-      const sessions = acts.map((a) => sessionRow(a, band)).sort((a, b) => a.date.localeCompare(b.date));
+      const sessions = acts.map((a) => sessionRow(a, band, activities)).sort((a, b) => a.date.localeCompare(b.date));
 
       const withGap = sessions.filter((s) => s.gap_ms);
       const best = withGap.reduce((b, s) => (!b || s.gap_ms > b.gap_ms ? s : b), null);

@@ -747,7 +747,7 @@ export default function SessionView({
       gap: sessionGap(activity),
       zones: sessionZones(activity, bounds),
       decoupling: sessionDecoupling(activity),
-      efficiency: sessionEfficiency(activity, { maxObservedHr: hrmax }),
+      efficiency: sessionEfficiency(activity, { maxObservedHr: hrmax, history: activities }),
       weather: sessionWeather(garmin, activity, { hrMax: hrmax }),
       similar: isRace(activity) ? null : findSimilarSessions(activity, activities, {
         distanceTolPct: 10,
@@ -811,21 +811,22 @@ export default function SessionView({
   ].filter(Boolean);
 
   const insights = [
-    efficiency.whole != null && {
+    (efficiency.normalized ?? efficiency.whole) != null && {
       key: 'ef',
       Icon: efNeutral ? ScaleIcon : efDelta > 0 ? ArrowTrendingUpIcon : ArrowTrendingDownIcon,
       tone: efNeutral ? NEUTRAL_PILL : efDelta > 0 ? 'bg-emerald-50 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-400/10 text-rose-700 dark:text-rose-300',
       valueTone: efNeutral ? 'text-slate-900 dark:text-white' : efDelta > 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300',
       label: t('session.efficiency_title'),
       big: true,
-      value: efficiency.whole.toFixed(2),
+      value: (efficiency.normalized ?? efficiency.whole).toFixed(2),
       unit: t('session.u_ef'),
       sub: efDelta != null
         ? `${signed(efDelta)}% ${t('session.insight_vs_similar', { rank: similar.rank, total: similar.n + 1 })}`
         : t('session.ef_hint_short', 'metros por latido: más es mejor'),
       extra: [
         efDelta != null && efNeutral && t('session.ef_neutral'),
-        efficiency.aerobic != null && `${t('session.ef_aerobic_short')} ${efficiency.aerobic.toFixed(2)}`,
+        efficiency.normalized == null && t('session.ef_not_comparable', 'sin normalizar: series o ritmo fuera de rango'),
+        efficiency.normalized != null && efficiency.whole != null && `${t('session.ef_raw_short', 'bruta')} ${efficiency.whole.toFixed(2)}`,
         efDelta != null && similar?.median_ef && `${t('session.median_short')} ${similar.median_ef.toFixed(2)}`,
       ].filter(Boolean).join(' · ') || null,
       title: efDelta == null ? t('session.ef_aerobic_hint') : undefined,

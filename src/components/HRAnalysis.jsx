@@ -2,7 +2,8 @@ import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { formatPaceFromSpeed, formatPaceFromMinPerKm } from '../lib/timeFormat';
 import useHrParams from '../hooks/useHrParams';
-import { efficiencyMPerBeat, toBeatsPerKm } from '../lib/efficiencyFactor';
+import { toBeatsPerKm } from '../lib/efficiencyFactor';
+import { efOf } from '../lib/efficiencyModel';
 import { activityGapSpeed } from '../lib/streamGap';
 import { activityDayKey } from '../lib/trainingLoad';
 import { daysAgoISO, activityWithinMonths } from '../lib/criticalSpeed';
@@ -185,6 +186,8 @@ export default function HRAnalysis({ activities }) {
                     suffer_score: a.suffer_score || 0,
                     splits: a.splits_metric || null,
                     elevPerKm: km > 0 ? elev / km : 0, // m D+ per km
+                    // Eficiencia normalizada por desnivel y velocidad (modelo de TODO el histórico).
+                    efNorm: efOf(a, activities),
                 };
             })
             .sort((a, b) => a.timestamp - b.timestamp);
@@ -224,12 +227,12 @@ export default function HRAnalysis({ activities }) {
         // Antes había aquí tres expresiones distintas, una de ellas invertida
         // respecto al EF de TrainingPeaks, y ninguna comparable con la del
         // resumen vital. La definición vive en src/lib/efficiencyFactor.js.
+        // Desde efficiencyModel: GAP (desnivel) y llevada al ritmo de referencia del
+        // atleta (velocidad). Ya no hace falta filtrar por llano ni por ritmo: series,
+        // carreras y ritmos fuera de rango salen null y no entran.
         const efficiencyData = withHR
-            .filter(r => r.elevPerKm < 25 && r.km >= 3.5 && r.gapMinKm > 0 && r.gapMinKm < 7)
-            .map(r => {
-                const ef = efficiencyMPerBeat(r.gapSpeed || r.speedMs, r.avgHr);
-                return { ...r, ef: +ef.toFixed(2), hre: toBeatsPerKm(ef) };
-            });
+            .filter(r => r.efNorm != null)
+            .map(r => ({ ...r, ef: +r.efNorm.toFixed(2), hre: toBeatsPerKm(r.efNorm) }));
 
         // Pace at 150 BPM (before km 7, on flat terrain)
         // Helps track aerobic fitness over long runs without cardiac drift
@@ -326,7 +329,7 @@ export default function HRAnalysis({ activities }) {
                 recentCount: recentBase.length
             },
         };
-    }, [filteredActivities, hrrest, i18n.language]);
+    }, [activities, filteredActivities, hrrest, i18n.language]);
 
     if (!processedData) {
         return (
@@ -762,9 +765,9 @@ export default function HRAnalysis({ activities }) {
 
                     <div className="bg-teal-50 dark:bg-teal-400/10 border border-teal-200 dark:border-teal-300/25 rounded-xl p-4 text-sm leading-relaxed text-blue-950/80">
                         {effMetric === "hre" ? (
-                            <><strong className="text-cyan-600 dark:text-cyan-300">HRE (Heart Rate Efficiency):</strong> Mide cuántos latidos necesita tu corazón para recorrer 1 km (<code className="text-xs bg-white/60 dark:bg-[#0f1011]/95 px-1 rounded">FC × ritmo GAP</code>). Respaldado por estudios en <em>ResearchGate</em> y <em>arXiv</em>. Un valor <strong>decreciente</strong> indica mejora cardiovascular. Valores típicos: 600-900 lat/km (élite ~550-650).</>
+                            <><strong className="text-cyan-600 dark:text-cyan-300">HRE (Heart Rate Efficiency):</strong> Mide cuántos latidos necesita tu corazón para recorrer 1 km, llevando cada sesión a tu ritmo de referencia en llano (<code className="text-xs bg-white/60 dark:bg-[#0f1011]/95 px-1 rounded">FC − pendiente·(GAP − GAP ref)</code>, con la pendiente FC~ritmo estimada sobre todo tu histórico). Así un rodaje lento y un tempo se comparan en igualdad. Respaldado por estudios en <em>ResearchGate</em> y <em>arXiv</em>. Un valor <strong>decreciente</strong> indica mejora cardiovascular. Valores típicos: 600-900 lat/km (élite ~550-650).</>
                         ) : (
-                            <><strong className="text-teal-700 dark:text-teal-300">EF (Efficiency Factor):</strong> Los metros que recorres por cada latido (<code className="text-xs bg-white/60 dark:bg-[#0f1011]/95 px-1 rounded">velocidad GAP × 60 / FC</code>), la convención de TrainingPeaks y la misma cifra que verás en el resumen vital. Un EF <strong>creciente</strong> indica que tu corazón es más eficiente. Si baja, puede indicar fatiga, calor, deshidratación o pérdida de forma. Es el recíproco exacto del HRE: 1.000 / EF = latidos por km.</>
+                            <><strong className="text-teal-700 dark:text-teal-300">EF (Efficiency Factor):</strong> Los metros que recorrerías por cada latido a tu ritmo de referencia en llano (<code className="text-xs bg-white/60 dark:bg-[#0f1011]/95 px-1 rounded">GAP ref × 60 / FC ajustada</code>): corregido por desnivel y por velocidad, la convención de TrainingPeaks y la misma cifra que verás en el resumen vital. Un EF <strong>creciente</strong> indica que tu corazón es más eficiente. Si baja, puede indicar fatiga, calor, deshidratación o pérdida de forma. Es el recíproco exacto del HRE: 1.000 / EF = latidos por km.</>
                         )}
                     </div>
 

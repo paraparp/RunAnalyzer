@@ -15,7 +15,7 @@
 // ============================================================================
 
 import { formZone, acwrZone, rampLevel } from './statusStats.js';
-import { efficiencyFactorRun } from './efficiencyFactor.js';
+import { efOf } from './efficiencyModel.js';
 import { activityWithinMonths, buildMeanMaxCurve, fitCriticalSpeed, monthsAgoISO } from './criticalSpeed.js';
 import { decouplingPct, decouplingLevel } from './decoupling.js';
 import { zoneMix, polarizedGroups, polarizationStatus } from './zoneMix.js';
@@ -78,10 +78,10 @@ export function loadVerdict(current) {
  * @param {Array}  runs    carreras (todo el histórico: la curva anterior lo necesita)
  * @param {object} opts
  * @param {number|null} opts.months  meses del período (null = todo el histórico)
- * @param {number} opts.hrmax
+ * @param {number} [opts.hrmax]  ya no se usa: la eficiencia sale del modelo del histórico
  * @param {Array}  opts.bounds       cortes de Karvonen (null = sin línea de 80/20)
  */
-export function engineVerdict(runs, { months, hrmax, bounds } = {}) {
+export function engineVerdict(runs, { months, bounds } = {}) {
   if (!Array.isArray(runs) || !runs.length) return [];
   const inScope = runs.filter(activityWithinMonths(months));
   const items = [];
@@ -89,7 +89,7 @@ export function engineVerdict(runs, { months, hrmax, bounds } = {}) {
   // Eficiencia aeróbica: mediana de la mitad reciente frente a la antigua. Con
   // menos de 6 sesiones comparables no hay tendencia que contar.
   const efs = inScope
-    .map((a) => ({ t: new Date(a.start_date).getTime(), ef: efficiencyFactorRun(a, { maxObservedHr: hrmax, gapAdjust: true }) }))
+    .map((a) => ({ t: new Date(a.start_date).getTime(), ef: efOf(a, runs) }))
     .filter((x) => x.ef != null)
     .sort((a, b) => a.t - b.t);
   if (efs.length >= 6) {

@@ -88,11 +88,12 @@ describe('computeStats', () => {
     expect(s.activeLast7).toBe(3);
   });
 
-  it('la eficiencia es el EF compartido (m/latido) e ignora cortas y sin FC', () => {
+  it('la eficiencia es la normalizada (m/latido a ritmo de referencia) e ignora cortas y sin FC', () => {
     const conFC = [run(2, { km: 10, speed: 3, hr: 150 })];
     const sinFC = [run(2, { km: 10, speed: 3 })];
     const corta = [run(2, { km: 1.5, speed: 3, hr: 150 })];
-    expect(computeStats(conFC, pmcFor(conFC), { now: NOW }).efRecent).toBeCloseTo((3 * 60) / 150, 5);
+    // Ref = 3 m/s redondeado a 5 s/km (335 s/km): casi el cociente crudo 3·60/150.
+    expect(computeStats(conFC, pmcFor(conFC), { now: NOW }).efRecent).toBeCloseTo((3 * 60) / 150, 2);
     expect(computeStats(sinFC, pmcFor(sinFC), { now: NOW }).efRecent).toBeNull();
     expect(computeStats(corta, pmcFor(corta), { now: NOW }).efRecent).toBeNull();
   });

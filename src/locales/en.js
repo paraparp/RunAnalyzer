@@ -714,6 +714,8 @@ export default {
       hr_title: "Heart rate",
       insight_vs_similar: "vs median · #{{rank}} of {{total}} (1 = most efficient)",
       ef_aerobic_short: "aerobic",
+      ef_raw_short: "raw",
+      ef_not_comparable: "not normalized: intervals or pace out of range",
       median_short: "median",
       durability_short: "Durability",
       layer_satellite: "Satellite",

@@ -66,7 +66,7 @@ function RouteDetail({ route, onOpenActivity }) {
                   domain={['auto', 'auto']} tickFormatter={paceTick} />
                 <Tooltip
                   labelFormatter={(ts) => new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}
-                  formatter={(v, name) => (name === 'gapPace' ? [`${paceTick(v)}/km`, 'GAP'] : [`${Number(v).toFixed(2)} m/lat`, name === 'efAerobic' ? 'EF (aeróbica)' : 'EF (otra intensidad)'])}
+                  formatter={(v, name) => (name === 'gapPace' ? [`${paceTick(v)}/km`, 'GAP'] : [`${Number(v).toFixed(2)} m/lat`, name === 'efAerobic' ? 'EF (normalizada)' : 'EF (bruta)'])}
                 />
                 <Line yAxisId="pace" dataKey="gapPace" stroke={COLORS.inkFaint} strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} connectNulls />
                 <Scatter yAxisId="ef" dataKey="efAerobic" fill={COLORS.signal} isAnimationActive={false} />
@@ -75,8 +75,8 @@ function RouteDetail({ route, onOpenActivity }) {
             </ResponsiveContainer>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-white/55 mt-2">
-            Puntos azules: eficiencia (m/latido sobre GAP) en salidas aeróbicas, las que cuentan para la tendencia.
-            Grises: otras intensidades. Línea: ritmo GAP (eje derecho).
+            Puntos azules: eficiencia normalizada (m/latido ajustada por desnivel y velocidad), las que cuentan para la tendencia.
+            Grises: series, carreras o ritmos fuera de rango (eficiencia bruta). Línea: ritmo GAP (eje derecho).
           </p>
         </div>
         <RouteMiniMap positions={route.positions} />

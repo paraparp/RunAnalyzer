@@ -714,6 +714,8 @@ export default {
       hr_title: "Frecuencia cardíaca",
       insight_vs_similar: "vs mediana · {{rank}}.ª de {{total}} (1.ª = la más eficiente)",
       ef_aerobic_short: "aeróbico",
+      ef_raw_short: "bruta",
+      ef_not_comparable: "sin normalizar: series o ritmo fuera de rango",
       median_short: "mediana",
       durability_short: "Durabilidad",
       layer_satellite: "Satélite",

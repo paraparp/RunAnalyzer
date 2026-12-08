@@ -16,6 +16,7 @@
 
 import { computeSplitDecoupling, decouplingLevel } from './decoupling.js';
 import { efficiencyFactorRun, efficiencyMPerBeat } from './efficiencyFactor.js';
+import { efOf } from './efficiencyModel.js';
 import { activityGapSpeed, hasStreamGap } from './streamGap.js';
 import { sessionHeat } from './weather.js';
 import { zoneMix, hasSegmentHR, polarizedGroups } from './zoneMix.js';
@@ -63,12 +64,14 @@ export function sessionDecoupling(activity) {
  * Eficiencia de la sesión en m/latido (más = mejor).
  *   whole — la sesión entera (velocidad media / FC media): es la que se compara con
  *           las sesiones equivalentes, con la convención del MCP.
- *   aerobic — el EF "de verdad" de la pestaña Eficiencia: solo los km aeróbicos y
- *           llanos (ajustado por GAP), o null si la sesión no es comparable.
+ *   aerobic — solo los km aeróbicos y llanos (ajustado por GAP), o null.
+ *   normalized — LA eficiencia de la app (efficiencyModel): ajustada por desnivel y
+ *           velocidad con el modelo del histórico `history`. null en series/carreras.
  */
-export function sessionEfficiency(activity, { maxObservedHr } = {}) {
+export function sessionEfficiency(activity, { maxObservedHr, history = null } = {}) {
   const t = movingTime(activity);
   return {
+    normalized: history ? efOf(activity, history) : null,
     whole: t > 0 ? efficiencyMPerBeat(activity.distance / t, activity.average_heartrate) : null,
     aerobic: efficiencyFactorRun(activity, { maxObservedHr, gapAdjust: true }),
   };
@@ -130,10 +133,10 @@ export function findSimilarSessions(activity, all, {
     ? elevTolPerKm
     : (refElevPerKm != null ? Math.max(6, refElevPerKm * 0.3) : null);
 
-  const effOf = (a) => {
-    const t = movingTime(a);
-    return t > 0 ? efficiencyMPerBeat(a.distance / t, a.average_heartrate) : null;
-  };
+  // Eficiencia normalizada (desnivel + velocidad) con el modelo de todo el histórico:
+  // el grupo ya se parece en ritmo y desnivel, pero ±10 % de ritmo basta para mover
+  // el cociente crudo un 3-4 % y decidir el ranking.
+  const effOf = (a) => efOf(a, all);
 
   const matched = all
     .filter((a) => a.id !== activity.id && isRunning(a) && !isRace(a))

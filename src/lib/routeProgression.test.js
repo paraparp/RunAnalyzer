@@ -46,10 +46,11 @@ describe('repeatedRoutes', () => {
     expect(describeTrend(routes[0])).toMatch(/más eficiente/);
   });
 
-  it('las salidas fuera de la banda aeróbica no cuentan para la tendencia', () => {
-    const hard = repeatedRoutes([
-      run(1, '2026-01-01', { hr: 185 }), run(2, '2026-02-01', { hr: 186 }), run(3, '2026-03-01', { hr: 184 }),
-    ], { maxObservedHr: 190 });
+  it('las competiciones no cuentan para la tendencia', () => {
+    // La eficiencia normalizada ya no filtra por FC (eso borraría la mejora a FC
+    // dada); lo que sale es lo que la recta FC~ritmo no cubre, como una carrera.
+    const race = (id, d) => ({ ...run(id, d, { hr: 185 }), workout_type: 1 });
+    const hard = repeatedRoutes([race(1, '2026-01-01'), race(2, '2026-02-01'), race(3, '2026-03-01')], { maxObservedHr: 190 });
     expect(hard[0].comparable).toBe(0);
     expect(hard[0].ef_trend_pct_per_90d).toBeNull();
     expect(describeTrend(hard[0])).toMatch(/Hacen falta/);

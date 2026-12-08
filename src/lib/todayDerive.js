@@ -10,7 +10,7 @@ import { computeReadiness, pickSleep, garminSignals } from './athleteContext.js'
 import { classifyHR } from './hrZones.js';
 import { zoneMix, polarizedGroups, polarizationStatus } from './zoneMix.js';
 import { formatPaceFromSpeed, formatPaceFromSecPerKm } from './timeFormat.js';
-import { efficiencyMPerBeat } from './efficiencyFactor.js';
+import { efOf } from './efficiencyModel.js';
 import { weekStartKey } from './isoWeek.js';
 import { toISODate } from './planSchedule.js';
 import { daysUntil } from './timeFormat.js';
@@ -312,7 +312,7 @@ export function recentRunsFrom(runs, bounds, lang) {
 }
 
 /** La última carrera, con sus parciales por km si están enriquecidos. */
-export function lastRunFrom(r, bounds) {
+export function lastRunFrom(r, bounds, history = null) {
   if (!r) return null;
   const hr = r.average_heartrate ? Math.round(r.average_heartrate) : null;
   const cad = spm(r.average_cadence);
@@ -334,8 +334,8 @@ export function lastRunFrom(r, bounds) {
     zoneIdx: hr != null && bounds ? classifyHR(hr, bounds) : -1,
     cadence: cad ? Math.round(cad) : null,
     elev: r.total_elevation_gain != null ? Math.round(r.total_elevation_gain) : null,
-    // Eficiencia de la sesión entera (m/latido): misma fórmula que `sessionEfficiency.whole`.
-    ef: efficiencyMPerBeat(r.average_speed, r.average_heartrate),
+    // Eficiencia normalizada por desnivel y velocidad (efficiencyModel): null en series.
+    ef: history ? efOf(r, history) : null,
     polyline: r.map?.summary_polyline ?? null,
     splits,
   };

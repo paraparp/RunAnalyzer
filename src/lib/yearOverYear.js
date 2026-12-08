@@ -14,7 +14,7 @@
 import { format, subDays, subYears } from 'date-fns';
 import { activityDayKey } from './trainingLoad.js';
 import { classifyHR } from './hrZones.js';
-import { efficiencyMPerBeat } from './efficiencyFactor.js';
+import { efOf } from './efficiencyModel.js';
 
 const RUN_TYPES = ['Run', 'TrailRun', 'VirtualRun'];
 const isRun = (a) => RUN_TYPES.includes(a?.sport_type) || RUN_TYPES.includes(a?.type);
@@ -40,7 +40,8 @@ export function windowStats(runs, pmcByDate, fromISO, toISO, weeks, bounds = nul
   // Suaves: FC media en Z1-Z2 si hay zonas; sin zonas, todas las que traen FC.
   const easy = inWin.filter((a) => a.average_heartrate && a.average_speed > 0
     && (!bounds || classifyHR(a.average_heartrate, bounds) <= 1));
-  const ef = median(easy.map((a) => efficiencyMPerBeat(a.average_speed, a.average_heartrate)).filter(Boolean));
+  // Eficiencia normalizada (desnivel + velocidad): vale para cualquier sesión continua, no solo las suaves.
+  const ef = median(inWin.map((a) => efOf(a, runs)).filter((v) => v != null));
   const easyPace = median(easy.map((a) => 1000 / a.average_speed));
   // CTL del último día de la ventana que tenga dato (el PMC puede no llegar a hoy).
   let ctl = null;

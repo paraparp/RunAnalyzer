@@ -94,12 +94,15 @@ describe('findSimilarSessions', () => {
   });
 
   it('sitúa la eficiencia de la sesión frente a la mediana del grupo', () => {
-    // Misma FC; la referencia va más rápida → más metros por latido.
+    // Misma FC; la referencia va más rápida → más eficiente. Pero normalizada a
+    // ritmo común la ventaja es MENOR que la del cociente crudo: la FC tiene
+    // intercepto, así que el cociente crudo infla las sesiones rápidas.
     const ref = run(1, { paceMin: 4.5 });
     const all = [ref, run(2), run(3), run(4)];
     const res = findSimilarSessions(ref, all);
     expect(res.rank).toBe(1);
-    expect(res.ef_delta_pct).toBeCloseTo((5 / 4.5 - 1) * 100, 5);
+    expect(res.ef_delta_pct).toBeGreaterThan(0);
+    expect(res.ef_delta_pct).toBeLessThan((5 / 4.5 - 1) * 100);
   });
 
   it('sin FC en la referencia compara igualmente', () => {

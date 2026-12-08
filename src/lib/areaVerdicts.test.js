@@ -45,9 +45,15 @@ describe('engineVerdict', () => {
   it('detecta la mejora de eficiencia y la deriva mediana', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 8, 26));
-    // Mismo pulso, cada vez más rápido: la eficiencia sube.
-    const runs = Array.from({ length: 8 }, (_, i) =>
-      run(i, `2026-0${3 + Math.floor(i / 2)}-1${i % 2}`, { paceMin: 5.4 - i * 0.08, hr: 145, hr2: 150 }));
+    // Cada mes un rodaje suave y uno más vivo (la FC sigue al ritmo, ~35 ppm por
+    // m/s, lo que identifica la pendiente) y, mes a mes, 2 ppm menos al mismo
+    // ritmo: la eficiencia sube. Sin variación de ritmo DENTRO de cada mes no se
+    // puede separar mejora de forma de pendiente, y el test no probaría nada.
+    const runs = Array.from({ length: 8 }, (_, i) => {
+      const paceMin = i % 2 ? 4.9 : 5.5;
+      const hr = Math.round(40 + 35 * (1000 / (paceMin * 60)) - 2 * i);
+      return run(i, `2026-0${3 + Math.floor(i / 2)}-1${i % 2}`, { paceMin, hr, hr2: hr + 5 });
+    });
     const v = byId(engineVerdict(runs, { months: 12, hrmax: 190 }));
     expect(v.efficiency.key).toBe('area_verdict.engine.ef_up');
     expect(v.efficiency.tone).toBe('good');

@@ -41,7 +41,7 @@ describe('yearOverYear', () => {
   const at = (y, m, d, km, hr, speed = 3) => ({
     id: `${y}${m}${d}`, type: 'Run', start_date_local: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T08:00:00`,
     start_date: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}T07:00:00Z`,
-    distance: km * 1000, average_heartrate: hr, average_speed: speed,
+    distance: km * 1000, moving_time: (km * 1000) / speed, average_heartrate: hr, average_speed: speed,
   });
   const acts = [
     at(2026, 2, 10, 10, 140, 3.1), at(2026, 2, 15, 18, 145, 3.0),   // ahora

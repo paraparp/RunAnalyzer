@@ -7,7 +7,6 @@ import useWeightHistory from '../hooks/useWeightHistory';
 import {
   withRollingAverage, changeOver, monthlyWeightVsEfficiency, describeCorrelation,
 } from '../lib/weightTrend';
-import useHrParams from '../hooks/useHrParams';
 import { COLORS, AXIS_TICK } from '../lib/palette';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -40,7 +39,6 @@ function Tile({ label, value, unit, sub }) {
 
 export default function WeightTrend({ activities, onOpenConnections }) {
   const [days, setDays] = useState(365);
-  const { hrmax } = useHrParams(activities);
 
   // Cacheado por rango: volver a un rango ya visto no repite la llamada a Garmin.
   const { weights: fetched, error, isPending } = useWeightHistory(days);
@@ -48,8 +46,8 @@ export default function WeightTrend({ activities, onOpenConnections }) {
 
   const smoothed = useMemo(() => withRollingAverage(weights), [weights]);
   const corr = useMemo(
-    () => monthlyWeightVsEfficiency(weights, activities, { maxObservedHr: hrmax }),
-    [weights, activities, hrmax],
+    () => monthlyWeightVsEfficiency(weights, activities),
+    [weights, activities],
   );
 
   const last = smoothed[smoothed.length - 1];

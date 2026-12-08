@@ -10,7 +10,7 @@
 // junta suficientes rodajes comparables para que el EF sea estable, y el cambio
 // de peso que importa es de semanas, no de días.
 // ============================================================================
-import { efficiencyFactorRun } from './efficiencyFactor';
+import { efOf } from './efficiencyModel';
 import { activityDayKey } from './trainingLoad';
 
 const DAY_MS = 86400000;
@@ -69,7 +69,7 @@ export function pearson(xs, ys) {
  * Por mes: peso medio y EF medio de los rodajes comparables. Solo meses con las
  * dos cosas (y al menos `minRuns` sesiones con EF) entran en la correlación.
  */
-export function monthlyWeightVsEfficiency(weights, activities, { maxObservedHr, minRuns = 3 } = {}) {
+export function monthlyWeightVsEfficiency(weights, activities, { minRuns = 3 } = {}) {
   const wByMonth = {};
   for (const w of weights) {
     const k = w.date.slice(0, 7);
@@ -77,7 +77,7 @@ export function monthlyWeightVsEfficiency(weights, activities, { maxObservedHr, 
   }
   const efByMonth = {};
   for (const a of activities || []) {
-    const ef = efficiencyFactorRun(a, { maxObservedHr });
+    const ef = efOf(a, activities);
     if (ef == null) continue;
     const k = activityDayKey(a)?.slice(0, 7);
     if (!k) continue;

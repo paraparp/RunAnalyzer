@@ -166,7 +166,7 @@ export default function TodayView({ activities, runningActivities, hrParams, onN
     [activities],
   );
   const recentRuns = useMemo(() => recentRunsFrom(runs, bounds, lang), [runs, bounds, lang]);
-  const lastRun = useMemo(() => lastRunFrom(runs[0], bounds), [runs, bounds]);
+  const lastRun = useMemo(() => lastRunFrom(runs[0], bounds, runs), [runs, bounds]);
   const briefing = useMemo(() => briefingFrom(stats, nowMs), [stats, nowMs]);
   const weekStrip = useMemo(() => weekStripFrom(runs, nowMs), [runs, nowMs]);
   const upcomingRaces = useMemo(() => upcomingRacesFrom(allRaces, targetRace), [allRaces, targetRace]);
