@@ -24,6 +24,7 @@ import {
 } from '../../src/lib/hrSource.js';
 import { hrAtFixedEffort, DEFAULT_WINDOW_MIN } from '../../src/lib/aerobicForm.js';
 import { efficiencyMPerBeat } from '../../src/lib/efficiencyFactor.js';
+import { athleteEfficiencyModel, normalizedEfficiency } from '../../src/lib/efficiencyModel.js';
 import { dayKey } from '../../src/lib/trainingLoad.js';
 import { computeCalibratedPMC, OVERRIDES_KEY as HR_OVERRIDES_KEY } from '../../src/lib/loadCalibration.js';
 import { sessionHeat } from '../../src/lib/weather.js';
@@ -827,9 +828,11 @@ export async function activityStats(userId, args = {}) {
 // otra con la métrica que decide si hay progreso: el índice de eficiencia (metros
 // recorridos por latido). El ritmo solo no vale, porque un día vas a 150 ppm y otro a
 // 145; m/latido normaliza el coste cardíaco y hace la serie comparable.
-// m/latido, de src/lib/efficiencyFactor.js: la misma convención (y la misma
-// función) que la gráfica de eficiencia del front, para que el número que da el
-// MCP y el que ve el atleta en pantalla sean comparables.
+// La eficiencia que se publica es la NORMALIZADA de src/lib/efficiencyModel.js, la
+// misma que ve el atleta en toda la app: GAP (desnivel) llevado a su ritmo de
+// referencia con la pendiente FC~ritmo de su histórico (velocidad). El cociente crudo
+// sube solo con ir más rápido (la FC tiene intercepto) y se publica aparte, como
+// `efficiency_raw_m_per_beat`, solo informativo.
 const efficiencyIndex = (distanceM, timeS, avgHr) =>
   distanceM && timeS ? efficiencyMPerBeat(distanceM / timeS, avgHr) : null;
 
@@ -887,9 +890,13 @@ export async function compareSimilarSessions(userId, {
   }));
   const matched = include_races ? pool : pool.filter((a) => !isRace(a));
 
+  // Modelo sobre TODO el histórico (no solo el grupo): la pendiente FC~ritmo es del
+  // atleta, y con 5-10 sesiones parecidas en ritmo no se puede estimar.
+  const efModel = athleteEfficiencyModel(all);
   const sessions = matched
     .map((a) => {
-      const eff = efficiencyIndex(a.distance, a.moving_time, a.average_heartrate);
+      const raw = efficiencyIndex(a.distance, a.moving_time, a.average_heartrate);
+      const norm = normalizedEfficiency(a, all, { model: efModel });
       const gap = computeGap(a);
       const weather = shapeWeather(a._garmin?.weather, a.average_heartrate, hrMax);
       return {
@@ -909,9 +916,11 @@ export async function compareSimilarSessions(userId, {
         elevation_per_km: a.distance > 0 && a.total_elevation_gain != null
           ? round(a.total_elevation_gain / (a.distance / 1000), 1)
           : null,
-        // m/latido: sube cuando corres más rápido al mismo pulso, o igual de rápido con
-        // menos pulso. Es la cifra que hay que mirar para juzgar la serie.
-        efficiency_m_per_beat: eff != null ? round(eff, 3) : null,
+        // m/latido NORMALIZADA (a ritmo de referencia, en llano): sube solo si el mismo
+        // ritmo cuesta menos pulso. Es la cifra que hay que mirar para juzgar la serie.
+        // null = no comparable (series, carrera a tope, ritmo fuera de rango).
+        efficiency_m_per_beat: norm ? round(norm.ef, 3) : null,
+        efficiency_raw_m_per_beat: raw != null ? round(raw, 3) : null,
         wbgt_c: weather?.wbgt_c ?? null,
         heat_penalty_session_pct: weather?.heat_penalty_session_pct ?? null,
       };
@@ -1012,6 +1021,15 @@ export async function compareSimilarSessions(userId, {
       include_races, hr_source: hr_source_filter ?? null,
     },
     count: sessions.length,
+    // Cómo se normaliza la eficiencia: ritmo de referencia y pendiente FC~ritmo.
+    efficiency_model: efModel ? {
+      method: 'GAP llevado a ritmo de referencia con la pendiente FC~ritmo del histórico (la misma que la app)',
+      ref_pace_per_km: calcPace(efModel.ref_effort),
+      slope_bpm_per_ms: round(efModel.slope, 1),
+      slope_source: efModel.slope_source,
+      n_sessions: efModel.n,
+      hr_ceiling_bpm: efModel.hr_ceiling != null ? Math.round(efModel.hr_ceiling) : null,
+    } : null,
     // Qué tan homogéneo es el grupo que se está promediando. Sin esto, las medianas
     // y la tendencia se leían como si todas las sesiones fueran equiparables.
     homogeneity: {

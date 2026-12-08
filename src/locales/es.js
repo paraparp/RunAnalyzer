@@ -336,6 +336,7 @@ export default {
         how_plain: "Metros por latido, con {{speed}}. La sesión más reciente frente a la anterior.",
         how: "Metros por latido, B frente a A, con {{speed}} y {{hr}}.",
         speed_gap: "ritmo corregido por cuestas",
+        speed_normalized: "cuestas y velocidad corregidas (a tu ritmo de referencia en llano)",
         speed_raw: "ritmo real",
         hr_net: "pulso por encima del de reposo",
         hr_raw: "pulso medio",

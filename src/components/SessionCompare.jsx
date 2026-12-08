@@ -80,7 +80,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
   const b = bId ? byId.get(String(bId)) ?? null : null;
 
   const candidates = useMemo(() => compareCandidates(a, activities).map((c) => c.activity), [a, activities]);
-  const evolution = useMemo(() => formEvolution(a, candidates, { hrrest: hrParams?.hrrest }), [a, candidates, hrParams?.hrrest]);
+  const evolution = useMemo(() => formEvolution(a, candidates, { hrrest: hrParams?.hrrest, history: activities }), [a, candidates, hrParams?.hrrest, activities]);
   const monthFmt = useMemo(() => new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short' }), [i18n.language]);
   const searchHits = useMemo(() => {
     const tokens = norm(query).split(/\s+/).filter(Boolean);
@@ -95,7 +95,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
       .slice(0, 8);
   }, [query, activities, a]);
 
-  const rows = useMemo(() => (a && b ? compareRows(a, b) : []), [a, b]);
+  const rows = useMemo(() => (a && b ? compareRows(a, b, { history: activities }) : []), [a, b, activities]);
   const match = useMemo(() => (a && b ? sessionMatch(a, b) : null), [a, b]);
   // "¿Estoy mejor o peor?" se responde en el tiempo: la sesión ANTERIOR es la
   // base y la RECIENTE la que se juzga, sea A o B. La tabla sigue en A | B.
@@ -103,8 +103,8 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
     if (!a || !b) return [null, null];
     return Date.parse(a.start_date) <= Date.parse(b.start_date) ? [a, b] : [b, a];
   }, [a, b]);
-  const form = useMemo(() => (older ? formChange(older, newer, { hrrest: hrParams?.hrrest }) : null), [older, newer, hrParams?.hrrest]);
-  const verdict = useMemo(() => (older ? compareVerdict(compareRows(older, newer), form) : null), [older, newer, form]);
+  const form = useMemo(() => (older ? formChange(older, newer, { hrrest: hrParams?.hrrest, history: activities }) : null), [older, newer, hrParams?.hrrest, activities]);
+  const verdict = useMemo(() => (older ? compareVerdict(compareRows(older, newer, { history: activities }), form) : null), [older, newer, form, activities]);
   const series = useMemo(() => (a && b ? splitSeries(a, b) : []), [a, b]);
 
   const dateFmt = useMemo(() => new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short', year: '2-digit' }), [i18n.language]);
@@ -291,7 +291,7 @@ export default function SessionCompare({ aId, activities, hrParams, onBack, onOp
             <p className="text-xs sm:text-sm text-slate-700 dark:text-white/75">
               {form
                 ? t(form.netHr ? 'compare.form.how_rest' : 'compare.form.how_plain', {
-                  speed: t(form.useGap ? 'compare.form.speed_gap' : 'compare.form.speed_raw'),
+                  speed: t(form.normalized ? 'compare.form.speed_normalized' : form.useGap ? 'compare.form.speed_gap' : 'compare.form.speed_raw'),
                   rest: Math.round(hrParams?.hrrest ?? 0),
                 })
                 : verdict.basis

@@ -336,6 +336,7 @@ export default {
         how_plain: "Metres per heartbeat, using {{speed}}. Newer session vs older one.",
         how: "Metres per heartbeat, B vs A, using {{speed}} and {{hr}}.",
         speed_gap: "hill-adjusted pace",
+        speed_normalized: "hills and speed adjusted (at your flat reference pace)",
         speed_raw: "actual pace",
         hr_net: "heart rate above resting",
         hr_raw: "average heart rate",

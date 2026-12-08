@@ -213,7 +213,7 @@ export default function VitalsOverview({ activities = [], allActivities }) {
 
   const {
     metrics, goodBands, effThreshold, garmin, hasGarmin, domainFor,
-    days, gran, setGran, gapAdjust, setGapAdjust, nowMs, xFmt, granLabel, avgLabel,
+    days, gran, setGran, nowMs, xFmt, granLabel, avgLabel,
   } = useVitalMetrics(activities, { withWeight: viewerKey != null, loadActivities: allActivities });
 
   // Medias de 7/28 días y récords históricos de FC reposo y recuperación. Las
@@ -268,19 +268,6 @@ export default function VitalsOverview({ activities = [], allActivities }) {
         <div className="flex flex-wrap items-center gap-2">
           {granSelector}
 
-          {/* GAP toggle (afecta solo a Eficiencia aeróbica) */}
-          <label
-            title="Ajusta la eficiencia por desnivel (modelo de Minetti) e incluye rodajes de hasta 4% de pendiente. Aproximado: solo usa el desnivel medio."
-            className="card rounded-lg flex items-center gap-2 px-3 py-1.5 cursor-pointer select-none hover:border-sky-300 transition-colors"
-          >
-            <input
-              type="checkbox"
-              checked={gapAdjust}
-              onChange={(e) => setGapAdjust(e.target.checked)}
-              className="w-3.5 h-3.5 accent-sky-500"
-            />
-            <span className="text-xs font-semibold text-slate-600 dark:text-white/75">Ajustar por desnivel</span>
-          </label>
         </div>
       </div>
 
@@ -352,7 +339,7 @@ export default function VitalsOverview({ activities = [], allActivities }) {
         />
         <VitalPanel
           title="Eficiencia aeróbica"
-          subtitle={`m/latido (EF) · ${effData.filter((d) => d.raw != null).length} carreras · km aeróbicos 70-85% FCmax, 1.os 75 min · ${gapAdjust ? "ajustado por desnivel (GAP), <4%" : "<1% desnivel"} · ${granLabel}`}
+          subtitle={`m/latido a tu ritmo de referencia en llano (ajustada por desnivel y velocidad) · ${effData.filter((d) => d.raw != null).length} carreras · sin series ni competiciones · ${granLabel}`}
           icon={ArrowTrendingUpIcon}
           accent="sky"
           data={effData}

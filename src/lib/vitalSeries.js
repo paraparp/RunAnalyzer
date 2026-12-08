@@ -13,7 +13,7 @@
 
 // Con extensión: el MCP también importa este módulo, y Node la exige.
 import { vo2FromRun } from './physiology.js';
-import { efficiencyFactorRun } from './efficiencyFactor.js';
+import { efOf } from './efficiencyModel.js';
 import { COLORS } from './palette.js';
 
 export const MS_DAY = 86400000;
@@ -221,9 +221,10 @@ const tsOf = (iso) => new Date(iso).getTime();
 /**
  * Puntos por carrera de VO₂max submáximo y eficiencia `{ vo2, eff }`, cada uno
  * `[{ ms, v }]`. FCmax y FC de reposo vienen de la calibración compartida. La
- * eficiencia se define en efficiencyFactor.js (m/latido, solo km aeróbicos).
+ * eficiencia es la normalizada de efficiencyModel.js (m/latido a ritmo de referencia,
+ * corregida por desnivel y velocidad), la misma de toda la app.
  */
-export function runDerivedPoints(activities = [], { hrmax, hrrest, gapAdjust = false } = {}) {
+export function runDerivedPoints(activities = [], { hrmax, hrrest } = {}) {
   const vo2 = activities
     .filter((a) => a.average_heartrate >= 90 && a.average_speed >= 1.5 && (a.moving_time || 0) >= 600)
     .map((a) => {
@@ -233,7 +234,7 @@ export function runDerivedPoints(activities = [], { hrmax, hrrest, gapAdjust = f
     .filter(Boolean);
   const eff = activities
     .map((a) => {
-      const v = efficiencyFactorRun(a, { maxObservedHr: hrmax, gapAdjust });
+      const v = efOf(a, activities);
       return v == null ? null : { ms: tsOf(a.start_date), v: +v.toFixed(3) };
     })
     .filter(Boolean)
@@ -258,7 +259,7 @@ export function runDerivedPoints(activities = [], { hrmax, hrrest, gapAdjust = f
  */
 export function buildVitalMetrics({
   garmin = [], sleep = [], weights = [], pmc = [], activities = [], derived = null,
-  days, gran, gapAdjust = false, hrmax, hrrest, nowMs,
+  days, gran, hrmax, hrrest, nowMs,
 }) {
   const cutoff = nowMs - days * MS_DAY;
   const isDay = gran === "day";
@@ -335,7 +336,7 @@ export function buildVitalMetrics({
 
   // VO₂max submáximo y eficiencia: los puntos ya guardados (MCP) o, sin ellos, las
   // actividades.
-  const { vo2: vo2Pts, eff: effPts } = derived ?? runDerivedPoints(activities, { hrmax, hrrest, gapAdjust });
+  const { vo2: vo2Pts, eff: effPts } = derived ?? runDerivedPoints(activities, { hrmax, hrrest });
   const vo2 = build(vo2Pts, 28, 1); // ~4-week rolling fitness en diario
   const effAll = series(effPts, 28, 2);
   const eff = { data: effAll.filter((d) => d.ms >= cutoff), history: extremesOf(effAll) };

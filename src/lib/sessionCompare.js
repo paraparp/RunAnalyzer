@@ -7,17 +7,26 @@
 // ============================================================================
 import { sessionGap, sessionEfficiency, sessionDecoupling } from './sessionAnalysis';
 import { formatDuration, formatPaceFromSpeed } from './timeFormat';
+import { efOf } from './efficiencyModel';
 
 const movingTime = (a) => a?.moving_time || a?.elapsed_time || 0;
 const speedOf = (a) => { const t = movingTime(a); return t > 0 ? a.distance / t : null; };
 const spm = (c) => (c > 0 ? Math.round(c < 120 ? c * 2 : c) : null); // Strava da zancadas/min por pierna
+
+/** Eficiencia de A y B en la MISMA medida: normalizada si ambas la tienen, bruta si no. */
+function efficiencyPair(a, b, history) {
+  const nA = history ? efOf(a, history) : null;
+  const nB = history ? efOf(b, history) : null;
+  if (nA != null && nB != null) return [nA, nB];
+  return [sessionEfficiency(a).whole, sessionEfficiency(b).whole];
+}
 
 /**
  * Filas de la comparativa. `value` es el número crudo (para el delta), `label`
  * cómo se pinta y `better` si es mejor más ('up'), menos ('down') o ninguna (null).
  * Para el ritmo se compara la VELOCIDAD (m/s): así "up" = más rápido.
  */
-export function compareRows(a, b) {
+export function compareRows(a, b, { history = null } = {}) {
   const row = (key, get, fmt, better, unit = '') => {
     const va = get(a);
     const vb = get(b);
@@ -42,7 +51,9 @@ export function compareRows(a, b) {
     row('gap', (x) => sessionGap(x)?.speed_ms ?? null, (v) => formatPaceFromSpeed(v), 'up', '/km'),
     row('avg_hr', (x) => x.average_heartrate, (v) => String(Math.round(v)), 'down', 'ppm'),
     row('max_hr', (x) => x.max_heartrate, (v) => String(Math.round(v)), null, 'ppm'),
-    row('efficiency', (x) => sessionEfficiency(x).whole, (v) => v.toFixed(2), 'up', 'm/lat'),
+    // Eficiencia normalizada (desnivel + velocidad, efficiencyModel) si las DOS la
+    // tienen; si no, la bruta en las dos. Nunca una de cada: no serían comparables.
+    row('efficiency', (x) => efficiencyPair(a, b, history)[x === a ? 0 : 1], (v) => v.toFixed(2), 'up', 'm/lat'),
     row('elevation', (x) => x.total_elevation_gain, (v) => String(Math.round(v)), null, 'm'),
     row('cadence', (x) => spm(x.average_cadence), (v) => String(v), null, 'spm'),
     // Deriva del pulso entre la 1ª y la 2ª mitad: lo que la media esconde.
@@ -103,7 +114,26 @@ export function sessionMatch(a, b) {
  * distintas (la relación ritmo-pulso no es lineal) o GAP estimado en recorrido
  * con desnivel. `reasons` dice cuáles, para enseñarlo.
  */
-export function formChange(a, b, { hrrest = null } = {}) {
+export function formChange(a, b, { hrrest = null, history = null } = {}) {
+  // Con histórico: la eficiencia normalizada de toda la app (efficiencyModel), que ya
+  // corrige desnivel Y velocidad con la pendiente FC~ritmo del atleta.
+  const nA = history ? efOf(a, history) : null;
+  const nB = history ? efOf(b, history) : null;
+  if (nA != null && nB != null) {
+    const reasons = [];
+    const dA = a.distance || 0;
+    const dB = b.distance || 0;
+    if (Math.max(dA, dB) > 0 && Math.abs(dA - dB) / Math.max(dA, dB) > 0.25) reasons.push('distance');
+    return {
+      pct: Math.round((nB / nA - 1) * 1000) / 10,
+      useGap: true,
+      netHr: false,
+      normalized: true,
+      confidence: reasons.length === 0 ? 'high' : 'medium',
+      reasons,
+    };
+  }
+
   const gA = sessionGap(a);
   const gB = sessionGap(b);
   const useGap = Boolean(gA && gB);
@@ -258,11 +288,11 @@ export function compareCandidates(ref, all, { months = 6, minMatch = 70, limit =
  * Devuelve `{ points: [{ id, t, pct, isRef }], trend: { perMonth, from, to } | null }`
  * con `t` en ms y los puntos ordenados por fecha. Sin tendencia con menos de 3.
  */
-export function formEvolution(ref, sessions, { hrrest = null } = {}) {
+export function formEvolution(ref, sessions, { hrrest = null, history = null } = {}) {
   if (!ref) return { points: [], trend: null };
   const points = [{ id: ref.id, t: Date.parse(ref.start_date), pct: 0, isRef: true }];
   for (const x of sessions || []) {
-    const f = formChange(ref, x, { hrrest });
+    const f = formChange(ref, x, { hrrest, history });
     if (f) points.push({ id: x.id, t: Date.parse(x.start_date), pct: f.pct, isRef: false });
   }
   points.sort((p, q) => p.t - q.t);

@@ -32,7 +32,6 @@ export default function useVitalMetrics(activities, { withWeight = false, loadAc
   // a un período largo reaparece la que tenías.
   const [granPick, setGran] = useState('day'); // day | week | month | year
   const gran = days >= GRAN_MIN_DAYS[granPick] ? granPick : 'day';
-  const [gapAdjust, setGapAdjust] = useState(false); // ajustar eficiencia por desnivel (GAP)
   // Extremo derecho de la ventana, estable por montaje: leerlo en cada render
   // movía el corte y hacía entrar y salir puntos según cuántas veces se repintara.
   const [nowMs] = useState(() => Date.now());
@@ -61,8 +60,8 @@ export default function useVitalMetrics(activities, { withWeight = false, loadAc
   const pmcSeries = pmc?.series;
 
   const built = useMemo(
-    () => buildVitalMetrics({ garmin, sleep, weights, pmc: pmcSeries ?? [], activities, days, gran, gapAdjust, hrmax, hrrest, nowMs }),
-    [garmin, sleep, weights, pmcSeries, activities, days, gran, gapAdjust, hrmax, hrrest, nowMs],
+    () => buildVitalMetrics({ garmin, sleep, weights, pmc: pmcSeries ?? [], activities, days, gran, hrmax, hrrest, nowMs }),
+    [garmin, sleep, weights, pmcSeries, activities, days, gran, hrmax, hrrest, nowMs],
   );
 
   return {
@@ -73,7 +72,7 @@ export default function useVitalMetrics(activities, { withWeight = false, loadAc
       built.metrics.filter((m) => keys.includes(m.key)),
       [nowMs - days * MS_DAY, nowMs],
     ),
-    days, gran, setGran, gapAdjust, setGapAdjust, nowMs,
+    days, gran, setGran, nowMs,
     xFmt: xFormatter(gran, days),
     granLabel: GRAN_LABEL[gran],
     avgLabel: AVG_LABEL[gran],

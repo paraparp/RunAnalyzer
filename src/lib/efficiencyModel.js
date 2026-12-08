@@ -58,6 +58,10 @@ function observedMaxHr(activities) {
 const usable = (p) => p.ok && !p.race && p.distance_m >= MIN_DISTANCE_M
   && !(p.split_cv != null && p.split_cv > MAX_SPLIT_CV);
 
+/** Mínimo de sesiones de calidad (ventana estable o por km) para estimar la
+ *  pendiente solo con ellas. */
+const MIN_QUALITY_FIT = 15;
+
 const cache = new WeakMap();
 
 /**
@@ -80,7 +84,13 @@ export function athleteEfficiencyModel(activities, { pointOpts } = {}) {
     const med = points.map((p) => p.effort).sort((a, b) => a - b)[Math.floor(points.length / 2)];
     const refPace = Math.round(secPerKm(med) / REF_ROUND_S) * REF_ROUND_S;
     const refEffort = 1000 / refPace;
-    const fit = compareEfficiency(points, { refEffort });
+    // La PENDIENTE se estima solo con pares de calidad (ventana estable o por km).
+    // Los pares de sesión entera (media con calentamiento, paradas y deriva) meten
+    // ruido en el ritmo y aplanan la recta por atenuación: con datos reales salía
+    // 12 ppm por m/s con ellos frente a 24-41 sin ellos, y una pendiente plana
+    // vuelve a premiar las sesiones rápidas. Se normaliza igual CUALQUIER sesión.
+    const quality = points.filter((p) => p.source === 'window' || p.source === 'splits');
+    const fit = compareEfficiency(quality.length >= MIN_QUALITY_FIT ? quality : points, { refEffort });
     // Historial corto (< 3 sesiones): sin regresión posible, pendiente fisiológica típica.
     model = {
       n: points.length, slope: SLOPE_PRIOR.mean, slope_source: 'prior',

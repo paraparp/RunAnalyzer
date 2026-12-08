@@ -28,7 +28,8 @@
 // ============================================================================
 
 import { sessionWindow, fitOls, seOf } from './aerobicForm.js';
-import { gapFactor, gapSpeedFromGain } from './gap.js';
+import { gapFactor } from './gap.js';
+import { activityGapSpeed, hasStreamGap } from './streamGap.js';
 import { efficiencyMPerBeat } from './efficiencyFactor.js';
 
 const RUNNING = new Set(['Run', 'TrailRun', 'VirtualRun']);
@@ -56,22 +57,22 @@ const plausibleWbgt = (w) => (Number.isFinite(w) && w >= -5 && w <= 45 ? w : nul
 
 const movingTime = (a) => a?.moving_time || a?.elapsed_time || 0;
 
-// GAP de sesión entera desde el D+ de la cabecera. NO se usa `activityGapSpeed`
-// (stream_gap) a propósito: hoy devuelve GAP ~35 s/km más rápido que el ritmo real
-// en rodajes llanos (bug aguas arriba), y aquí movería la pendiente del grupo.
-const wholeGap = (a) => {
-  const t = movingTime(a);
-  if (!(a?.distance > 0) || !(t > 0)) return 0;
-  return gapSpeedFromGain(a.distance / t, a.distance, a.total_elevation_gain || 0);
-};
+// GAP de sesión entera: el medido por streams si está (`stream_gap`), si no la
+// hipótesis de perfil ondulado sobre el D+ de cabecera. Antes se evitaba
+// `stream_gap` por un supuesto sesgo de ~35 s/km en llano; medido sobre 40 rodajes
+// llanos reales (dic 2026) la mediana es 2 s/km: no existe, y el de streams es el
+// único que ve las subidas y bajadas DENTRO de cada km.
+const wholeGap = (a) => activityGapSpeed(a) || 0;
 const elevPerKm = (a) => (a?.distance > 0 && a.total_elevation_gain != null
   ? a.total_elevation_gain / (a.distance / 1000) : null);
 
 /** Velocidad (m/s) → segundos por km. */
 export const secPerKm = (ms) => (ms > 0 ? 1000 / ms : null);
 
-/** Par (GAP, FC) de los km 2..n en los primeros 75 min, ponderado por tiempo. */
-function splitsPair(splits) {
+/** Par (GAP, FC) de los km 2..n en los primeros 75 min, ponderado por tiempo.
+ *  `perKm` (stream_gap.per_km) da el GAP de cada km integrado muestra a muestra;
+ *  sin él se usa el desnivel NETO del km, que en un rompepiernas se cancela. */
+function splitsPair(splits, perKm = null) {
   if (!Array.isArray(splits) || splits.length < 4) return null;
   let cum = 0, tSum = 0, hrSum = 0, spSum = 0;
   const speeds = [];
@@ -82,7 +83,10 @@ function splitsPair(splits) {
     if (i === 0 || start > 4500) continue;
     if (!(s.average_heartrate > 0) || !(s.average_speed > 1.5) || (s.distance || 0) < 900) continue;
     const grade = (s.elevation_difference || 0) / s.distance;
-    const gap = s.average_speed * gapFactor(grade);
+    const streamKm = perKm?.[i];
+    const gap = streamKm?.gap_speed_ms > 0 && Math.abs((streamKm.distance_m || 0) - s.distance) < 100
+      ? streamKm.gap_speed_ms
+      : s.average_speed * gapFactor(grade);
     const t = s.moving_time || 1;
     tSum += t; hrSum += s.average_heartrate * t; spSum += gap * t;
     speeds.push(gap);
@@ -120,7 +124,7 @@ export function sessionPoint(a, { wbgtOf = (x) => x?._wbgt ?? null, hrSourceOf =
     source = 'window';
   }
   if (!pair) {
-    const sp = splitsPair(a.splits_metric);
+    const sp = splitsPair(a.splits_metric, hasStreamGap(a.stream_gap) ? a.stream_gap.per_km : null);
     if (sp && sp.cv <= MAX_SPLIT_CV) { pair = { effort: sp.effort, hr: sp.hr }; source = 'splits'; }
   }
   if (!pair) {
