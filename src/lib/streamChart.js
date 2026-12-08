@@ -9,6 +9,7 @@
 // El GAP del tramo no se recalcula aquí: se recorta el stream y se pasa por
 // `computeStreamGap`, el mismo que da el GAP de la sesión entera.
 // ============================================================================
+import { efAtRef } from './efficiencyModel.js';
 import { computeStreamGap, hasStreamGap, gapTimePrefix } from './streamGap';
 import { streamLength } from './streamProfile';
 
@@ -191,10 +192,12 @@ export function segmentStats(streams, i0, i1) {
  *  - Pausas: distancia, tiempo, GAP y FC se suman sólo sobre los mismos
  *    intervalos válidos, para que numerador y denominador sean coherentes.
  * Se ordena por EF sobre GAP (descuenta el desnivel); sin altitud, por ritmo real.
+ * Con `model` (efficiencyModel) `ef` es la eficiencia NORMALIZADA (desnivel +
+ * velocidad), la misma que la de la sesión; sin él, el cociente sobre GAP.
  * Devuelve [{ distance_m, ef, ef_raw, gap, speed_ms, gap_speed_ms, avg_hr, i0, i1 }].
  */
 const WARMUP_S = 600;
-export function bestEfficiencyWindows(streams, distances = [3000, 5000, 10000]) {
+export function bestEfficiencyWindows(streams, distances = [3000, 5000, 10000], { model = null } = {}) {
   const dist = data(streams, 'distance');
   const time = data(streams, 'time');
   const hr = data(streams, 'heartrate');
@@ -243,7 +246,8 @@ export function bestEfficiencyWindows(streams, distances = [3000, 5000, 10000]) 
       const gt = gapOk ? G[b] - G[a] : 0;
       const gapSpeed = gt > 0 ? d / gt : null;
       const efRaw = (speed * 60) / avgHr;
-      const ef = gapSpeed ? (gapSpeed * 60) / avgHr : efRaw;
+      const efGap = gapSpeed ? (gapSpeed * 60) / avgHr : efRaw;
+      const ef = (model && efAtRef(gapSpeed ?? speed, avgHr, model)) || efGap;
       if (!best || ef > best.ef) {
         best = { distance_m: target, ef, ef_raw: efRaw, gap: !!gapSpeed, speed_ms: speed, gap_speed_ms: gapSpeed, avg_hr: avgHr, i0: a, i1: b };
       }

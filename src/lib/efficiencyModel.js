@@ -28,8 +28,9 @@
 // en llano". Comparable entre rodajes, tiradas y tempos.
 //
 // Devuelve null (mejor un hueco que un número engañoso) para: series/fartlek (CV de
-// velocidad entre km alto), competiciones, sesiones < 3 km, y ritmos tan lejos de la
-// referencia (±30 %) que la recta ya no vale.
+// velocidad entre km alto), competiciones, sesiones < 3 km, ritmos tan lejos de la
+// referencia (±30 %) que la recta ya no vale, y esfuerzos casi a tope (FC media por
+// encima del 92 % de la FCmax observada) aunque no estén marcados como carrera.
 // ============================================================================
 
 import { sessionPoint, compareEfficiency, MAX_SPLIT_CV, SLOPE_PRIOR, secPerKm } from './efficiencyCompare.js';
@@ -40,6 +41,19 @@ const MIN_DISTANCE_M = 3000;
 const MAX_EFFORT_DEV = 0.30;
 /** Redondeo del ritmo de referencia (s/km). */
 const REF_ROUND_S = 5;
+/** Techo de FC media (fracción de la FCmax observada): por encima la sesión es
+ *  supra-umbral (un 5k a tope sin marcar como competición) y la recta FC~ritmo ya
+ *  no vale — la FC satura y el cociente se hunde. No es filtrar por el resultado:
+ *  solo corta el extremo donde el modelo lineal no aplica. */
+const HR_CEILING_FRAC = 0.92;
+
+/** FCmax observada robusta: percentil 98 de las máximas de carrera (sin picos sueltos). */
+function observedMaxHr(activities) {
+  const xs = activities
+    .filter((a) => /run/i.test(a?.sport_type || a?.type || '') && a.max_heartrate > 100 && a.max_heartrate < 230)
+    .map((a) => a.max_heartrate).sort((a, b) => a - b);
+  return xs.length >= 5 ? xs[Math.floor((xs.length - 1) * 0.98)] : null;
+}
 
 const usable = (p) => p.ok && !p.race && p.distance_m >= MIN_DISTANCE_M
   && !(p.split_cv != null && p.split_cv > MAX_SPLIT_CV);
@@ -56,7 +70,10 @@ export function athleteEfficiencyModel(activities, { pointOpts } = {}) {
   if (!Array.isArray(activities)) return null;
   if (!pointOpts && cache.has(activities)) return cache.get(activities);
 
-  const points = activities.map((a) => sessionPoint(a, pointOpts)).filter(usable)
+  const hrMax = observedMaxHr(activities);
+  const hrCeiling = hrMax ? hrMax * HR_CEILING_FRAC : null;
+  const points = activities.map((a) => sessionPoint(a, pointOpts))
+    .filter((p) => usable(p) && !(hrCeiling && p.hr > hrCeiling))
     .sort((a, b) => a.ts - b.ts);
   let model = null;
   if (points.length) {
@@ -67,7 +84,7 @@ export function athleteEfficiencyModel(activities, { pointOpts } = {}) {
     // Historial corto (< 3 sesiones): sin regresión posible, pendiente fisiológica típica.
     model = {
       n: points.length, slope: SLOPE_PRIOR.mean, slope_source: 'prior',
-      ref_effort: refEffort, ref_pace_s: refPace, heat_coef: null, wbgt_ref: null,
+      ref_effort: refEffort, ref_pace_s: refPace, heat_coef: null, wbgt_ref: null, hr_ceiling: hrCeiling,
     };
     if (fit.ok) {
       model = {
@@ -78,6 +95,7 @@ export function athleteEfficiencyModel(activities, { pointOpts } = {}) {
         ref_pace_s: refPace,
         heat_coef: fit.heat_coef,
         wbgt_ref: fit.wbgt_ref,
+        hr_ceiling: hrCeiling,
       };
     }
   }
@@ -98,6 +116,7 @@ export function normalizedEfficiency(activity, activities, { model, pointOpts } 
   const p = sessionPoint(activity, pointOpts);
   if (!usable(p)) return null;
   if (Math.abs(p.effort / m.ref_effort - 1) > MAX_EFFORT_DEV) return null;
+  if (m.hr_ceiling && p.hr > m.hr_ceiling) return null;
 
   const heat = m.heat_coef && Number.isFinite(p.wbgt) && Number.isFinite(m.wbgt_ref)
     ? m.heat_coef * (p.wbgt - m.wbgt_ref) : 0;
@@ -115,3 +134,15 @@ export function normalizedEfficiency(activity, activities, { model, pointOpts } 
 
 /** Atajo: solo el número (o null). */
 export const efOf = (activity, activities, opts) => normalizedEfficiency(activity, activities, opts)?.ef ?? null;
+
+/**
+ * Eficiencia normalizada de un TRAMO (velocidad GAP + FC media), con un modelo ya
+ * construido. Para ventanas dentro de una sesión (streams), donde no hay actividad
+ * entera que pasar a `normalizedEfficiency`. null sin modelo o con datos inválidos.
+ */
+export function efAtRef(gapSpeedMs, hr, model) {
+  if (!model || !(gapSpeedMs > 0) || !(hr > 0)) return null;
+  if (model.hr_ceiling && hr > model.hr_ceiling) return null;
+  const hrAtRef = hr - model.slope * (gapSpeedMs - model.ref_effort);
+  return hrAtRef > 60 ? (model.ref_effort * 60) / hrAtRef : null;
+}

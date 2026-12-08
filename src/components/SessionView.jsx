@@ -24,6 +24,7 @@ import { matchGarminByStart } from '../lib/hrSource';
 import {
   findSimilarSessions, isRace, sessionDecoupling, sessionEfficiency, sessionGap, sessionWeather, sessionZones,
 } from '../lib/sessionAnalysis';
+import { athleteEfficiencyModel } from '../lib/efficiencyModel';
 import { COLORS, AXIS_TICK } from '../lib/palette';
 
 // Vista de sesión (/activity/:id): "¿qué pasó en este entreno?" en una página.
@@ -757,6 +758,8 @@ export default function SessionView({
       }),
     };
   }, [activity, activities, hrmax, hrrest]);
+  // Modelo FC~ritmo del histórico: normaliza también los tramos del perfil.
+  const efModel = useMemo(() => athleteEfficiencyModel(activities), [activities]);
 
   if (!activity) {
     return (
@@ -1022,6 +1025,7 @@ export default function SessionView({
           <SessionStreams
             activityId={activity.id}
             accessToken={accessToken}
+            efModel={efModel}
             fallback={polyline ? <RouteMap encoded={polyline} className="relative h-64 rounded overflow-hidden bg-slate-50 dark:bg-white/[0.04]" /> : null}
           />
         </Card>

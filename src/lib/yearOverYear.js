@@ -110,12 +110,12 @@ export function yoyVerdict(yoy) {
   if (!yoy) return null;
   const { easyEfPct, ctl } = yoy.deltas;
   if (easyEfPct != null && easyEfPct >= 2) {
-    return 'A igual pulso vas más rápido que hace un año: tu base aeróbica ha mejorado.';
+    return 'Al mismo ritmo te cuesta menos pulso que hace un año: tu base aeróbica ha mejorado.';
   }
   if (easyEfPct != null && easyEfPct <= -2) {
     return ctl != null && ctl > 0
-      ? 'Entrenas más que hace un año pero rindes menos a igual pulso: vigila la fatiga acumulada.'
-      : 'A igual pulso vas algo más lento que hace un año: falta continuidad de base.';
+      ? 'Entrenas más que hace un año pero al mismo ritmo te cuesta más pulso: vigila la fatiga acumulada.'
+      : 'Al mismo ritmo te cuesta algo más de pulso que hace un año: falta continuidad de base.';
   }
   if (ctl != null && ctl >= 5) return 'Más fitness que hace un año con una eficiencia parecida: la carga está entrando.';
   if (ctl != null && ctl <= -5) return 'Menos fitness acumulado que hace un año por estas fechas.';

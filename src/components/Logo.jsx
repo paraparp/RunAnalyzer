@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { LOGO_VIEWBOX, LOGO_BODY, LOGO_STROKE, LOGO_CLIP_Y, LOGO_HEAD, LOGO_SPEED } from '../lib/logoMark';
+import { LOGO_VIEWBOX, LOGO_BODY, LOGO_FILLS, LOGO_STROKE, LOGO_CLIP_Y, LOGO_HEAD, LOGO_SPEED } from '../lib/logoMark';
 
 // Logo vectorial: la figura toma el color del texto (se adapta al tema) y las
 // líneas de velocidad, el color de la app. Tono más claro en oscuro para que
@@ -23,6 +23,7 @@ const Logo = ({ className = 'w-10 h-10', style = {}, tone = 'auto' }) => {
       <g clipPath={`url(#${clip})`} fill="none" stroke="currentColor" strokeWidth={LOGO_STROKE} strokeLinejoin="round">
         {LOGO_BODY.map((d) => <path key={d} d={d} />)}
       </g>
+      {LOGO_FILLS.map((d) => <path key={d} d={d} fill="currentColor" />)}
       <circle cx={LOGO_HEAD.cx} cy={LOGO_HEAD.cy} r={LOGO_HEAD.r} fill="currentColor" />
       <g className={tone === 'light' ? 'fill-brand-300' : 'fill-brand-600 dark:fill-brand-300'}>
         {LOGO_SPEED.map((d) => <path key={d} d={d} />)}

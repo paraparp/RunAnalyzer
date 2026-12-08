@@ -10,6 +10,7 @@ import { getSessionStreams } from '../services/strava';
 import { buildChartSeries, segmentStats, bestEfficiencyWindows, SESSION_STREAM_KEYS } from '../lib/streamChart';
 import { formatDuration, formatPaceFromSpeed } from '../lib/timeFormat';
 import { efficiencyMPerBeat } from '../lib/efficiencyFactor';
+import { efAtRef } from '../lib/efficiencyModel';
 import { getLightMapTileUrl, getDarkMapTileUrl, getMapAttribution } from '../lib/mapTiles';
 import useTheme from '../hooks/useTheme';
 import { COLORS, AXIS_TICK } from '../lib/palette';
@@ -96,11 +97,15 @@ function StreamsMap({ track, selection, hover, series }) {
 // Colores de los mejores tramos marcados (3 / 5 / 10 km).
 const BEST_COLORS = ['#10b981', '#f59e0b', '#8b5cf6'];
 
-function SegmentPanel({ stats, whole, t, onZoom, onClear, zoomed }) {
+function SegmentPanel({ stats, whole, t, onZoom, onClear, zoomed, efModel }) {
   // Eficiencia del tramo (m por latido) frente a la de la sesión entera.
-  const ef = efficiencyMPerBeat(stats.speed_ms, stats.avg_hr);
-  const efGap = efficiencyMPerBeat(stats.gap_speed_ms, stats.avg_hr);
-  const efWhole = whole ? efficiencyMPerBeat(whole.speed_ms, whole.avg_hr) : null;
+  // Normalizada (desnivel + velocidad) si hay modelo, como la tarjeta de la sesión;
+  // la bruta queda como dato secundario.
+  const norm = (s) => (s ? efAtRef(s.gap_speed_ms || s.speed_ms, s.avg_hr, efModel) : null);
+  const efRawSeg = efficiencyMPerBeat(stats.speed_ms, stats.avg_hr);
+  const ef = norm(stats) ?? efRawSeg;
+  const efGap = efModel ? efRawSeg : efficiencyMPerBeat(stats.gap_speed_ms, stats.avg_hr);
+  const efWhole = whole ? (norm(whole) ?? efficiencyMPerBeat(whole.speed_ms, whole.avg_hr)) : null;
   const efDelta = ef != null && efWhole ? ((ef / efWhole) - 1) * 100 : null;
   const efTone = efDelta == null || Math.abs(efDelta) < 1 ? 'text-slate-900 dark:text-white'
     : efDelta > 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300';
@@ -142,7 +147,7 @@ function SegmentPanel({ stats, whole, t, onZoom, onClear, zoomed }) {
             </span>
           )}
           {efGap != null && (
-            <span className="text-xs tabular-nums text-slate-600 dark:text-white/75">EF GAP {efGap.toFixed(2)}</span>
+            <span className="text-xs tabular-nums text-slate-600 dark:text-white/75">{efModel ? t('session.ef_raw_short', 'bruta') : 'EF GAP'} {efGap.toFixed(2)}</span>
           )}
         </div>
       )}
@@ -158,7 +163,7 @@ function SegmentPanel({ stats, whole, t, onZoom, onClear, zoomed }) {
   );
 }
 
-export default function SessionStreams({ activityId, accessToken, fallback = null }) {
+export default function SessionStreams({ activityId, accessToken, fallback = null, efModel = null }) {
   const { t } = useTranslation();
   // `id` del último resultado: si no coincide con la sesión pedida, está cargando.
   const [state, setState] = useState({ id: null, streams: null, error: null });
@@ -199,7 +204,7 @@ export default function SessionStreams({ activityId, accessToken, fallback = nul
     () => (sel ? segmentStats(state.streams, series[sel.a].i, series[sel.b].i) : null),
     [sel, series, state.streams],
   );
-  const bestWindows = useMemo(() => bestEfficiencyWindows(state.streams), [state.streams]);
+  const bestWindows = useMemo(() => bestEfficiencyWindows(state.streams, undefined, { model: efModel }), [state.streams, efModel]);
   const wholeStats = useMemo(
     () => (series.length > 1 ? segmentStats(state.streams, series[0].i, series[series.length - 1].i) : null),
     [series, state.streams],
@@ -326,7 +331,7 @@ export default function SessionStreams({ activityId, accessToken, fallback = nul
 
       {stats && (
         <SegmentPanel
-          stats={stats} whole={wholeStats} t={t} zoomed={!!zoom}
+          stats={stats} whole={wholeStats} t={t} zoomed={!!zoom} efModel={efModel}
           onZoom={() => setZoom(sel)}
           onClear={() => { setSel(null); setZoom(null); }}
         />

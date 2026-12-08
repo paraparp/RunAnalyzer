@@ -3,10 +3,16 @@
 // del texto y las líneas de velocidad en el color de la app (lib/brand.js).
 export const LOGO_VIEWBOX = '26 26 460 460';
 
-// Cuerpo del corredor: trazos gruesos; la diagonal se corta en horizontal.
+// Cuerpo del corredor, calcado del logo original. La curva y la diagonal van
+// como trazo grueso (la diagonal se corta en horizontal con LOGO_CLIP_Y); el
+// arranque de la barra superior y la pierna trasera, como relleno, porque sus
+// extremos van en bisel, paralelos a las líneas de velocidad.
 export const LOGO_BODY = [
-  'M226 162 H338 C392 162 404 214 372 244 L130 460',
-  'M338 302 C392 302 410 334 396 354 C388 366 372 372 352 372 H274',
+  'M346 163 C398 163 410 191 384 216 L127.8 466',
+];
+export const LOGO_FILLS = [
+  'M219 185 L247 141 H350 V185 Z',
+  'M373 279 C399 286 418 305 418 335 C418 364 404 378 378 378 H274 L319 333 L366 331 L342 311 Z',
 ];
 export const LOGO_STROKE = 44;
 export const LOGO_CLIP_Y = 442;
@@ -32,6 +38,6 @@ export function logoSvg({ ink, speed, background = null, size = 512, padding = 0
     + `<defs><clipPath id="c"><rect x="0" y="0" width="512" height="${LOGO_CLIP_Y}"/></clipPath></defs>`
     + `<g clip-path="url(#c)" fill="none" stroke="${ink}" stroke-width="${LOGO_STROKE}" stroke-linejoin="round">`
     + LOGO_BODY.map((d) => `<path d="${d}"/>`).join('')
-    + `</g><circle cx="${LOGO_HEAD.cx}" cy="${LOGO_HEAD.cy}" r="${LOGO_HEAD.r}" fill="${ink}"/>`
+    + `</g>${LOGO_FILLS.map((d) => `<path d="${d}" fill="${ink}"/>`).join('')}<circle cx="${LOGO_HEAD.cx}" cy="${LOGO_HEAD.cy}" r="${LOGO_HEAD.r}" fill="${ink}"/>`
     + `<g fill="${speed}">${LOGO_SPEED.map((d) => `<path d="${d}"/>`).join('')}</g></svg>`;
 }

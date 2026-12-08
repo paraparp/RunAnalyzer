@@ -26,7 +26,7 @@ export default function YearOverYearPanel({ yoy }) {
     { label: 'Tirada más larga', b: `${fmtDec(before.longestKm)} km`, n: `${fmtDec(now.longestKm)} km`, d: <Delta value={deltas.longestKm} unit=" km" /> },
     { label: 'Fitness (CTL)', b: before.ctl ?? DASH, n: now.ctl ?? DASH, d: <Delta value={deltas.ctl} /> },
     { label: 'Ritmo en suave', b: `${pace(before.easyPaceSec)}/km`, n: `${pace(now.easyPaceSec)}/km`, d: <Delta value={deltas.easyPacePct} pct /> },
-    { label: 'Eficiencia en suave', b: before.easyEf != null ? `${fmtDec(before.easyEf, 2)} m/lat` : DASH, n: now.easyEf != null ? `${fmtDec(now.easyEf, 2)} m/lat` : DASH, d: <Delta value={deltas.easyEfPct} pct /> },
+    { label: 'Eficiencia', b: before.easyEf != null ? `${fmtDec(before.easyEf, 2)} m/lat` : DASH, n: now.easyEf != null ? `${fmtDec(now.easyEf, 2)} m/lat` : DASH, d: <Delta value={deltas.easyEfPct} pct /> },
   ];
   return (
     <Panel title="Frente a hace un año" sub={`Últimas ${yoy.weeks} semanas contra las mismas fechas de ${new Date(`${before.to}T00:00:00`).getFullYear()}`}>

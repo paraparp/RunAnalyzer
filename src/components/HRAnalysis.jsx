@@ -303,13 +303,18 @@ export default function HRAnalysis({ activities }) {
         // Sobre `ef` en m/latido, donde MÁS es mejor: con la métrica invertida que
         // había antes, el sentido de la comparación estaba al revés que el de la
         // gráfica del resumen vital.
+        // Mismo criterio que el resumen del Motor (areaVerdicts): medianas y ±2 %.
+        // Con medias y ±5 % uno decía "mejora" y el otro "estable" con los mismos datos.
         let effTrend = "stable";
+        let effTrendPct = null;
         if (efficiencyData.length >= 6) {
             const chunk = Math.max(2, Math.floor(efficiencyData.length * 0.25));
-            const startEf = efficiencyData.slice(0, chunk).reduce((s, r) => s + r.ef, 0) / chunk;
-            const endEf = efficiencyData.slice(-chunk).reduce((s, r) => s + r.ef, 0) / chunk;
-            if (endEf > startEf * 1.05) effTrend = "improving";
-            else if (endEf < startEf * 0.95) effTrend = "worsening";
+            const med = (arr) => { const v = [...arr].sort((a, b) => a - b); const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+            const startEf = med(efficiencyData.slice(0, chunk).map((r) => r.ef));
+            const endEf = med(efficiencyData.slice(-chunk).map((r) => r.ef));
+            effTrendPct = (endEf / startEf - 1) * 100;
+            if (effTrendPct > 2) effTrend = "improving";
+            else if (effTrendPct < -2) effTrend = "worsening";
         }
 
         return {
@@ -326,6 +331,7 @@ export default function HRAnalysis({ activities }) {
                 driftLevel,
                 driftCount: driftPcts.length,
                 effTrend,
+                effTrendPct,
                 recentCount: recentBase.length
             },
         };
@@ -640,7 +646,7 @@ export default function HRAnalysis({ activities }) {
                             <div>
                                 <h3 className="text-sm font-semibold text-slate-800 dark:text-white mb-0.5">Eficiencia Cardíaca</h3>
                                 <p className="text-xs text-slate-500 dark:text-white/55">
-                                    Carreras llanas (&lt;2.5% pendiente, &gt;3.5km, GAP &lt;7:00/km).
+                                    Ajustada por desnivel y velocidad: cada carrera llevada a tu ritmo de referencia en llano (sin series ni competiciones).
                                     {effMetric === "hre" ? " Menos latidos/km = más eficiente." : " Más metros por latido = más eficiente."}
                                 </p>
                             </div>
@@ -672,8 +678,11 @@ export default function HRAnalysis({ activities }) {
                                 <ResponsiveContainer width="100%" height={280}>
                                     <ComposedChart data={efficiencyData}>
                                         <CartesianGrid strokeDasharray="3 3" stroke={COLORS.hairline} strokeOpacity={0.5} />
+                                        {/* Clave única por sesión: con `dateShort` dos carreras del mismo día
+                                            compartían categoría y el tooltip enseñaba siempre la primera. */}
                                         <XAxis
-                                            dataKey="dateShort"
+                                            dataKey="id"
+                                            tickFormatter={(id) => efficiencyData.find((r) => r.id === id)?.dateShort ?? ''}
                                             tick={AXIS_TICK}
                                             interval={Math.max(0, Math.floor(efficiencyData.length / 10))}
                                         />
@@ -763,7 +772,7 @@ export default function HRAnalysis({ activities }) {
                         )}
                     </div>
 
-                    <div className="bg-teal-50 dark:bg-teal-400/10 border border-teal-200 dark:border-teal-300/25 rounded-xl p-4 text-sm leading-relaxed text-blue-950/80">
+                    <div className="bg-teal-50 dark:bg-teal-400/10 border border-teal-200 dark:border-teal-300/25 rounded-xl p-4 text-sm leading-relaxed text-blue-950/80 dark:text-white/75">
                         {effMetric === "hre" ? (
                             <><strong className="text-cyan-600 dark:text-cyan-300">HRE (Heart Rate Efficiency):</strong> Mide cuántos latidos necesita tu corazón para recorrer 1 km, llevando cada sesión a tu ritmo de referencia en llano (<code className="text-xs bg-white/60 dark:bg-[#0f1011]/95 px-1 rounded">FC − pendiente·(GAP − GAP ref)</code>, con la pendiente FC~ritmo estimada sobre todo tu histórico). Así un rodaje lento y un tempo se comparan en igualdad. Respaldado por estudios en <em>ResearchGate</em> y <em>arXiv</em>. Un valor <strong>decreciente</strong> indica mejora cardiovascular. Valores típicos: 600-900 lat/km (élite ~550-650).</>
                         ) : (
@@ -895,11 +904,12 @@ export default function HRAnalysis({ activities }) {
                                     <h4 className="font-semibold text-slate-900 dark:text-white text-[15px] mb-1">Tendencia de Eficiencia (m/latido)</h4>
                                     <p className="text-slate-500 dark:text-white/55 text-sm leading-relaxed">
                                         {diagnosis.effTrend === "worsening"
-                                            ? "Tu eficiencia está empeorando: recorres menos metros por latido que hace un mes."
+                                            ? "Tu eficiencia está empeorando: al mismo ritmo te cuesta más pulso que al principio del tramo."
                                             : diagnosis.effTrend === "improving"
-                                                ? "¡Felicidades! Tu eficiencia cardiovascular está mejorando. Tu corazón es cada vez más capaz de moverte a la misma velocidad con menos esfuerzo."
+                                                ? "Tu eficiencia está mejorando: al mismo ritmo te cuesta menos pulso que al principio del tramo."
                                                 : "Tu eficiencia se mantiene estable en el tiempo."
                                         }
+                                        {diagnosis.effTrendPct != null && ` (${diagnosis.effTrendPct > 0 ? '+' : ''}${diagnosis.effTrendPct.toFixed(1)}% entre el primer y el último cuarto de las últimas ${lastNRuns} carreras)`}
                                     </p>
                                 </div>
                             </div>

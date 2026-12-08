@@ -75,7 +75,7 @@ function RouteDetail({ route, onOpenActivity }) {
             </ResponsiveContainer>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-white/55 mt-2">
-            Puntos azules: eficiencia normalizada (m/latido ajustada por desnivel y velocidad), las que cuentan para la tendencia.
+            Puntos de color: eficiencia normalizada (m/latido ajustada por desnivel y velocidad), las que cuentan para la tendencia.
             Grises: series, carreras o ritmos fuera de rango (eficiencia bruta). Línea: ritmo GAP (eje derecho).
           </p>
         </div>
